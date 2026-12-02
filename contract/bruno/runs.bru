@@ -1,0 +1,14 @@
+meta {
+  name: List Runs
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/v0/runs?limit=20
+  auth: none
+  headers: {
+    "Accept": "application/json",
+    "X-PB-Token": "{{token}}"
+  }
+}

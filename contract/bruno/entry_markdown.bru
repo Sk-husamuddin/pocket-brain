@@ -1,0 +1,14 @@
+meta {
+  name: Get Entry Markdown
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/v0/entries/{{entryId}}/markdown
+  auth: none
+  headers: {
+    "Accept": "text/markdown",
+    "X-PB-Token": "{{token}}"
+  }
+}

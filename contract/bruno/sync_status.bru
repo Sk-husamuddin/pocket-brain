@@ -1,0 +1,14 @@
+meta {
+  name: Sync Status
+  type: http
+  seq: 14
+}
+
+get {
+  url: {{baseUrl}}/v0/sync/status
+  auth: none
+  headers: {
+    "Accept": "application/json",
+    "X-PB-Token": "{{token}}"
+  }
+}

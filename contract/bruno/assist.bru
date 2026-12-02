@@ -1,0 +1,19 @@
+meta {
+  name: Assist
+  type: http
+  seq: 16
+}
+
+post {
+  url: {{baseUrl}}/v0/assist
+  auth: none
+  headers: {
+    "Accept": "application/json",
+    "Content-Type": "application/json",
+    "X-PB-Token": "{{token}}"
+  }
+  body: {
+    "line": "Buy milk at 5pm",
+    "context": "shopping list"
+  }
+}

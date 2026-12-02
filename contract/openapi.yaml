@@ -1,0 +1,1684 @@
+openapi: 3.1.0
+info:
+  title: Pocket Brain API
+  version: v0
+  description: |
+    Offline-first Android "second brain" API. Contract v0 is add-only: never rename or remove a field or endpoint. Ignore unknown fields.
+    Three base URLs, one contract:
+    - Hub: http://<laptop-ip>:8000/v0 (real data)
+    - Mock: http://localhost:8001/v0 (fixtures, PB_MODE=mock)
+    - Cloud: Supabase directly (section 8)
+  contact:
+    name: Pocket Brain Team
+servers:
+  - url: http://localhost:8001/v0
+    description: Mock server (PB_MODE=mock)
+  - url: http://localhost:8000/v0
+    description: Hub server (real data)
+paths:
+  /health:
+    get:
+      summary: Health check (no token required)
+      operationId: getHealth
+      responses:
+        '200':
+          description: Server is up
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+              example:
+                ok: true
+                mode: hub
+      security: []
+
+  /capabilities:
+    get:
+      summary: Get mode and feature flags
+      operationId: getCapabilities
+      responses:
+        '200':
+          description: Capabilities object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Capabilities'
+              example:
+                contract: v0
+                mode: hub
+                server_time: "2026-12-02T18:00:00Z"
+                features:
+                  ocr_on_device: true
+                  agent_loop: true
+                  math_invariants: true
+                  cloud_assist: false
+                  where_am_i: true
+                  khata: true
+                  vault_sync: true
+                  speech_transcribe: true
+                  pokedex: false
+                  stage_images: true
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+      security:
+        - PBToken: []
+
+  /entries:
+    get:
+      summary: List entries with filters
+      operationId: listEntries
+      parameters:
+        - $ref: '#/components/parameters/since'
+        - $ref: '#/components/parameters/type'
+        - $ref: '#/components/parameters/status'
+        - $ref: '#/components/parameters/q'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursor'
+      responses:
+        '200':
+          description: Paginated list of entries
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EntriesResponse'
+              example:
+                items:
+                  - $ref: '#/components/examples/EntryTodo'
+                  - $ref: '#/components/examples/EntryIdea'
+                  - $ref: '#/components/examples/EntrySchedule'
+                  - $ref: '#/components/examples/EntryTablet1'
+                  - $ref: '#/components/examples/EntryTablet2'
+                  - $ref: '#/components/examples/EntryKhata1'
+                  - $ref: '#/components/examples/EntryKhata2'
+                  - $ref: '#/components/examples/EntryMath'
+                  - $ref: '#/components/examples/EntryPlace'
+                  - $ref: '#/components/examples/EntryThing'
+                  - $ref: '#/components/examples/EntryOther'
+                  - $ref: '#/components/examples/EntryUnsure'
+                next_cursor: null
+                server_time: "2026-12-02T18:00:00Z"
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+      security:
+        - PBToken: []
+    post:
+      summary: Create or update an entry (idempotent)
+      operationId: upsertEntry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Entry'
+            example:
+              $ref: '#/components/examples/EntryTodo'
+      responses:
+        '200':
+          description: Entry updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entry'
+        '201':
+          description: Entry created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entry'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '409':
+          description: Revision conflict (current entry returned)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                error:
+                  code: conflict
+                  message: "Revision conflict"
+                  details:
+                    - field: revision
+                      issue: "provided revision 1 is not higher than stored revision 2"
+                  current_entry:
+                    $ref: '#/components/examples/EntryTodo'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+      security:
+        - PBToken: []
+
+  /entries/{id}:
+    get:
+      summary: Get a single entry by ID
+      operationId: getEntry
+      parameters:
+        - $ref: '#/components/parameters/entryId'
+      responses:
+        '200':
+          description: Entry found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entry'
+              example:
+                $ref: '#/components/examples/EntryTodo'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+      security:
+        - PBToken: []
+
+  /entries/{id}/confirm:
+    post:
+      summary: Confirm, edit or discard a pending entry
+      operationId: confirmEntry
+      parameters:
+        - $ref: '#/components/parameters/entryId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConfirmRequest'
+            example:
+              action: confirm
+              edits:
+                title: "Azithromycin 500mg"
+                fields:
+                  dose: "500 mg"
+              choose:
+                sum: computed
+              acknowledged_crop: true
+      responses:
+        '200':
+          description: Entry confirmed/discarded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entry'
+              example:
+                $ref: '#/components/examples/EntryTablet1'
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+      security:
+        - PBToken: []
+
+  /entries/{id}/markdown:
+    get:
+      summary: Get the vault file for an entry (text/markdown with YAML header)
+      operationId: getEntryMarkdown
+      parameters:
+        - $ref: '#/components/parameters/entryId'
+      responses:
+        '200':
+          description: Markdown file
+          content:
+            text/markdown:
+              schema:
+                type: string
+              example: |
+                ---
+                id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+                type: todo
+                title: "Buy groceries"
+                body: "Milk, eggs, bread"
+                tags: ["shopping", "home"]
+                source: text
+                status: saved
+                risk_tier: low
+                confidence: 0.95
+                due_at: "2026-12-03T10:00:00Z"
+                done: false
+                created_at: "2026-12-02T18:00:00Z"
+                updated_at: "2026-12-02T18:00:00Z"
+                revision: 1
+                ---
+                # Buy groceries
+                Milk, eggs, bread
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+      security:
+        - PBToken: []
+
+  /entries/{id}/images/{name}:
+    get:
+      summary: Get a stage image (original, cleaned, crop)
+      operationId: getEntryImage
+      parameters:
+        - $ref: '#/components/parameters/entryId'
+        - $ref: '#/components/parameters/imageName'
+      responses:
+        '200':
+          description: Image file
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+      security:
+        - PBToken: []
+    post:
+      summary: Upload a crop image (multipart, opt-in only)
+      operationId: uploadEntryImage
+      parameters:
+        - $ref: '#/components/parameters/entryId'
+        - $ref: '#/components/parameters/imageName'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Image uploaded
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  crop_ref:
+                    type: string
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+      security:
+        - PBToken: []
+
+  /graph:
+    get:
+      summary: Get graph nodes and edges
+      operationId: getGraph
+      parameters:
+        - $ref: '#/components/parameters/graphType'
+        - $ref: '#/components/parameters/graphQ'
+        - $ref: '#/components/parameters/graphLimit'
+      responses:
+        '200':
+          description: Graph with nodes and edges
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GraphResponse'
+              example:
+                nodes:
+                  - id: "n1"
+                    entry_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+                    label: "Ravi Khata Balance"
+                    type: khata
+                    group: people
+                    weight: 3
+                    stale: true
+                    created_at: "2026-12-01T10:00:00Z"
+                edges:
+                  - source: "n1"
+                    target: "n2"
+                    kind: related
+                    weight: 0.8
+                total: 312
+                capped: true
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+      security:
+        - PBToken: []
+
+  /runs:
+    get:
+      summary: Get recent pipeline runs (summary)
+      operationId: listRuns
+      parameters:
+        - $ref: '#/components/parameters/runsLimit'
+      responses:
+        '200':
+          description: List of run summaries
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunsResponse'
+              example:
+                items:
+                  - run_id: "r1"
+                    entry_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+                    title: "Azithromycin 500mg"
+                    started_at: "2026-12-02T18:00:00Z"
+                    total_ms: 91
+                    decision_action: asked
+                    flagged: true
+                  - run_id: "r2"
+                    entry_id: "b2c3d4e5-f6a7-8901-bcde-f23456789012"
+                    title: "Buy groceries"
+                    started_at: "2026-12-02T17:30:00Z"
+                    total_ms: 45
+                    decision_action: auto_saved
+                    flagged: false
+                  - run_id: "r3"
+                    entry_id: "c3d4e5f6-a7b8-9012-cdef-345678901234"
+                    title: "Math: 10+20*5"
+                    started_at: "2026-12-02T17:00:00Z"
+                    total_ms: 67
+                    decision_action: asked
+                    flagged: true
+                  - run_id: "r4"
+                    entry_id: "d4e5f6a7-b8c9-0123-defg-456789012345"
+                    title: "Idea: App for local events"
+                    started_at: "2026-12-02T16:30:00Z"
+                    total_ms: 32
+                    decision_action: auto_saved
+                    flagged: false
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+      security:
+        - PBToken: []
+
+  /trace/{entry_id}:
+    get:
+      summary: Get full trace for one entry
+      operationId: getTrace
+      parameters:
+        - $ref: '#/components/parameters/traceEntryId'
+      responses:
+        '200':
+          description: Full trace
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Trace'
+              example:
+                run_id: "r1"
+                entry_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+                started_at: "2026-12-02T18:00:00Z"
+                mode: on_device
+                total_ms: 91
+                steps:
+                  - stage: preprocess
+                    status: done
+                    ms: 18
+                    confidence: 0.99
+                    summary: "Deskewed 14.2 degrees"
+                    output: {}
+                    image_ref: "cleaned.jpg"
+                  - stage: ocr
+                    status: done
+                    ms: 35
+                    confidence: 0.95
+                    summary: "Extracted 4 lines"
+                    output:
+                      lines: 4
+                    image_ref: null
+                  - stage: route
+                    status: done
+                    ms: 8
+                    confidence: 0.92
+                    summary: "Classified as tablet (0.94)"
+                    output:
+                      type: tablet
+                      prob: 0.94
+                    image_ref: null
+                  - stage: extract
+                    status: done
+                    ms: 12
+                    confidence: 0.96
+                    summary: "Drug: Azithromycin, Dose: 500mg"
+                    output:
+                      drug: "Azithromycin"
+                      dose: "500 mg"
+                    image_ref: null
+                  - stage: validate
+                    status: flagged
+                    ms: 8
+                    confidence: 1.0
+                    summary: "High risk tier: tablet"
+                    output:
+                      rule: "risk_tier_high"
+                    image_ref: null
+                  - stage: decide
+                    status: done
+                    ms: 5
+                    confidence: 1.0
+                    summary: "Needs confirmation"
+                    output:
+                      action: asked
+                    image_ref: null
+                  - stage: act
+                    status: skipped
+                    ms: 0
+                    confidence: null
+                    summary: "Awaiting user confirmation"
+                    output: {}
+                    image_ref: null
+                decision:
+                  action: asked
+                  reason_codes:
+                    - risk_tier_high
+                  explanation: "Saved nothing automatically: tablet line and a wrong sum."
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+      security:
+        - PBToken: []
+
+  /trace/{entry_id}/images/{name}:
+    get:
+      summary: Get a stage image for a trace
+      operationId: getTraceImage
+      parameters:
+        - $ref: '#/components/parameters/traceEntryId'
+        - $ref: '#/components/parameters/imageName'
+      responses:
+        '200':
+          description: Image file
+          content:
+            image/jpeg:
+              schema:
+                type: string
+                format: binary
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '404':
+          $ref: '#/components/responses/NotFoundError'
+      security:
+        - PBToken: []
+
+  /stream:
+    get:
+      summary: Live events (Server-Sent Events)
+      operationId: getStream
+      parameters:
+        - $ref: '#/components/parameters/streamToken'
+      responses:
+        '200':
+          description: Event stream
+          content:
+            text/event-stream:
+              schema:
+                type: string
+              example: |
+                id: 1
+                event: entry.created
+                data: {"id":"a1b2c3d4-e5f6-7890-abcd-ef1234567890","type":"todo","title":"Buy groceries","body":"Milk, eggs, bread","tags":["shopping","home"],"source":"text","status":"saved","risk_tier":"low","confidence":0.95,"due_at":"2026-12-03T10:00:00Z","done":false,"crop_ref":null,"created_at":"2026-12-02T18:00:00Z","updated_at":"2026-12-02T18:00:00Z","revision":1}
+
+                id: 2
+                event: run.step
+                data: {"run_id":"r5","entry_id":"a1b2c3d4-e5f6-7890-abcd-ef1234567890","step":{"stage":"preprocess","status":"done","ms":18,"confidence":0.99,"summary":"Deskewed 14.2 degrees","output":{},"image_ref":"cleaned.jpg"}}
+
+                id: 3
+                event: run.completed
+                data: {"run_id":"r5","entry_id":"a1b2c3d4-e5f6-7890-abcd-ef1234567890","decision":{"action":"auto_saved","reason_codes":[],"explanation":"Low risk, confident, no flags."}}
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+      security:
+        - PBToken: []
+
+  /claims:
+    get:
+      summary: Get claims ledger
+      operationId: getClaims
+      responses:
+        '200':
+          description: Claims ledger
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClaimsResponse'
+              example:
+                as_of: "2026-12-02T18:00:00Z"
+                items:
+                  - id: "c1"
+                    claim: "Scan to saved note works in airplane mode"
+                    mode: offline
+                    status: not_run
+                    test_ref: "golden/airplane_mixed_page"
+                    last_pass_at: null
+                    evidence: null
+                  - id: "c2"
+                    claim: "OCR character error rate under 5% on neat English"
+                    mode: offline
+                    status: not_run
+                    test_ref: "golden/neat_english"
+                    last_pass_at: null
+                    evidence: null
+                  - id: "c3"
+                    claim: "Router accuracy 85%+, abstain <= 20%"
+                    mode: offline
+                    status: not_run
+                    test_ref: "golden/router_lines"
+                    last_pass_at: null
+                    evidence: null
+                  - id: "c4"
+                    claim: "All 10 wrong sums caught, 0 false alarms"
+                    mode: offline
+                    status: not_run
+                    test_ref: "golden/math_lines"
+                    last_pass_at: null
+                    evidence: null
+                  - id: "c5"
+                    claim: "Zero high-risk auto-saves"
+                    mode: offline
+                    status: not_run
+                    test_ref: "golden/safety_set"
+                    last_pass_at: null
+                    evidence: null
+                  - id: "c6"
+                    claim: "Reminder fires after reboot, 10 of 10"
+                    mode: offline
+                    status: not_run
+                    test_ref: "golden/reminders_reboot"
+                    last_pass_at: null
+                    evidence: null
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+      security:
+        - PBToken: []
+
+  /metrics:
+    get:
+      summary: Get measured metrics
+      operationId: getMetrics
+      responses:
+        '200':
+          description: Metrics (all null when no golden run)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetricsResponse'
+              example:
+                as_of: "2026-12-02T18:00:00Z"
+                device: "Galaxy M15"
+                n_traces: 0
+                measured: false
+                zero_tap_rate: null
+                clarifications_per_entry: null
+                clashes_caught: null
+                silent_failures: null
+                suggestions_accepted_rate: null
+                latency_ms:
+                  p50: null
+                  p95: null
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+      security:
+        - PBToken: []
+
+  /sync/status:
+    get:
+      summary: Get sync status
+      operationId: getSyncStatus
+      responses:
+        '200':
+          description: Sync status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyncStatusResponse'
+              example:
+                mode: hub
+                outbox_waiting: 3
+                last_sync_at: "2026-12-02T17:00:00Z"
+                vault_hash: "sha256:abc123..."
+                cloud:
+                  enabled: false
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+      security:
+        - PBToken: []
+
+  /sync/now:
+    post:
+      summary: Ask hub to push to cloud now
+      operationId: syncNow
+      responses:
+        '200':
+          description: Sync triggered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  message:
+                    type: string
+              example:
+                ok: true
+                message: "Sync initiated"
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '503':
+          $ref: '#/components/responses/HubUnavailableError'
+      security:
+        - PBToken: []
+
+  /assist:
+    post:
+      summary: Hub/cloud reasoning on a redacted line (phone only)
+      operationId: assist
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssistRequest'
+            example:
+              line: "Buy milk at 5pm"
+              context: "shopping list"
+      responses:
+        '200':
+          description: Assist response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssistResponse'
+              example:
+                suggestion:
+                  type: schedule
+                  fields:
+                    title: "Buy milk"
+                    due_at: "2026-12-02T17:00:00Z"
+                confidence: 0.88
+        '401':
+          $ref: '#/components/responses/UnauthorizedError'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+      security:
+        - PBToken: []
+
+components:
+  securitySchemes:
+    PBToken:
+      type: apiKey
+      in: header
+      name: X-PB-Token
+      description: Bearer token for authentication. Also accepted as ?token= query param for /v0/stream.
+
+  parameters:
+    since:
+      name: since
+      in: query
+      description: Return entries with updated_at later than this ISO 8601 UTC timestamp
+      schema:
+        type: string
+        format: date-time
+      example: "2026-12-02T18:00:00Z"
+    type:
+      name: type
+      in: query
+      description: Filter by entry type
+      schema:
+        $ref: '#/components/schemas/EntryType'
+      example: khata
+    status:
+      name: status
+      in: query
+      description: Filter by entry status
+      schema:
+        $ref: '#/components/schemas/EntryStatus'
+      example: needs_confirm
+    q:
+      name: q
+      in: query
+      description: Search title, body and tags (simple contains)
+      schema:
+        type: string
+      example: "Ravi"
+    limit:
+      name: limit
+      in: query
+      description: Max items to return
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 50
+      example: 20
+    cursor:
+      name: cursor
+      in: query
+      description: Opaque cursor for pagination
+      schema:
+        type: string
+      example: "eyJvZmZzZXQiOjIwfQ=="
+    graphType:
+      name: type
+      in: query
+      description: Filter nodes by type
+      schema:
+        $ref: '#/components/schemas/EntryType'
+      example: khata
+    graphQ:
+      name: q
+      in: query
+      description: Search nodes by label
+      schema:
+        type: string
+      example: "Ravi"
+    graphLimit:
+      name: limit
+      in: query
+      description: Max nodes (capped at 300)
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 300
+        default: 300
+      example: 50
+    runsLimit:
+      name: limit
+      in: query
+      description: Max runs to return
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+      example: 20
+    entryId:
+      name: id
+      in: path
+      required: true
+      description: Entry UUID
+      schema:
+        type: string
+        format: uuid
+      example: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+    traceEntryId:
+      name: entry_id
+      in: path
+      required: true
+      description: Entry UUID for trace
+      schema:
+        type: string
+        format: uuid
+      example: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+    imageName:
+      name: name
+      in: path
+      required: true
+      description: Image name (original, cleaned, crop)
+      schema:
+        type: string
+      example: "crop.jpg"
+    streamToken:
+      name: token
+      in: query
+      description: Auth token for EventSource (browser cannot set headers)
+      schema:
+        type: string
+      example: "demo-token-123"
+
+  schemas:
+    HealthResponse:
+      type: object
+      properties:
+        ok:
+          type: boolean
+        mode:
+          type: string
+          enum: [hub, mock, cloud]
+      required: [ok, mode]
+
+    Capabilities:
+      type: object
+      properties:
+        contract:
+          type: string
+          enum: [v0]
+        mode:
+          type: string
+          enum: [hub, mock, cloud]
+        server_time:
+          type: string
+          format: date-time
+        features:
+          type: object
+          properties:
+            ocr_on_device:
+              type: boolean
+            agent_loop:
+              type: boolean
+            math_invariants:
+              type: boolean
+            cloud_assist:
+              type: boolean
+            where_am_i:
+              type: boolean
+            khata:
+              type: boolean
+            vault_sync:
+              type: boolean
+            speech_transcribe:
+              type: boolean
+            pokedex:
+              type: boolean
+            stage_images:
+              type: boolean
+          required:
+            - ocr_on_device
+            - agent_loop
+            - math_invariants
+            - cloud_assist
+            - where_am_i
+            - khata
+            - vault_sync
+            - speech_transcribe
+            - pokedex
+            - stage_images
+      required: [contract, mode, server_time, features]
+
+    Entry:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        type:
+          $ref: '#/components/schemas/EntryType'
+        title:
+          type: string
+        body:
+          type: string
+        fields:
+          type: object
+          additionalProperties: true
+          description: Type-specific fields (see examples)
+        tags:
+          type: array
+          items:
+            type: string
+        source:
+          $ref: '#/components/schemas/EntrySource'
+        status:
+          $ref: '#/components/schemas/EntryStatus'
+        risk_tier:
+          $ref: '#/components/schemas/RiskTier'
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          nullable: true
+        flags:
+          type: array
+          items:
+            type: object
+            additionalProperties: true
+          description: Validation flags, e.g. sum_mismatch
+        due_at:
+          type: string
+          format: date-time
+          nullable: true
+        done:
+          type: boolean
+        crop_ref:
+          type: string
+          nullable: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        revision:
+          type: integer
+          minimum: 1
+        links:
+          type: array
+          items:
+            type: object
+            properties:
+              target_id:
+                type: string
+                format: uuid
+              kind:
+                type: string
+                enum: [related, same_person, similar_text]
+              weight:
+                type: number
+                minimum: 0
+                maximum: 1
+            required: [target_id, kind, weight]
+          description: Optional links to other entries (shared tags, same person, text similarity)
+      required: [id, type, title, body, fields, tags, source, status, risk_tier, due_at, done, crop_ref, created_at, updated_at, revision]
+
+    EntryType:
+      type: string
+      enum: [todo, idea, schedule, tablet, khata, math, place, thing, other, unsure]
+
+    EntrySource:
+      type: string
+      enum: [photo, voice, text]
+
+    EntryStatus:
+      type: string
+      enum: [saved, needs_confirm, discarded]
+
+    RiskTier:
+      type: string
+      enum: [low, medium, high]
+
+    EntriesResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Entry'
+        next_cursor:
+          type: string
+          nullable: true
+        server_time:
+          type: string
+          format: date-time
+      required: [items, next_cursor, server_time]
+
+    ConfirmRequest:
+      type: object
+      properties:
+        action:
+          type: string
+          enum: [confirm, discard]
+        edits:
+          type: object
+          properties:
+            title:
+              type: string
+            fields:
+              type: object
+              additionalProperties: true
+          description: Optional edits to apply before confirming
+        choose:
+          type: object
+          properties:
+            sum:
+              type: string
+              enum: [written, computed]
+          description: Required when entry has sum_mismatch flag
+        acknowledged_crop:
+          type: boolean
+          description: Required for high-risk entries; true only after crop was viewed
+      required: [action]
+
+    GraphResponse:
+      type: object
+      properties:
+        nodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/GraphNode'
+        edges:
+          type: array
+          items:
+            $ref: '#/components/schemas/GraphEdge'
+        total:
+          type: integer
+        capped:
+          type: boolean
+      required: [nodes, edges, total, capped]
+
+    GraphNode:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        entry_id:
+          type: string
+          format: uuid
+        label:
+          type: string
+        type:
+          $ref: '#/components/schemas/EntryType'
+        group:
+          type: string
+          enum: [ideas, tasks, people, things]
+        weight:
+          type: integer
+        stale:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+      required: [id, entry_id, label, type, group, weight, stale, created_at]
+
+    GraphEdge:
+      type: object
+      properties:
+        source:
+          type: string
+          format: uuid
+        target:
+          type: string
+          format: uuid
+        kind:
+          type: string
+          enum: [related, same_person, similar_text]
+        weight:
+          type: number
+          minimum: 0
+          maximum: 1
+      required: [source, target, kind, weight]
+
+    Trace:
+      type: object
+      properties:
+        run_id:
+          type: string
+          format: uuid
+        entry_id:
+          type: string
+          format: uuid
+        started_at:
+          type: string
+          format: date-time
+        mode:
+          type: string
+          enum: [on_device, hub, cloud]
+        total_ms:
+          type: integer
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/TraceStep'
+        decision:
+          $ref: '#/components/schemas/TraceDecision'
+      required: [run_id, entry_id, started_at, mode, total_ms, steps, decision]
+
+    TraceStep:
+      type: object
+      properties:
+        stage:
+          type: string
+          enum: [preprocess, ocr, route, extract, validate, decide, act]
+        status:
+          type: string
+          enum: [done, running, flagged, skipped]
+        ms:
+          type: integer
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+          nullable: true
+        summary:
+          type: string
+        output:
+          type: object
+          additionalProperties: true
+        image_ref:
+          type: string
+          nullable: true
+      required: [stage, status, ms, confidence, summary, output, image_ref]
+
+    TraceDecision:
+      type: object
+      properties:
+        action:
+          type: string
+          enum: [auto_saved, asked, sent_to_assist]
+        reason_codes:
+          type: array
+          items:
+            type: string
+        explanation:
+          type: string
+      required: [action, reason_codes, explanation]
+
+    RunsResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/RunSummary'
+      required: [items]
+
+    RunSummary:
+      type: object
+      properties:
+        run_id:
+          type: string
+          format: uuid
+        entry_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        started_at:
+          type: string
+          format: date-time
+        total_ms:
+          type: integer
+        decision_action:
+          type: string
+          enum: [auto_saved, asked, sent_to_assist]
+        flagged:
+          type: boolean
+      required: [run_id, entry_id, title, started_at, total_ms, decision_action, flagged]
+
+    ClaimsResponse:
+      type: object
+      properties:
+        as_of:
+          type: string
+          format: date-time
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Claim'
+      required: [as_of, items]
+
+    Claim:
+      type: object
+      properties:
+        id:
+          type: string
+        claim:
+          type: string
+        mode:
+          type: string
+          enum: [offline, online, both]
+        status:
+          type: string
+          enum: [pass, fail, not_run]
+        test_ref:
+          type: string
+        last_pass_at:
+          type: string
+          format: date-time
+          nullable: true
+        evidence:
+          type: object
+          additionalProperties: true
+          nullable: true
+      required: [id, claim, mode, status, test_ref, last_pass_at, evidence]
+
+    MetricsResponse:
+      type: object
+      properties:
+        as_of:
+          type: string
+          format: date-time
+        device:
+          type: string
+        n_traces:
+          type: integer
+        measured:
+          type: boolean
+        zero_tap_rate:
+          type: number
+          nullable: true
+        clarifications_per_entry:
+          type: number
+          nullable: true
+        clashes_caught:
+          type: integer
+          nullable: true
+        silent_failures:
+          type: integer
+          nullable: true
+        suggestions_accepted_rate:
+          type: number
+          nullable: true
+        latency_ms:
+          type: object
+          properties:
+            p50:
+              type: integer
+              nullable: true
+            p95:
+              type: integer
+              nullable: true
+          required: [p50, p95]
+      required: [as_of, device, n_traces, measured, zero_tap_rate, clarifications_per_entry, clashes_caught, silent_failures, suggestions_accepted_rate, latency_ms]
+
+    SyncStatusResponse:
+      type: object
+      properties:
+        mode:
+          type: string
+          enum: [hub, mock, cloud]
+        outbox_waiting:
+          type: integer
+        last_sync_at:
+          type: string
+          format: date-time
+          nullable: true
+        vault_hash:
+          type: string
+          nullable: true
+        cloud:
+          type: object
+          properties:
+            enabled:
+              type: boolean
+          required: [enabled]
+      required: [mode, outbox_waiting, last_sync_at, vault_hash, cloud]
+
+    AssistRequest:
+      type: object
+      properties:
+        line:
+          type: string
+        context:
+          type: string
+          nullable: true
+      required: [line]
+
+    AssistResponse:
+      type: object
+      properties:
+        suggestion:
+          type: object
+          properties:
+            type:
+              $ref: '#/components/schemas/EntryType'
+            fields:
+              type: object
+              additionalProperties: true
+          required: [type, fields]
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+      required: [suggestion, confidence]
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+              enum: [validation_error, not_found, unauthorized, conflict, hub_unavailable]
+            message:
+              type: string
+            details:
+              type: array
+              items:
+                type: object
+                properties:
+                  field:
+                    type: string
+                  issue:
+                    type: string
+                required: [field, issue]
+            current_entry:
+              $ref: '#/components/schemas/Entry'
+          required: [code, message]
+      required: [error]
+
+  responses:
+    UnauthorizedError:
+      description: Unauthorized - missing or invalid token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: unauthorized
+              message: "Missing or invalid X-PB-Token header"
+    NotFoundError:
+      description: Not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: not_found
+              message: "Entry not found"
+    ValidationError:
+      description: Validation error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: validation_error
+              message: "Invalid input"
+              details:
+                - field: type
+                  issue: "unknown value 'invalid_type'"
+    ConflictError:
+      description: Conflict - revision not higher
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: conflict
+              message: "Revision conflict"
+              details:
+                - field: revision
+                  issue: "provided revision 1 is not higher than stored revision 2"
+              current_entry:
+                $ref: '#/components/examples/EntryTodo'
+    HubUnavailableError:
+      description: Hub unavailable
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          example:
+            error:
+              code: hub_unavailable
+              message: "Hub unavailable, try again later"
+
+  examples:
+    EntryTodo:
+      id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+      type: todo
+      title: "Buy groceries"
+      body: "Milk, eggs, bread, fruits"
+      fields: {}
+      tags: ["shopping", "home"]
+      source: text
+      status: saved
+      risk_tier: low
+      confidence: 0.95
+      flags: []
+      due_at: "2026-12-03T10:00:00Z"
+      done: false
+      crop_ref: null
+      created_at: "2026-12-02T18:00:00Z"
+      updated_at: "2026-12-02T18:00:00Z"
+      revision: 1
+      links:
+        - target_id: "b2c3d4e5-f6a7-8901-bcde-f23456789012"
+          kind: related
+          weight: 0.7
+
+    EntryIdea:
+      id: "b2c3d4e5-f6a7-8901-bcde-f23456789012"
+      type: idea
+      title: "App for local Vijayawada events"
+      body: "A community app showing cultural events, food festivals, and temple celebrations in Vijayawada. Could integrate with local calendars."
+      fields: {}
+      tags: ["app-idea", "vijayawada", "community"]
+      source: text
+      status: saved
+      risk_tier: low
+      confidence: 0.92
+      flags: []
+      due_at: null
+      done: false
+      crop_ref: null
+      created_at: "2026-12-02T17:30:00Z"
+      updated_at: "2026-12-02T17:30:00Z"
+      revision: 1
+      links:
+        - target_id: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+          kind: related
+          weight: 0.7
+
+    EntrySchedule:
+      id: "c3d4e5f6-a7b8-9012-cdef-345678901234"
+      type: schedule
+      title: "Team standup"
+      body: "Daily standup with the Pocket Brain team"
+      fields:
+        due_at: "2026-12-03T09:00:00Z"
+        duration_min: 15
+        recurrence: "daily"
+      tags: ["work", "meeting"]
+      source: voice
+      status: saved
+      risk_tier: low
+      confidence: 0.98
+      flags: []
+      due_at: "2026-12-03T09:00:00Z"
+      done: false
+      crop_ref: null
+      created_at: "2026-12-02T17:00:00Z"
+      updated_at: "2026-12-02T17:00:00Z"
+      revision: 1
+      links: []
+
+    EntryTablet1:
+      id: "d4e5f6a7-b8c9-0123-defg-456789012345"
+      type: tablet
+      title: "Azithromycin 500mg"
+      body: "Take once daily for 5 days"
+      fields:
+        drug: "Azithromycin"
+        dose: "500 mg"
+        times: ["08:00"]
+        days: 5
+      tags: ["medication", "antibiotic"]
+      source: photo
+      status: needs_confirm
+      risk_tier: high
+      confidence: 0.94
+      flags:
+        - code: risk_tier_high
+          reason: "Tablet entries are always high risk"
+      due_at: "2026-12-03T08:00:00Z"
+      done: false
+      crop_ref: "crop_azithro.jpg"
+      created_at: "2026-12-02T18:00:00Z"
+      updated_at: "2026-12-02T18:00:00Z"
+      revision: 1
+      links: []
+
+    EntryTablet2:
+      id: "e5f6a7b8-c9d0-1234-efgh-567890123456"
+      type: tablet
+      title: "Paracetamol 500mg"
+      body: "Every 6 hours as needed for fever"
+      fields:
+        drug: "Paracetamol"
+        dose: "500 mg"
+        times: ["06:00", "12:00", "18:00", "00:00"]
+        days: 3
+      tags: ["medication", "pain-relief"]
+      source: photo
+      status: needs_confirm
+      risk_tier: high
+      confidence: 0.91
+      flags:
+        - code: risk_tier_high
+          reason: "Tablet entries are always high risk"
+      due_at: "2026-12-03T06:00:00Z"
+      done: false
+      crop_ref: "crop_paracetamol.jpg"
+      created_at: "2026-12-02T17:45:00Z"
+      updated_at: "2026-12-02T17:45:00Z"
+      revision: 1
+      links: []
+
+    EntryKhata1:
+      id: "f6a7b8c9-d0e1-2345-fghi-678901234567"
+      type: khata
+      title: "Ravi - Lent ₹4,200"
+      body: "Lent to Ravi for bike repair. Overdue 3 weeks."
+      fields:
+        person: "Ravi"
+        amount: 4200
+        direction: lent
+      tags: ["khata", "ravi", "overdue"]
+      source: text
+      status: saved
+      risk_tier: high
+      confidence: 1.0
+      flags:
+        - code: risk_tier_high
+          reason: "Money entries are always high risk"
+        - code: overdue
+          days: 21
+          person: "Ravi"
+      due_at: "2026-11-11T00:00:00Z"
+      done: false
+      crop_ref: null
+      created_at: "2026-11-11T10:00:00Z"
+      updated_at: "2026-12-02T18:00:00Z"
+      revision: 2
+      links:
+        - target_id: "a7b8c9d0-e1f2-3456-ghij-789012345678"
+          kind: same_person
+          weight: 1.0
+
+    EntryKhata2:
+      id: "a7b8c9d0-e1f2-3456-ghij-789012345678"
+      type: khata
+      title: "Ravi - Repaid ₹1,000"
+      body: "Partial repayment from Ravi"
+      fields:
+        person: "Ravi"
+        amount: 1000
+        direction: received
+      tags: ["khata", "ravi", "repayment"]
+      source: text
+      status: saved
+      risk_tier: high
+      confidence: 1.0
+      flags:
+        - code: risk_tier_high
+          reason: "Money entries are always high risk"
+      due_at: null
+      done: false
+      crop_ref: null
+      created_at: "2026-12-01T14:00:00Z"
+      updated_at: "2026-12-01T14:00:00Z"
+      revision: 1
+      links:
+        - target_id: "f6a7b8c9-d0e1-2345-fghi-678901234567"
+          kind: same_person
+          weight: 1.0
+
+    EntryMath:
+      id: "b8c9d0e1-f2a3-4567-hijk-890123456789"
+      type: math
+      title: "Grocery bill"
+      body: "Items: 50 + 60 + 45 + 35 + 40"
+      fields:
+        expression: "50 + 60 + 45 + 35 + 40"
+        written_total: 230
+        computed_total: 225
+      tags: ["math", "shopping"]
+      source: photo
+      status: needs_confirm
+      risk_tier: high
+      confidence: 0.97
+      flags:
+        - code: sum_mismatch
+          written: 230
+          computed: 225
+        - code: risk_tier_high
+          reason: "Math with sum mismatch is high risk"
+      due_at: null
+      done: false
+      crop_ref: "crop_math.jpg"
+      created_at: "2026-12-02T16:30:00Z"
+      updated_at: "2026-12-02T16:30:00Z"
+      revision: 1
+      links: []
+
+    EntryPlace:
+      id: "c9d0e1f2-a3b4-5678-ijkl-901234567890"
+      type: place
+      title: "PVP Square Mall"
+      body: "Main shopping mall on MG Road, Vijayawada"
+      fields:
+        address: "MG Road, Vijayawada, Andhra Pradesh 520002"
+        latitude: 16.5062
+        longitude: 80.6480
+      tags: ["mall", "shopping", "vijayawada"]
+      source: text
+      status: saved
+      risk_tier: low
+      confidence: 0.99
+      flags: []
+      due_at: null
+      done: false
+      crop_ref: null
+      created_at: "2026-12-02T16:00:00Z"
+      updated_at: "2026-12-02T16:00:00Z"
+      revision: 1
+      links: []
+
+    EntryThing:
+      id: "d0e1f2a3-b4c5-6789-jklm-012345678901"
+      type: thing
+      title: "Samsung Galaxy M15"
+      body: "Demo phone for Pocket Brain. 6.5\" Super AMOLED, 50MP camera, 6000mAh battery."
+      fields:
+        category: "electronics"
+        brand: "Samsung"
+        model: "Galaxy M15"
+        purchase_date: "2026-01-15"
+      tags: ["phone", "demo", "electronics"]
+      source: text
+      status: saved
+      risk_tier: low
+      confidence: 1.0
+      flags: []
+      due_at: null
+      done: false
+      crop_ref: null
+      created_at: "2026-12-02T15:30:00Z"
+      updated_at: "2026-12-02T15:30:00Z"
+      revision: 1
+      links: []
+
+    EntryOther:
+      id: "e1f2a3b4-c5d6-7890-klmn-123456789012"
+      type: other
+      title: "Random note"
+      body: "This is an uncategorized entry"
+      fields: {}
+      tags: ["misc"]
+      source: text
+      status: saved
+      risk_tier: low
+      confidence: 0.8
+      flags: []
+      due_at: null
+      done: false
+      crop_ref: null
+      created_at: "2026-12-02T15:00:00Z"
+      updated_at: "2026-12-02T15:00:00Z"
+      revision: 1
+      links: []
+
+    EntryUnsure:
+      id: "f2a3b4c5-d6e7-8901-lmno-234567890123"
+      type: unsure
+      title: "Unclear handwriting"
+      body: "Could not determine type from scan"
+      fields: {}
+      tags: ["unclear"]
+      source: photo
+      status: needs_confirm
+      risk_tier: medium
+      confidence: 0.45
+      flags:
+        - code: low_confidence
+          value: 0.45
+      due_at: null
+      done: false
+      crop_ref: "crop_unclear.jpg"
+      created_at: "2026-12-02T14:30:00Z"
+      updated_at: "2026-12-02T14:30:00Z"
+      revision: 1
+      links: []

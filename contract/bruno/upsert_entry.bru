@@ -1,0 +1,35 @@
+meta {
+  name: Upsert Entry
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/v0/entries
+  auth: none
+  headers: {
+    "Accept": "application/json",
+    "Content-Type": "application/json",
+    "X-PB-Token": "{{token}}"
+  }
+  body: {
+    "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "type": "todo",
+    "title": "Buy groceries",
+    "body": "Milk, eggs, bread, fruits",
+    "fields": {},
+    "tags": ["shopping", "home"],
+    "source": "text",
+    "status": "saved",
+    "risk_tier": "low",
+    "confidence": 0.95,
+    "flags": [],
+    "due_at": "2026-12-03T10:00:00Z",
+    "done": false,
+    "crop_ref": null,
+    "created_at": "2026-12-02T18:00:00Z",
+    "updated_at": "2026-12-02T18:00:00Z",
+    "revision": 1,
+    "links": []
+  }
+}

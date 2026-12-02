@@ -1,0 +1,13 @@
+meta {
+  name: Event Stream (SSE)
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/v0/stream?token={{token}}
+  auth: none
+  headers: {
+    "Accept": "text/event-stream"
+  }
+}

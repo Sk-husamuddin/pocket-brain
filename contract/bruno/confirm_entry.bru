@@ -1,0 +1,28 @@
+meta {
+  name: Confirm Entry
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/v0/entries/{{entryId}}/confirm
+  auth: none
+  headers: {
+    "Accept": "application/json",
+    "Content-Type": "application/json",
+    "X-PB-Token": "{{token}}"
+  }
+  body: {
+    "action": "confirm",
+    "edits": {
+      "title": "Azithromycin 500mg",
+      "fields": {
+        "dose": "500 mg"
+      }
+    },
+    "choose": {
+      "sum": "computed"
+    },
+    "acknowledged_crop": true
+  }
+}

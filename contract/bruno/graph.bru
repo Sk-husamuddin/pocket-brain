@@ -1,0 +1,14 @@
+meta {
+  name: Get Graph
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/v0/graph?limit=50
+  auth: none
+  headers: {
+    "Accept": "application/json",
+    "X-PB-Token": "{{token}}"
+  }
+}

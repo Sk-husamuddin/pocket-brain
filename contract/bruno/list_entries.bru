@@ -1,0 +1,14 @@
+meta {
+  name: List Entries
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/v0/entries?limit=20
+  auth: none
+  headers: {
+    "Accept": "application/json",
+    "X-PB-Token": "{{token}}"
+  }
+}

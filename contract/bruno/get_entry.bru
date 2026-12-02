@@ -1,0 +1,14 @@
+meta {
+  name: Get Entry
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/v0/entries/{{entryId}}
+  auth: none
+  headers: {
+    "Accept": "application/json",
+    "X-PB-Token": "{{token}}"
+  }
+}

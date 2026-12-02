@@ -1,0 +1,13 @@
+meta {
+  name: Health Check
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/v0/health
+  auth: none
+  headers: {
+    "Accept": "application/json"
+  }
+}

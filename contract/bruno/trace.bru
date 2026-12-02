@@ -1,0 +1,14 @@
+meta {
+  name: Get Trace
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/v0/trace/{{entryId}}
+  auth: none
+  headers: {
+    "Accept": "application/json",
+    "X-PB-Token": "{{token}}"
+  }
+}
