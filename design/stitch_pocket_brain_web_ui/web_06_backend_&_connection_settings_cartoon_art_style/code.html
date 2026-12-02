@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>Pocket Brain - Neo-Comic Intelligence System</title><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-tint": "#006d43",
+          "secondary-fixed-dim": "#ddb7ff",
+          "outline-variant": "#bacbbd",
+          "secondary": "#8127cf",
+          "surface-container": "#efebff",
+          "tertiary": "#b31f56",
+          "error-container": "#ffdad6",
+          "bubblegum-pink": "#ff5c8d",
+          "surface-container-low": "#f6f2ff",
+          "outline": "#6b7b6f",
+          "sunny-marigold": "#fbbf24",
+          "on-primary": "#ffffff",
+          "on-secondary-fixed": "#2c0051",
+          "electric-violet": "#a855f7",
+          "on-tertiary-fixed": "#3f0018",
+          "tertiary-container": "#ffb9c7",
+          "on-surface-variant": "#3b4a40",
+          "on-primary-fixed-variant": "#005232",
+          "inverse-primary": "#00e292",
+          "on-tertiary-fixed-variant": "#8f003f",
+          "on-primary-fixed": "#002111",
+          "secondary-container": "#9c48ea",
+          "on-secondary": "#ffffff",
+          "on-surface": "#181445",
+          "on-error-container": "#93000a",
+          "on-error": "#ffffff",
+          "surface-container-lowest": "#ffffff",
+          "canvas-tint": "#f4f0ea",
+          "primary-fixed": "#51ffad",
+          "error": "#ba1a1a",
+          "on-secondary-container": "#fffbff",
+          "secondary-fixed": "#f0dbff",
+          "surface-container-highest": "#e3dfff",
+          "on-secondary-fixed-variant": "#6900b3",
+          "primary-fixed-dim": "#00e292",
+          "primary-container": "#10e896",
+          "surface-container-high": "#e9e5ff",
+          "surface-variant": "#e3dfff",
+          "ink-black": "#1e1b4b",
+          "sky-pop": "#38bdf8",
+          "canvas-cream": "#fffdf5",
+          "on-tertiary": "#ffffff",
+          "tertiary-fixed": "#ffd9df",
+          "on-primary-container": "#00633d",
+          "inverse-on-surface": "#f3eeff",
+          "surface-bright": "#fcf8ff",
+          "on-tertiary-container": "#a7134d",
+          "electric-lime": "#10e896",
+          "primary": "#006d43",
+          "surface-dim": "#dad6ff",
+          "surface": "#fcf8ff",
+          "inverse-surface": "#2d2a5b",
+          "tertiary-fixed-dim": "#ffb1c1",
+          "on-background": "#181445",
+          "background": "#fcf8ff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.5rem",
+          "space-xs": "0.25rem",
+          "gutter": "1rem",
+          "margin-desktop": "2rem",
+          "gutter-desktop": "1.5rem",
+          "space-md": "1rem",
+          "margin": "1.25rem",
+          "space-sm": "0.5rem",
+          "space-xl": "2rem"
+        },
+        "fontFamily": {
+          "display-hero": [
+            "Bricolage Grotesque"
+          ],
+          "label-md": [
+            "Plus Jakarta Sans"
+          ],
+          "body-md": [
+            "Plus Jakarta Sans"
+          ],
+          "label-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "label-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "body-lg": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-lg": [
+            "Bricolage Grotesque"
+          ],
+          "body-sm": [
+            "Plus Jakarta Sans"
+          ],
+          "headline-xl": [
+            "Bricolage Grotesque"
+          ],
+          "headline-sm": [
+            "Bricolage Grotesque"
+          ],
+          "headline-md": [
+            "Bricolage Grotesque"
+          ],
+          "display-hero-mobile": [
+            "Bricolage Grotesque"
+          ]
+        },
+        "fontSize": {
+          "display-hero": [
+            "44px",
+            {
+              "lineHeight": "52px",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "800"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.03em",
+              "fontWeight": "800"
+            }
+          ],
+          "body-md": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "500"
+            }
+          ],
+          "label-lg": [
+            "14px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "800"
+            }
+          ],
+          "label-sm": [
+            "10px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.05em",
+              "fontWeight": "800"
+            }
+          ],
+          "body-lg": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "30px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-xl": [
+            "32px",
+            {
+              "lineHeight": "38px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "800"
+            }
+          ],
+          "headline-sm": [
+            "16px",
+            {
+              "lineHeight": "22px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "26px",
+              "letterSpacing": "0em",
+              "fontWeight": "700"
+            }
+          ],
+          "display-hero-mobile": [
+            "34px",
+            {
+              "lineHeight": "42px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "800"
+            }
+          ]
+        }
+      }
+    }
+  };</script></head><body class="bg-canvas-cream font-body-md text-on-surface antialiased min-h-screen flex flex-col selection:bg-electric-lime selection:text-ink-black"><header class="fixed top-0 left-0 right-0 z-50 bg-canvas-cream border-b-[2.5px] border-ink-black shadow-[0_3px_0px_#1e1b4b]"><div class="h-20 w-full px-margin-desktop flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><div class="flex items-center gap-space-xs bg-sunny-marigold border-[2.5px] border-ink-black rounded-xl px-3 py-1.5 shadow-[3px_3px_0px_#1e1b4b] transform -rotate-1"><span class="material-symbols-outlined text-ink-black text-[22px]">psychology</span><span class="font-headline-sm text-headline-sm uppercase tracking-tight text-ink-black">Pocket Brain</span></div><span class="bg-bubblegum-pink text-canvas-cream font-label-sm text-label-sm border-[2px] border-ink-black rounded-full px-2 py-0.5 shadow-[2px_2px_0px_#1e1b4b] uppercase font-bold tracking-wider">WEB V2.4</span></div><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-ink-black border-[2.5px] border-ink-black shadow-[3px_3px_0px_#1e1b4b] font-label-lg"><a class="px-3 py-2 rounded-xl text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all" data-path="knowledge-constellation" href="#">Knowledge Constellation (Graph)</a><a class="px-3 py-2 rounded-xl text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all" data-path="agent-theatre" href="#">Agent Theatre</a><a class="px-3 py-2 rounded-xl text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all" data-path="glass-box-viewer" href="#">Glass Box Viewer</a><a class="px-3 py-2 rounded-xl text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all" data-path="judge-dashboard-claims" href="#">Judge Dashboard &amp; Claims</a><a class="px-3 py-2 rounded-xl text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all" data-path="entry-vault-list" href="#">Entry Vault &amp; List</a><a aria-current="page" class="px-3 py-2 rounded-xl transition-all bg-primary-container text-ink-black border-[2.5px] border-ink-black shadow-[3px_3px_0px_#1e1b4b] font-label-lg" data-path="backend-connection" href="#">Backend &amp; Connection (WEB-06)</a></nav><div class="flex items-center gap-space-sm"><div class="relative flex items-center"><select class="appearance-none bg-surface-container-lowest font-label-sm text-label-sm text-ink-black border-[2.5px] border-ink-black rounded-xl pl-3 pr-8 py-2 shadow-[2px_2px_0px_#1e1b4b] cursor-pointer focus:outline-none focus:bg-surface-bright"><option>Offline Laptop Hub</option><option>Mock Server</option><option>Cloud Sync</option></select><span class="material-symbols-outlined text-ink-black text-[18px] absolute right-2 pointer-events-none">arrow_drop_down</span></div><span class="hidden sm:inline-flex items-center gap-1 bg-electric-lime text-ink-black border-[2px] border-ink-black rounded-full px-2.5 py-1 text-label-sm font-label-sm shadow-[2px_2px_0px_#1e1b4b] font-bold tracking-wider"><span class="w-2 h-2 rounded-full bg-ink-black animate-pulse"></span>ZERO-CLOUD LOCAL</span><button class="flex items-center gap-1 bg-secondary text-on-secondary font-label-sm text-label-sm uppercase px-3 py-2 rounded-xl border-[2.5px] border-ink-black shadow-[3px_3px_0px_#1e1b4b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"><span class="material-symbols-outlined text-[16px]">bolt</span>Demo Mode</button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center border-[2px] border-ink-black shadow-[2px_2px_0px_#1e1b4b]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div><div class="h-9 bg-surface-container-high border-t-[2px] border-ink-black px-margin-desktop flex items-center justify-between font-label-sm text-label-sm text-ink-black"><div class="flex items-center gap-space-xs truncate"><span class="material-symbols-outlined text-[16px] text-tertiary">terminal</span><span class="tracking-wider uppercase font-bold truncate">SYSTEM CONNECTION &amp; CAPABILITIES MATRIX • CONTRACT V0.1</span></div><div class="flex items-center gap-space-md shrink-0"><div class="flex items-center gap-1.5 bg-canvas-cream border-[1.5px] border-ink-black px-2 py-0.5 rounded-full shadow-[1px_1px_0px_#1e1b4b]"><span class="w-2 h-2 rounded-full bg-primary-container border-[1px] border-ink-black"></span><span class="font-label-sm text-label-sm uppercase font-extrabold">LIVE SYNC: ACTIVE</span></div><div class="flex items-center gap-1 font-label-sm text-label-sm font-bold text-on-surface-variant"><span class="material-symbols-outlined text-[14px]">speed</span><span>Ping: 4ms Local</span></div></div></div></header><main class="w-full pt-28 bg-canvas-cream flex-1 pb-16"><div class="flex flex-col w-full">
+<div class="w-full px-margin-desktop py-space-lg flex flex-col gap-space-lg">
+<!-- Top Banner / Header Card -->
+<div class="w-full bg-surface-container-high rounded-xl p-space-md sm:p-space-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md shadow-xl relative overflow-hidden">
+<!-- Decorative Backdrop Graphic Element -->
+<div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-sunny-marigold opacity-20 pointer-events-none transform rotate-12"></div>
+<div class="absolute left-1/3 -top-12 w-32 h-32 rounded-full bg-electric-lime opacity-15 pointer-events-none"></div>
+<div class="flex flex-col gap-space-xs z-10 max-w-3xl">
+<!-- Speech Bubble Overline -->
+<div class="inline-flex items-center gap-2 self-start bg-bubblegum-pink text-canvas-cream px-3 py-1 rounded-full shadow-md font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">sensors</span>
+<span>Engine Hub &amp; Capabilities Switchboard</span>
+</div>
+<h1 class="font-headline-xl text-headline-xl text-ink-black tracking-tight mt-1">
+          Active Backend Target: <span class="bg-primary-container text-on-primary-container px-2 py-0.5 rounded-lg">Local Laptop Hub (Port 8000)</span>
+</h1>
+<div class="flex flex-wrap items-center gap-space-sm mt-1">
+<div class="inline-flex items-center gap-1.5 bg-surface-container-lowest px-3 py-1 rounded-full shadow-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-primary-container animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-ink-black font-extrabold uppercase">Telemetry Synchronized</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Last Sync: 3 minutes ago (3 items flushed to SQLite vault)</span>
+</div>
+</div>
+<!-- Quick Action Buttons -->
+<div class="flex flex-wrap items-center gap-space-xs sm:gap-space-sm z-10 w-full lg:w-auto mt-2 lg:mt-0">
+<button class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-electric-lime text-ink-black px-4 py-2.5 rounded-xl shadow-md font-label-lg text-label-lg active:translate-x-0.5 active:translate-y-0.5 transition-all" id="btn-sync-now">
+<span class="material-symbols-outlined text-[18px]">sync</span>
+<span>Sync Now</span>
+</button>
+<button class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 bg-surface-container-lowest text-ink-black px-4 py-2.5 rounded-xl shadow-md font-label-lg text-label-lg hover:bg-surface-bright active:translate-x-0.5 active:translate-y-0.5 transition-all" id="btn-switch-mock">
+<span class="material-symbols-outlined text-[18px] text-secondary">science</span>
+<span>Switch to Mock</span>
+</button>
+<button class="inline-flex items-center justify-center gap-1.5 bg-sunny-marigold text-ink-black px-3 py-2.5 rounded-xl shadow-md font-label-md text-label-md active:translate-x-0.5 active:translate-y-0.5 transition-all" id="btn-ping">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span>Ping: <strong id="ping-val">4ms</strong></span>
+</button>
+</div>
+</div>
+<!-- Layout Grid: Backend Selector & Visual Node Map -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-lg">
+<!-- Backend Selector (WEB-S1) -->
+<div class="xl:col-span-8 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-7 h-7 rounded-lg bg-electric-violet text-canvas-cream flex items-center justify-center font-headline-sm text-headline-sm">1</span>
+<h2 class="font-headline-lg text-headline-lg text-ink-black">Backend Connection Profiles (WEB-S1)</h2>
+</div>
+<span class="bg-secondary-fixed text-on-secondary-fixed px-2.5 py-1 rounded-full font-label-sm text-label-sm">SELECTIVE PROTOCOL v0.1</span>
+</div>
+<!-- Radio Cards Stack -->
+<div class="flex flex-col gap-space-sm" id="backend-card-stack">
+<!-- Card A: Local Laptop Hub (Selected) -->
+<div class="backend-option bg-surface-container-lowest rounded-xl p-space-md shadow-lg transition-all cursor-pointer relative" data-target="laptop">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-electric-lime text-ink-black flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+<span class="material-symbols-outlined text-[24px]">laptop_mac</span>
+</div>
+<div>
+<div class="flex flex-wrap items-center gap-2">
+<h3 class="font-headline-md text-headline-md text-ink-black">Local Laptop Hub</h3>
+<span class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">AIR-GAP COMPLIANT</span>
+<span class="bg-surface-container text-secondary font-label-sm text-label-sm px-2 py-0.5 rounded-full">ACTIVE PROFILE</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+                    FastAPI + LangGraph orchestration node over local Wi-Fi / USB bridge.
+                  </p>
+<div class="flex flex-wrap items-center gap-space-sm mt-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="bg-surface-container px-2 py-0.5 rounded text-ink-black font-mono">http://192.168.1.104:8000</span>
+<span class="inline-flex items-center gap-1 text-primary font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span> 4ms Realtime RTT
+                    </span>
+<span>Zero Cloud Outflow</span>
+</div>
+</div>
+</div>
+<div class="sm:self-center shrink-0 flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center text-ink-black">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card B: Mock Server -->
+<div class="backend-option bg-canvas-cream rounded-xl p-space-md shadow-md transition-all cursor-pointer relative opacity-90 hover:opacity-100" data-target="mock">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-sunny-marigold text-ink-black flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+<span class="material-symbols-outlined text-[24px]">science</span>
+</div>
+<div>
+<div class="flex flex-wrap items-center gap-2">
+<h3 class="font-headline-md text-headline-md text-ink-black">Fixture Mock Server</h3>
+<span class="bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">DEMO READY</span>
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-2 py-0.5 rounded-full">STANDALONE TEST</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+                    Deterministic static responses, synthetic network latency injections &amp; sample assertions.
+                  </p>
+<div class="flex flex-wrap items-center gap-space-sm mt-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="bg-surface-container px-2 py-0.5 rounded text-ink-black font-mono">mock://contract-v0</span>
+<span class="text-secondary font-bold">100% Deterministic</span>
+<span>Isolated Sandbox</span>
+</div>
+</div>
+</div>
+<div class="sm:self-center shrink-0 flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-outline">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container"></span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card C: Cloud Sync -->
+<div class="backend-option bg-canvas-cream rounded-xl p-space-md shadow-md transition-all cursor-pointer relative opacity-90 hover:opacity-100" data-target="cloud">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-bubblegum-pink text-canvas-cream flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+<span class="material-symbols-outlined text-[24px]">cloud_sync</span>
+</div>
+<div>
+<div class="flex flex-wrap items-center gap-2">
+<h3 class="font-headline-md text-headline-md text-ink-black">Cloud Sync (Supabase Remote)</h3>
+<span class="bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">REQUIRES WI-FI • OPT-IN ONLY</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">
+                    PostgreSQL replica, row-level encrypted attachments &amp; multi-client remote backup.
+                  </p>
+<div class="flex flex-wrap items-center gap-space-sm mt-2 text-on-surface-variant font-label-sm text-label-sm">
+<span class="bg-surface-container px-2 py-0.5 rounded text-ink-black font-mono">https://vault.pocketbrain.internal</span>
+<span class="text-tertiary font-bold">Encrypted End-to-End</span>
+<span>Optional Sync</span>
+</div>
+</div>
+</div>
+<div class="sm:self-center shrink-0 flex items-center gap-3">
+<div class="w-6 h-6 rounded-full bg-surface-container-high flex items-center justify-center text-outline">
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container"></span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Live Pipeline Diagram / Network Topology SVG -->
+<div class="xl:col-span-4 flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-7 h-7 rounded-lg bg-sky-pop text-ink-black flex items-center justify-center font-headline-sm text-headline-sm">2</span>
+<h2 class="font-headline-lg text-headline-lg text-ink-black">Topology View</h2>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">AIR-GAP TOPOLOGY</span>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-lg flex flex-col justify-between h-full gap-space-md">
+<div class="flex items-center justify-between bg-surface-container-low px-3 py-2 rounded-lg">
+<span class="font-label-md text-label-md text-ink-black">Topology Architecture</span>
+<span class="bg-electric-lime text-ink-black font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">ZERO LEAKAGE</span>
+</div>
+<!-- Inline Comic Network Schematic SVG -->
+<div class="w-full flex items-center justify-center py-2">
+<svg class="w-full h-auto max-w-[340px]" viewbox="0 0 340 210" xmlns="http://www.w3.org/2000/svg">
+<rect fill="#efebff" height="70" rx="8" stroke="#1e1b4b" stroke-width="2.5" width="90" x="10" y="15"></rect>
+<text fill="#1e1b4b" font-family="Plus Jakarta Sans" font-size="11" font-weight="800" text-anchor="middle" x="55" y="45">CLIENT WEB</text>
+<text fill="#8127cf" font-family="Plus Jakarta Sans" font-size="9" font-weight="600" text-anchor="middle" x="55" y="65">React UI</text>
+<!-- Connection Cable A -->
+<path d="M 100 50 L 160 50" stroke="#1e1b4b" stroke-dasharray="4 3" stroke-width="3"></path>
+<circle cx="130" cy="50" fill="#10e896" r="4" stroke="#1e1b4b" stroke-width="1.5"></circle>
+<!-- Local Host Node -->
+<rect fill="#10e896" height="85" rx="8" stroke="#1e1b4b" stroke-width="2.5" width="160" x="160" y="10"></rect>
+<text fill="#1e1b4b" font-family="Plus Jakarta Sans" font-size="12" font-weight="800" text-anchor="middle" x="240" y="38">LOCAL LAPTOP HUB</text>
+<text fill="#005232" font-family="Plus Jakarta Sans" font-size="10" font-weight="600" text-anchor="middle" x="240" y="58">FastAPI :8000</text>
+<text fill="#1e1b4b" font-family="Plus Jakarta Sans" font-size="9" font-weight="700" text-anchor="middle" x="240" y="75">SQLite + LangGraph</text>
+<!-- Barrier / Air-Gap Line -->
+<line stroke="#ff5c8d" stroke-dasharray="6 4" stroke-width="2.5" x1="20" x2="320" y1="120" y2="120"></line>
+<rect fill="#ff5c8d" height="20" rx="6" width="140" x="100" y="110"></rect>
+<text fill="#ffffff" font-family="Plus Jakarta Sans" font-size="9" font-weight="800" text-anchor="middle" x="170" y="124">PHYSICAL AIR GAP</text>
+<!-- Cloud Isolated Block -->
+<rect fill="#efebff" height="55" opacity="0.6" rx="8" stroke="#6b7b6f" stroke-dasharray="3 3" stroke-width="2" width="160" x="90" y="145"></rect>
+<text fill="#3b4a40" font-family="Plus Jakarta Sans" font-size="10" font-weight="700" text-anchor="middle" x="170" y="170">PUBLIC INTERNET</text>
+<text fill="#ba1a1a" font-family="Plus Jakarta Sans" font-size="8" font-weight="600" text-anchor="middle" x="170" y="188">SYNC OPTIONAL • BLOCKED</text>
+</svg>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-xl flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-bold text-ink-black">Local Synapse Channel:</span>
+<span class="bg-primary-container text-ink-black font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">192.168.1.104</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Contract Capabilities Matrix (GET /v0/capabilities) -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md sm:p-space-lg shadow-xl flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-xl bg-sunny-marigold text-ink-black flex items-center justify-center font-headline-sm text-headline-sm shadow-sm">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h2 class="font-headline-lg text-headline-lg text-ink-black">GET /v0/capabilities Matrix</h2>
+<span class="bg-surface-container text-secondary font-mono font-bold text-label-sm px-2 py-0.5 rounded">REST V0</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Live hardware validation flags reported directly from the selected local engine.</p>
+</div>
+</div>
+<div class="flex items-center gap-2 self-start sm:self-auto">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Contract Version:</span>
+<span class="bg-surface-container-high px-2 py-1 rounded-md font-mono font-bold text-label-sm text-ink-black">v0.1-sadik-spec</span>
+</div>
+</div>
+<!-- Capability Cards Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm" id="capabilities-grid">
+<!-- Cap 1: OCR -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col justify-between gap-space-xs shadow-sm hover:translate-y-[-2px] transition-transform">
+<div class="flex items-center justify-between">
+<span class="font-mono text-label-sm text-ink-black font-extrabold truncate">ocr_on_device</span>
+<span class="bg-primary-container text-ink-black font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">TRUE</span>
+</div>
+<div class="flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-primary text-[18px]">document_scanner</span>
+<span class="font-body-sm text-body-sm text-ink-black font-semibold">PP-OCRv5 mobile isolate</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Embedded inference runtime</span>
+</div>
+<!-- Cap 2: Agent Loop -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col justify-between gap-space-xs shadow-sm hover:translate-y-[-2px] transition-transform">
+<div class="flex items-center justify-between">
+<span class="font-mono text-label-sm text-ink-black font-extrabold truncate">agent_loop</span>
+<span class="bg-primary-container text-ink-black font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">TRUE</span>
+</div>
+<div class="flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">psychology</span>
+<span class="font-body-sm text-body-sm text-ink-black font-semibold">Perceive → Plan → Act</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">LangGraph cyclic state graph</span>
+</div>
+<!-- Cap 3: Math Invariants -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col justify-between gap-space-xs shadow-sm hover:translate-y-[-2px] transition-transform">
+<div class="flex items-center justify-between">
+<span class="font-mono text-label-sm text-ink-black font-extrabold truncate">math_invariants</span>
+<span class="bg-primary-container text-ink-black font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">TRUE</span>
+</div>
+<div class="flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-tertiary text-[18px]">calculate</span>
+<span class="font-body-sm text-body-sm text-ink-black font-semibold">AST symbolic checker</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Deterministic assertion kernel</span>
+</div>
+<!-- Cap 4: Cloud Assist (Disabled) -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col justify-between gap-space-xs shadow-sm opacity-90 hover:translate-y-[-2px] transition-transform">
+<div class="flex items-center justify-between">
+<span class="font-mono text-label-sm text-ink-black font-extrabold truncate">cloud_assist</span>
+<span class="bg-sunny-marigold text-ink-black font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">FALSE</span>
+</div>
+<div class="flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-outline text-[18px]">cloud_off</span>
+<span class="font-body-sm text-body-sm text-ink-black font-semibold">Strict air-gap lockout</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Disabled by user policy</span>
+</div>
+<!-- Cap 5: GPS offline pack -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col justify-between gap-space-xs shadow-sm hover:translate-y-[-2px] transition-transform">
+<div class="flex items-center justify-between">
+<span class="font-mono text-label-sm text-ink-black font-extrabold truncate">where_am_i_gps</span>
+<span class="bg-primary-container text-ink-black font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">TRUE</span>
+</div>
+<div class="flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-sky-pop text-[18px]">pin_drop</span>
+<span class="font-body-sm text-body-sm text-ink-black font-semibold">GeoNames offline pack</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Local spatial lookup database</span>
+</div>
+<!-- Cap 6: Biometric Khata -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col justify-between gap-space-xs shadow-sm hover:translate-y-[-2px] transition-transform">
+<div class="flex items-center justify-between">
+<span class="font-mono text-label-sm text-ink-black font-extrabold truncate">biometric_khata</span>
+<span class="bg-primary-container text-ink-black font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">TRUE</span>
+</div>
+<div class="flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-secondary text-[18px]">fingerprint</span>
+<span class="font-body-sm text-body-sm text-ink-black font-semibold">Hardware Secure Enclave</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Khata financial passkey</span>
+</div>
+<!-- Cap 7: Obsidian Vault Sync -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col justify-between gap-space-xs shadow-sm hover:translate-y-[-2px] transition-transform">
+<div class="flex items-center justify-between">
+<span class="font-mono text-label-sm text-ink-black font-extrabold truncate">obsidian_vault_sync</span>
+<span class="bg-primary-container text-ink-black font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">TRUE</span>
+</div>
+<div class="flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-primary text-[18px]">markdown</span>
+<span class="font-body-sm text-body-sm text-ink-black font-semibold">Markdown YAML output</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bidirectional folder link</span>
+</div>
+<!-- Cap 8: Speech Transcribe -->
+<div class="bg-surface-container-low rounded-xl p-space-sm flex flex-col justify-between gap-space-xs shadow-sm hover:translate-y-[-2px] transition-transform">
+<div class="flex items-center justify-between">
+<span class="font-mono text-label-sm text-ink-black font-extrabold truncate">speech_transcribe</span>
+<span class="bg-primary-container text-ink-black font-label-sm text-label-sm px-2 py-0.5 rounded-full font-bold">TRUE</span>
+</div>
+<div class="flex items-center gap-1.5 mt-2">
+<span class="material-symbols-outlined text-bubblegum-pink text-[18px]">mic</span>
+<span class="font-body-sm text-body-sm text-ink-black font-semibold">Local whisper.tflite</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">On-chip audio-to-text kernel</span>
+</div>
+</div>
+</div>
+<!-- Live Network & Telemetry Inspector (WEB-S2) -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md sm:p-space-lg shadow-xl flex flex-col gap-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-xl bg-electric-lime text-ink-black flex items-center justify-center font-headline-sm text-headline-sm shadow-sm">
+<span class="material-symbols-outlined text-[20px]">terminal</span>
+</div>
+<div>
+<h2 class="font-headline-lg text-headline-lg text-ink-black">Live Network &amp; Telemetry Inspector (WEB-S2)</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Contract stream listener &amp; RPC transaction monitor.</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="bg-surface-container-high text-ink-black px-3 py-1 rounded-lg font-label-sm text-label-sm hover:bg-surface-container active:scale-95 transition-all" id="btn-clear-logs">
+            Clear Logs
+          </button>
+<span class="flex items-center gap-1 font-label-sm text-label-sm font-extrabold text-primary">
+<span class="w-2 h-2 rounded-full bg-primary animate-ping"></span> LISTENING
+          </span>
+</div>
+</div>
+<!-- Monospaced Comic Terminal Box -->
+<div class="w-full bg-ink-black text-canvas-cream rounded-xl p-space-md shadow-md flex flex-col gap-space-xs font-mono text-label-sm overflow-hidden">
+<div class="flex items-center justify-between pb-2 mb-1 opacity-70">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-full bg-bubblegum-pink"></span>
+<span class="w-3 h-3 rounded-full bg-sunny-marigold"></span>
+<span class="w-3 h-3 rounded-full bg-electric-lime"></span>
+<span class="ml-2 font-mono text-[11px] text-surface-container-high">stream_monitor: /v0/stream [EventSource]</span>
+</div>
+<span class="text-[11px] text-surface-container">AUTO-FLUSH ON</span>
+</div>
+<!-- Terminal Logs Container -->
+<div class="flex flex-col gap-1.5 max-h-56 overflow-y-auto pr-1" id="terminal-lines">
+<div class="flex items-start gap-2">
+<span class="text-secondary-fixed-dim shrink-0">[18:04:12.102]</span>
+<span class="text-electric-lime font-bold shrink-0">GET</span>
+<span class="text-canvas-cream">/v0/capabilities</span>
+<span class="text-sunny-marigold shrink-0">→ 200 OK</span>
+<span class="text-outline-variant text-[11px] ml-auto shrink-0">8ms</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="text-secondary-fixed-dim shrink-0">[18:04:15.844]</span>
+<span class="text-electric-lime font-bold shrink-0">GET</span>
+<span class="text-canvas-cream">/v0/entries?since=2026-12-02T18:00:00Z</span>
+<span class="text-sunny-marigold shrink-0">→ 200 OK</span>
+<span class="text-primary-container text-[11px] ml-auto shrink-0">[14 items, 42KB]</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="text-secondary-fixed-dim shrink-0">[18:04:22.019]</span>
+<span class="text-bubblegum-pink font-bold shrink-0">POST</span>
+<span class="text-canvas-cream">/v0/entries</span>
+<span class="text-sunny-marigold shrink-0">→ 201 Created</span>
+<span class="text-sky-pop text-[11px] ml-auto shrink-0">(id: PB-884, rev: 3)</span>
+</div>
+<div class="flex items-start gap-2 bg-inverse-surface p-1 rounded">
+<span class="text-secondary-fixed-dim shrink-0">[18:04:25.001]</span>
+<span class="text-sky-pop font-bold shrink-0">STREAM</span>
+<span class="text-canvas-cream">/v0/stream</span>
+<span class="text-electric-lime shrink-0">→ CONNECTED</span>
+<span class="text-canvas-tint text-[11px] ml-auto shrink-0">EventSource active (keep-alive 15s)</span>
+</div>
+</div>
+</div>
+<!-- Sync Statistics Metrics Bar -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm pt-space-xs">
+<div class="bg-surface-container p-space-sm rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">outbox</span>
+<span class="font-label-md text-label-md text-ink-black">Outbox Backlog:</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary">0 items</span>
+</div>
+<div class="bg-surface-container p-space-sm rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-ink-black text-[20px]">tag</span>
+<span class="font-label-md text-label-md text-ink-black">Vault Hash:</span>
+</div>
+<span class="font-mono font-bold text-label-md text-ink-black bg-surface-container-lowest px-2 py-0.5 rounded">sha256:8f2a..c4</span>
+</div>
+<div class="bg-surface-container p-space-sm rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[20px]">hub</span>
+<span class="font-label-md text-label-md text-ink-black">P2P Synapse:</span>
+</div>
+<span class="bg-primary-container text-ink-black font-label-sm text-label-sm px-2.5 py-0.5 rounded-full font-bold">ACTIVE LOCAL</span>
+</div>
+</div>
+</div>
+<!-- Comic Warnings & Sovereignty Notice (SRS Judge Statement) -->
+<div class="w-full bg-sunny-marigold rounded-xl p-space-md sm:p-space-lg shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-sm max-w-4xl">
+<div class="w-10 h-10 rounded-xl bg-ink-black text-sunny-marigold flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[24px]">gavel</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="font-headline-md text-headline-md text-ink-black">Judge Evaluation Notice • Zero Cloud Dependency</h3>
+<span class="bg-ink-black text-canvas-cream font-label-sm text-label-sm px-2 py-0.5 rounded-full uppercase">SRS GUARANTEE</span>
+</div>
+<p class="font-body-md text-body-md text-ink-black font-medium mt-1">
+            When external internet is severed, Pocket Brain seamlessly falls back to the embedded Mock Server or local SQLite ledger without dropping screens, stuttering, or reporting auth failure. Air-gap evaluation is 100% testable right now.
+          </p>
+</div>
+</div>
+<div class="shrink-0 flex items-center gap-2 w-full md:w-auto">
+<button class="w-full md:w-auto inline-flex items-center justify-center gap-1.5 bg-ink-black text-canvas-cream px-4 py-2.5 rounded-xl font-label-lg text-label-lg active:translate-x-0.5 active:translate-y-0.5 transition-all shadow-md" id="btn-force-airgap">
+<span class="material-symbols-outlined text-[18px] text-electric-lime">power_off</span>
+<span>Simulate Offline Sever</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // Profile Selection Interactive Switching
+  const backendCards = document.querySelectorAll('.backend-option');
+  const pingDisplay = document.getElementById('ping-val');
+  const terminalLines = document.getElementById('terminal-lines');
+
+  backendCards.forEach(card => {
+    card.addEventListener('click', () => {
+      backendCards.forEach(c => {
+        c.classList.remove('bg-surface-container-lowest', 'shadow-lg');
+        c.classList.add('bg-canvas-cream', 'shadow-md', 'opacity-90');
+        const indicator = c.querySelector('.material-symbols-outlined');
+        if (indicator && indicator.innerText === 'check') {
+          indicator.parentElement.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-surface-container"></span>';
+        }
+      });
+
+      card.classList.add('bg-surface-container-lowest', 'shadow-lg');
+      card.classList.remove('bg-canvas-cream', 'shadow-md', 'opacity-90');
+
+      const target = card.dataset.target;
+      const checkContainer = card.querySelector('.shrink-0 .w-6');
+      if (checkContainer) {
+        checkContainer.className = 'w-6 h-6 rounded-full bg-primary-container flex items-center justify-center text-ink-black';
+        checkContainer.innerHTML = '<span class="material-symbols-outlined text-[16px] font-bold">check</span>';
+      }
+
+      // Add log line to terminal
+      appendTerminalLog(`TARGET_SWITCH`, `Target swapped to: ${target.toUpperCase()}`, `200 OK`, `1ms`);
+
+      if (target === 'laptop') {
+        pingDisplay.innerText = '4ms';
+      } else if (target === 'mock') {
+        pingDisplay.innerText = '0ms (simulated)';
+      } else {
+        pingDisplay.innerText = '32ms (cloud)';
+      }
+    });
+  });
+
+  // Action Buttons
+  const btnSyncNow = document.getElementById('btn-sync-now');
+  if (btnSyncNow) {
+    btnSyncNow.addEventListener('click', () => {
+      btnSyncNow.classList.add('scale-95');
+      setTimeout(() => btnSyncNow.classList.remove('scale-95'), 150);
+      appendTerminalLog(`SYNC_EVENT`, `/v0/sync/pull [SQLite delta applied]`, `200 OK`, `12ms`);
+    });
+  }
+
+  const btnSwitchMock = document.getElementById('btn-switch-mock');
+  if (btnSwitchMock) {
+    btnSwitchMock.addEventListener('click', () => {
+      const mockCard = document.querySelector('[data-target="mock"]');
+      if (mockCard) mockCard.click();
+    });
+  }
+
+  const btnPing = document.getElementById('btn-ping');
+  if (btnPing) {
+    btnPing.addEventListener('click', () => {
+      const latencies = ['3ms', '4ms', '5ms', '4ms'];
+      const picked = latencies[Math.floor(Math.random() * latencies.length)];
+      pingDisplay.innerText = picked;
+      appendTerminalLog(`PING`, `HEAD /v0/healthcheck`, `204 NO_CONTENT`, picked);
+    });
+  }
+
+  const btnClearLogs = document.getElementById('btn-clear-logs');
+  if (btnClearLogs) {
+    btnClearLogs.addEventListener('click', () => {
+      terminalLines.innerHTML = `
+        <div class="flex items-start gap-2">
+          <span class="text-secondary-fixed-dim shrink-0">[SYS]</span>
+          <span class="text-sunny-marigold font-bold shrink-0">BUFFER</span>
+          <span class="text-canvas-cream">Log buffer cleared by reviewer action.</span>
+          <span class="text-outline-variant text-[11px] ml-auto shrink-0">0ms</span>
+        </div>
+      `;
+    });
+  }
+
+  const btnForceAirgap = document.getElementById('btn-force-airgap');
+  if (btnForceAirgap) {
+    btnForceAirgap.addEventListener('click', () => {
+      appendTerminalLog(`TEST_ASSERTION`, `NETWORK DISCONNECTED: Fallback to local SQLite active.`, `AIRGAP SAFE`, `0ms`);
+      btnForceAirgap.innerHTML = '<span class="material-symbols-outlined text-[18px] text-sunny-marigold">check_circle</span><span>Airgap Verified!</span>';
+      setTimeout(() => {
+        btnForceAirgap.innerHTML = '<span class="material-symbols-outlined text-[18px] text-electric-lime">power_off</span><span>Simulate Offline Sever</span>';
+      }, 3000);
+    });
+  }
+
+  function appendTerminalLog(verb, endpoint, status, lat) {
+    const timeStr = new Date().toTimeString().split(' ')[0] + '.' + Math.floor(Math.random() * 899 + 100);
+    const row = document.createElement('div');
+    row.className = 'flex items-start gap-2';
+    row.innerHTML = `
+      <span class="text-secondary-fixed-dim shrink-0">[${timeStr}]</span>
+      <span class="text-electric-lime font-bold shrink-0">${verb}</span>
+      <span class="text-canvas-cream truncate">${endpoint}</span>
+      <span class="text-sunny-marigold shrink-0">&rarr; ${status}</span>
+      <span class="text-outline-variant text-[11px] ml-auto shrink-0">${lat}</span>
+    `;
+    terminalLines.appendChild(row);
+    terminalLines.scrollTop = terminalLines.scrollHeight;
+  }
+</script></main><footer class="w-full bg-surface-container-high border-t-[2.5px] border-ink-black py-space-md"><div class="w-full px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm"><div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-secondary text-[20px]">hub</span><span class="font-headline-sm text-headline-sm tracking-tight text-ink-black">Pocket Brain Local-First Engine</span></div><span class="bg-secondary-fixed text-on-secondary-fixed border-[2px] border-ink-black rounded-full px-2.5 py-0.5 font-label-sm text-label-sm shadow-[2px_2px_0px_#1e1b4b] uppercase font-bold">Judges &amp; Reviewers Edition</span></div><div class="flex items-center gap-space-sm"><div class="flex items-center gap-2 bg-canvas-cream border-[2px] border-ink-black px-3 py-1 rounded-full shadow-[2px_2px_0px_#1e1b4b]"><span class="w-2.5 h-2.5 rounded-full bg-primary-container border-[1.5px] border-ink-black"></span><span class="font-label-sm text-label-sm uppercase font-extrabold text-ink-black">ALL CONTRACT CAPABILITIES ONLINE</span></div><span class="font-body-sm text-body-sm text-on-surface-variant">v0.1-eval</span></div></div></footer></body></html>

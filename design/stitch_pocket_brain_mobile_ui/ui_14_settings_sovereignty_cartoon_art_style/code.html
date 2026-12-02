@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "tertiary-fixed-dim": "#ffb1c1", "surface-container": "#efebff", "surface-container-lowest": "#ffffff", "outline": "#6b7b6f", "inverse-on-surface": "#f3eeff", "error": "#ba1a1a", "on-secondary": "#ffffff", "on-primary-fixed-variant": "#005232", "tertiary-container": "#ffb9c7", "surface-container-high": "#e9e5ff", "on-background": "#181445", "surface": "#fcf8ff", "tertiary-fixed": "#ffd9df", "on-secondary-fixed-variant": "#6900b3", "surface-tint": "#006d43", "on-surface": "#181445", "on-primary": "#ffffff", "surface-bright": "#fcf8ff", "sunny-marigold": "#fbbf24", "surface-dim": "#dad6ff", "primary-fixed-dim": "#00e292", "canvas-tint": "#f4f0ea", "inverse-primary": "#00e292", "sky-pop": "#38bdf8", "electric-violet": "#a855f7", "on-error-container": "#93000a", "inverse-surface": "#2d2a5b", "background": "#fcf8ff", "primary-container": "#10e896", "electric-lime": "#10e896", "on-tertiary": "#ffffff", "on-tertiary-fixed": "#3f0018", "on-tertiary-container": "#a7134d", "on-secondary-container": "#fffbff", "on-primary-fixed": "#002111", "on-surface-variant": "#3b4a40", "surface-variant": "#e3dfff", "secondary-fixed-dim": "#ddb7ff", "secondary-container": "#9c48ea", "on-error": "#ffffff", "on-secondary-fixed": "#2c0051", "bubblegum-pink": "#ff5c8d", "ink-black": "#1e1b4b", "secondary-fixed": "#f0dbff", "surface-container-low": "#f6f2ff", "primary": "#006d43", "tertiary": "#b31f56", "error-container": "#ffdad6", "on-tertiary-fixed-variant": "#8f003f", "canvas-cream": "#fffdf5", "on-primary-container": "#00633d", "secondary": "#8127cf", "primary-fixed": "#51ffad", "outline-variant": "#bacbbd", "surface-container-highest": "#e3dfff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-sm": "0.5rem", "gutter": "1rem", "gutter-desktop": "1.5rem", "space-md": "1rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "margin": "1.25rem", "margin-desktop": "2rem", "space-xl": "2rem" }, fontFamily: { "body-lg": ["Plus Jakarta Sans"], "display-hero-mobile": ["Bricolage Grotesque"], "body-md": ["Plus Jakarta Sans"], "headline-xl": ["Bricolage Grotesque"], "display-hero": ["Bricolage Grotesque"], "body-sm": ["Plus Jakarta Sans"], "headline-md": ["Bricolage Grotesque"], "headline-lg": ["Bricolage Grotesque"], "label-lg": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "headline-sm": ["Bricolage Grotesque"] }, fontSize: { "body-lg": ["16px", { lineHeight: "24px", fontWeight: "500" }], "display-hero-mobile": ["34px", { lineHeight: "42px", letterSpacing: "-0.02em", fontWeight: "800" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "500" }], "headline-xl": ["32px", { lineHeight: "38px", letterSpacing: "-0.02em", fontWeight: "800" }], "display-hero": ["44px", { lineHeight: "52px", letterSpacing: "-0.03em", fontWeight: "800" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "600" }], "headline-md": ["20px", { lineHeight: "26px", letterSpacing: "0em", fontWeight: "700" }], "headline-lg": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "label-lg": ["14px", { lineHeight: "18px", letterSpacing: "0.02em", fontWeight: "800" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.03em", fontWeight: "800" }], "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "800" }], "headline-sm": ["16px", { lineHeight: "22px", letterSpacing: "0.01em", fontWeight: "700" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-10 h-10 rounded-xl bg-sunny-marigold flex items-center justify-center shadow-[3px_3px_0px_#1e1b4b]"><span class="material-symbols-outlined text-ink-black text-[22px]">auto_stories</span></div><span class="font-headline-lg text-headline-lg text-ink-black tracking-tight">Overview</span></div><div class="flex items-center gap-space-sm"><button class="w-11 h-11 rounded-xl bg-surface-container-lowest flex items-center justify-center text-ink-black shadow-[3px_3px_0px_#1e1b4b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[2px_2px_0px_#1e1b4b]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 bg-surface px-gutter"><div class="flex flex-col w-full gap-space-lg pb-10">
+<!-- Top Hero Banner: Sovereign Vault Card -->
+<div class="relative bg-surface-container-low rounded-3xl p-5 shadow-[4px_4px_0px_#1e1b4b] overflow-hidden">
+<!-- Playful Comic Corner Stamp -->
+<div class="absolute -right-3 -top-3 bg-sunny-marigold text-ink-black px-3.5 py-1 rounded-full shadow-[2px_2px_0px_#1e1b4b] rotate-6 flex items-center gap-1 z-10">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Zero Leash</span>
+</div>
+<div class="flex items-start gap-3.5">
+<!-- Illustrated Brain Avatar -->
+<div class="relative flex-shrink-0 w-16 h-16 rounded-2xl bg-secondary-fixed flex items-center justify-center shadow-[3px_3px_0px_#1e1b4b]">
+<span aria-label="brain" class="text-3xl select-none" role="img">🧠</span>
+<div class="absolute -bottom-1 -right-1 w-6 h-6 rounded-full bg-sunny-marigold flex items-center justify-center shadow-[1.5px_1.5px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-ink-black text-[14px]">settings</span>
+</div>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="inline-flex items-center gap-1.5 self-start px-2 py-0.5 rounded-full bg-electric-lime text-ink-black shadow-[1.5px_1.5px_0px_#1e1b4b] mb-1">
+<span class="w-1.5 h-1.5 rounded-full bg-ink-black animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wide">Engine v0.1 • Air-Gapped</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-ink-black leading-tight">Pocket Brain Sovereignty</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+          100% sovereign vault. Your device, your kingdom. No clouds snooping.
+        </p>
+</div>
+</div>
+</div>
+<!-- Section 1: Local Synapse & Sync Hub -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 shadow-[4px_4px_0px_#1e1b4b] flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-xl bg-primary-fixed flex items-center justify-center shadow-[2px_2px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-ink-black text-[18px]">wifi_tethering</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-ink-black uppercase tracking-wide">Local Synapse Hub</h2>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-surface-container-high text-ink-black font-label-sm text-label-sm shadow-[1.5px_1.5px_0px_#1e1b4b]">LAN P2P</span>
+</div>
+<!-- Big Tactile Sync CTA -->
+<button class="group relative w-full h-14 bg-electric-lime text-ink-black rounded-2xl shadow-[4px_4px_0px_#1e1b4b] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all flex items-center justify-center gap-3" id="syncButton" onclick="triggerSync()">
+<span class="material-symbols-outlined text-[24px] group-active:rotate-180 transition-transform" id="syncIcon">sync</span>
+<span class="font-headline-sm text-headline-sm uppercase tracking-wider" id="syncText">Sync Now 🔄</span>
+<span class="absolute right-4 px-2 py-0.5 bg-ink-black text-electric-lime rounded-full font-label-sm text-label-sm">Fast LAN</span>
+</button>
+<!-- Sync Meta / Status Box -->
+<div class="bg-surface-container-low rounded-2xl p-3.5 flex flex-col gap-2">
+<div class="flex items-center justify-between text-on-surface">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">check_circle</span>
+<span class="font-body-sm text-body-sm font-semibold">Last Synced:</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">14 mins ago (Desktop Hub)</span>
+</div>
+<div class="flex items-center justify-between pt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sunny-marigold text-[18px]">outbox</span>
+<span class="font-body-sm text-body-sm font-semibold">SQLite Queue:</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-sunny-marigold text-ink-black font-label-sm text-label-sm shadow-[1.5px_1.5px_0px_#1e1b4b]">3 items waiting</span>
+</div>
+</div>
+</div>
+<!-- Section 2: Mode Chip / Air-Gap Profiles -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-headline-sm text-headline-sm text-ink-black uppercase tracking-wide flex items-center gap-1.5">
+<span>Air-Gap Mode</span>
+<span class="text-xs bg-secondary-fixed text-ink-black px-2 py-0.5 rounded-full shadow-[1.5px_1.5px_0px_#1e1b4b]">Profiles</span>
+</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant">TAP TO SWITCH</span>
+</div>
+<div class="grid grid-cols-3 gap-2.5" id="modeChips">
+<!-- Mode 1: Airplane Offline (Active) -->
+<button class="mode-chip active flex flex-col items-center justify-between p-3 h-28 rounded-2xl bg-sunny-marigold text-ink-black shadow-[3px_3px_0px_#1e1b4b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-center" onclick="setMode('airplane', this)">
+<span class="text-2xl mt-1">✈️</span>
+<div class="flex flex-col items-center">
+<span class="font-label-md text-label-md font-bold leading-tight">Strict Offline</span>
+<span class="chip-status text-[9px] font-extrabold uppercase px-1.5 py-0.2 bg-ink-black text-sunny-marigold rounded-full mt-1">Active</span>
+</div>
+</button>
+<!-- Mode 2: Laptop Hub -->
+<button class="mode-chip flex flex-col items-center justify-between p-3 h-28 rounded-2xl bg-surface-container-lowest text-ink-black shadow-[3px_3px_0px_#1e1b4b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-center" onclick="setMode('lan', this)">
+<span class="text-2xl mt-1">💻</span>
+<div class="flex flex-col items-center">
+<span class="font-label-md text-label-md font-bold leading-tight">Laptop Hub</span>
+<span class="chip-status text-[9px] font-extrabold uppercase text-on-surface-variant mt-1">Local LAN</span>
+</div>
+</button>
+<!-- Mode 3: Zero-Cloud Standby -->
+<button class="mode-chip flex flex-col items-center justify-between p-3 h-28 rounded-2xl bg-surface-container-lowest text-ink-black shadow-[3px_3px_0px_#1e1b4b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all text-center" onclick="setMode('standby', this)">
+<span class="text-2xl mt-1">🛡️</span>
+<div class="flex flex-col items-center">
+<span class="font-label-md text-label-md font-bold leading-tight">Zero Cloud</span>
+<span class="chip-status text-[9px] font-extrabold uppercase text-on-surface-variant mt-1">Standby</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Section 3: Privacy Opt-Ins & Vault Isolation (SRS Specification) -->
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between px-1">
+<h2 class="font-headline-sm text-headline-sm text-ink-black uppercase tracking-wide flex items-center gap-1.5">
+<span>Vault Isolation</span>
+<span class="text-xs bg-tertiary-fixed text-ink-black px-2 py-0.5 rounded-full shadow-[1.5px_1.5px_0px_#1e1b4b]">SRS Mandatory</span>
+</h2>
+</div>
+<!-- Toggle 1: Tablets & Health Reminders -->
+<div class="bg-surface-container-lowest rounded-3xl p-4 shadow-[4px_4px_0px_#1e1b4b] flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-2xl bg-tertiary-container text-ink-black flex items-center justify-center shadow-[2px_2px_0px_#1e1b4b]">
+<span class="text-xl">💊</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-ink-black">Tablets &amp; Health Reminders</h3>
+<span class="inline-block mt-0.5 px-2 py-0.5 rounded-full bg-secondary-fixed text-ink-black font-label-sm text-label-sm shadow-[1px_1px_0px_#1e1b4b]">
+              Helper only • No guessed doses
+            </span>
+</div>
+</div>
+<!-- Custom Tactile Switch -->
+<button aria-checked="true" class="switch-toggle flex-shrink-0 w-13 h-7 w-[52px] h-[28px] rounded-full bg-electric-lime p-1 shadow-[2px_2px_0px_#1e1b4b] active:scale-95 transition-all flex items-center justify-end" onclick="toggleSwitch(this)">
+<div class="switch-knob w-5 h-5 rounded-full bg-ink-black text-electric-lime flex items-center justify-center transition-transform">
+<span class="material-symbols-outlined text-[13px] font-bold">check</span>
+</div>
+</button>
+</div>
+<div class="bg-surface-container-low rounded-xl p-2.5 flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">memory</span>
+<span>Isolated strictly to device volatile RAM; never exported off-hardware.</span>
+</div>
+</div>
+<!-- Toggle 2: Khata & Ledger Vault -->
+<div class="bg-surface-container-lowest rounded-3xl p-4 shadow-[4px_4px_0px_#1e1b4b] flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-2xl bg-sunny-marigold text-ink-black flex items-center justify-center shadow-[2px_2px_0px_#1e1b4b]">
+<span class="text-xl">📒</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h3 class="font-headline-sm text-headline-sm text-ink-black">Khata &amp; Ledger Vault</h3>
+<span class="px-2 py-0.5 rounded-full bg-bubblegum-pink text-on-surface font-label-sm text-label-sm shadow-[1px_1px_0px_#1e1b4b]">PIN LOCKED 🔐</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Dual-factor hardware biometric required for balance calculations.</p>
+</div>
+</div>
+<button aria-checked="true" class="switch-toggle flex-shrink-0 w-[52px] h-[28px] rounded-full bg-electric-lime p-1 shadow-[2px_2px_0px_#1e1b4b] active:scale-95 transition-all flex items-center justify-end" onclick="toggleSwitch(this)">
+<div class="switch-knob w-5 h-5 rounded-full bg-ink-black text-electric-lime flex items-center justify-center transition-transform">
+<span class="material-symbols-outlined text-[13px] font-bold">check</span>
+</div>
+</button>
+</div>
+<div class="bg-surface-container-low rounded-xl p-2.5 flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">fingerprint</span>
+<span>Zero-knowledge prompt protects daily business transactions.</span>
+</div>
+</div>
+<!-- Toggle 3: Strict Sovereign Camera Rule -->
+<div class="bg-surface-container-lowest rounded-3xl p-4 shadow-[4px_4px_0px_#1e1b4b] flex flex-col gap-3">
+<div class="flex items-start justify-between gap-3">
+<div class="flex items-center gap-2.5">
+<div class="w-10 h-10 rounded-2xl bg-primary-fixed text-ink-black flex items-center justify-center shadow-[2px_2px_0px_#1e1b4b]">
+<span class="text-xl">📷</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<h3 class="font-headline-sm text-headline-sm text-ink-black">Zero Raw Photo Upload</h3>
+<span class="px-2 py-0.5 rounded-full bg-electric-lime text-ink-black font-label-sm text-label-sm shadow-[1px_1px_0px_#1e1b4b]">ENFORCED 🛡️</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Raw camera pixels remain forever locked inside your internal flash memory.</p>
+</div>
+</div>
+<!-- Static Locked Pill -->
+<div class="flex-shrink-0 px-3 py-1 bg-surface-container-high rounded-full shadow-[2px_2px_0px_#1e1b4b] flex items-center gap-1 text-ink-black">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span class="font-label-sm text-label-sm font-bold">LOCK</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-2.5 flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-primary text-[18px]">neurology</span>
+<span>Only non-reversible mathematical vector embeddings leave the app.</span>
+</div>
+</div>
+</div>
+<!-- Section 4: Device & Battery Tuning (Samsung M15 Certified Rules) -->
+<div class="bg-surface-container-lowest rounded-3xl p-5 shadow-[4px_4px_0px_#1e1b4b] flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-xl bg-secondary-fixed flex items-center justify-center shadow-[2px_2px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-ink-black text-[18px]">bolt</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-ink-black uppercase tracking-wide">M15 Performance Tuning</h2>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-electric-lime text-ink-black font-label-sm text-label-sm shadow-[1.5px_1.5px_0px_#1e1b4b]">60 FPS</span>
+</div>
+<!-- Reduced Motion -->
+<div class="flex items-center justify-between gap-3 bg-surface-container-low p-3 rounded-2xl">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-ink-black">Reduced Motion</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Suppresses ripples &amp; particle orbits for M15 battery stamina.</span>
+</div>
+<button aria-checked="false" class="switch-toggle flex-shrink-0 w-[52px] h-[28px] rounded-full bg-surface-variant p-1 shadow-[2px_2px_0px_#1e1b4b] active:scale-95 transition-all flex items-center justify-start" onclick="toggleSwitch(this)">
+<div class="switch-knob w-5 h-5 rounded-full bg-ink-black text-surface flex items-center justify-center transition-transform">
+<span class="material-symbols-outlined text-[13px]">remove</span>
+</div>
+</button>
+</div>
+<!-- Pocket Language Selector -->
+<div class="flex flex-col gap-2 pt-1">
+<label class="font-headline-sm text-headline-sm text-ink-black flex items-center gap-1.5">
+<span>Pocket Language</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">translate</span>
+</label>
+<div class="grid grid-cols-3 gap-2">
+<!-- English Active -->
+<button class="py-2.5 px-3 rounded-xl bg-sunny-marigold text-ink-black font-label-md text-label-md font-bold shadow-[2px_2px_0px_#1e1b4b] flex items-center justify-center gap-1.5">
+<span>English</span>
+<span class="material-symbols-outlined text-[14px]">check</span>
+</button>
+<!-- Telugu Soon -->
+<button class="py-2.5 px-3 rounded-xl bg-surface-container-low text-on-surface-variant font-label-md text-label-md font-bold shadow-[2px_2px_0px_#1e1b4b] flex flex-col items-center justify-center opacity-70">
+<span>తెలుగు</span>
+<span class="text-[9px] uppercase tracking-tighter text-secondary font-extrabold">Soon</span>
+</button>
+<!-- Hindi Soon -->
+<button class="py-2.5 px-3 rounded-xl bg-surface-container-low text-on-surface-variant font-label-md text-label-md font-bold shadow-[2px_2px_0px_#1e1b4b] flex flex-col items-center justify-center opacity-70">
+<span>हिन्दी</span>
+<span class="text-[9px] uppercase tracking-tighter text-secondary font-extrabold">Soon</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Section 5: Hardware Footnote & Audit Proof -->
+<div class="bg-surface-container-high rounded-3xl p-4 shadow-[4px_4px_0px_#1e1b4b] flex flex-col items-center text-center gap-2">
+<div class="flex items-center gap-2 flex-wrap justify-center">
+<span class="px-2.5 py-0.5 rounded-full bg-ink-black text-surface font-label-sm text-label-sm">
+        📱 Samsung M15 5G Verified
+      </span>
+<span class="px-2.5 py-0.5 rounded-full bg-primary font-label-sm text-label-sm text-on-primary">
+        SQLiteCipher AES-256
+      </span>
+</div>
+<button class="mt-1 inline-flex items-center gap-1.5 text-secondary hover:text-ink-black font-label-md text-label-md font-bold active:translate-y-0.5 transition-all" onclick="inspectLogs()">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Inspect Cryptographic Keys &amp; Local Logs</span>
+<span class="material-symbols-outlined text-[16px]">arrow_outward</span>
+</button>
+</div>
+<!-- Local Interactive Script -->
+<script>
+    function triggerSync() {
+      const btn = document.getElementById('syncButton');
+      const icon = document.getElementById('syncIcon');
+      const text = document.getElementById('syncText');
+      
+      icon.classList.add('animate-spin');
+      text.innerText = 'Syncing SQLite...';
+      btn.classList.remove('bg-electric-lime');
+      btn.classList.add('bg-sunny-marigold');
+
+      setTimeout(() => {
+        icon.classList.remove('animate-spin');
+        text.innerText = 'Sync Complete! ✨';
+        btn.classList.remove('bg-sunny-marigold');
+        btn.classList.add('bg-primary-fixed');
+        
+        setTimeout(() => {
+          text.innerText = 'Sync Now 🔄';
+          btn.classList.remove('bg-primary-fixed');
+          btn.classList.add('bg-electric-lime');
+        }, 2000);
+      }, 1200);
+    }
+
+    function toggleSwitch(element) {
+      const isChecked = element.getAttribute('aria-checked') === 'true';
+      const knob = element.querySelector('.switch-knob');
+      const icon = knob.querySelector('span');
+
+      if (isChecked) {
+        element.setAttribute('aria-checked', 'false');
+        element.classList.remove('bg-electric-lime', 'justify-end');
+        element.classList.add('bg-surface-variant', 'justify-start');
+        knob.classList.remove('text-electric-lime');
+        knob.classList.add('text-surface');
+        icon.innerText = 'remove';
+      } else {
+        element.setAttribute('aria-checked', 'true');
+        element.classList.remove('bg-surface-variant', 'justify-start');
+        element.classList.add('bg-electric-lime', 'justify-end');
+        knob.classList.remove('text-surface');
+        knob.classList.add('text-electric-lime');
+        icon.innerText = 'check';
+      }
+    }
+
+    function setMode(mode, button) {
+      const allButtons = document.querySelectorAll('.mode-chip');
+      allButtons.forEach(btn => {
+        btn.classList.remove('bg-sunny-marigold', 'active');
+        btn.classList.add('bg-surface-container-lowest');
+        const badge = btn.querySelector('.chip-status');
+        if (badge) {
+          badge.classList.remove('bg-ink-black', 'text-sunny-marigold');
+          badge.classList.add('text-on-surface-variant');
+          badge.innerText = btn.dataset.default || 'Inactive';
+        }
+      });
+
+      button.classList.remove('bg-surface-container-lowest');
+      button.classList.add('bg-sunny-marigold', 'active');
+      const activeBadge = button.querySelector('.chip-status');
+      if (activeBadge) {
+        activeBadge.classList.add('bg-ink-black', 'text-sunny-marigold');
+        activeBadge.classList.remove('text-on-surface-variant');
+        activeBadge.innerText = 'Active';
+      }
+    }
+
+    function inspectLogs() {
+      alert("Local Audit Proof:\\n• Cipher: AES-256-CBC\\n• Salt: PBKDF2-HMAC-SHA512\\n• Device Keyring: Hardware TEE / Knox Secured\\n• Cloud Endpoint: None (Null Socket)");
+    }
+  </script>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(30,27,75,0.06)]" data-active-classes="bg-electric-lime text-ink-black shadow-[3px_3px_0px_#1e1b4b] scale-105"><div class="flex justify-around items-center h-20 px-gutter"><a class="flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[48px] px-3 py-1.5 rounded-xl text-on-surface-variant transition-transform hover:text-ink-black" data-path="overview" href="#"><span class="material-symbols-outlined text-[24px]">dashboard</span><span class="font-label-sm text-label-sm uppercase tracking-wider">Boards</span></a><a class="flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[48px] px-3 py-1.5 rounded-xl text-on-surface-variant transition-transform hover:text-ink-black" data-path="activity-feed" href="#"><span class="material-symbols-outlined text-[24px]">bolt</span><span class="font-label-sm text-label-sm uppercase tracking-wider">Sparks</span></a><a class="flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[48px] px-3 py-1.5 rounded-xl text-on-surface-variant transition-transform hover:text-ink-black" data-path="notebook-library" href="#"><span class="material-symbols-outlined text-[24px]">collections_bookmark</span><span class="font-label-sm text-label-sm uppercase tracking-wider">Zines</span></a><a class="flex flex-col items-center justify-center gap-space-xs min-w-[56px] min-h-[48px] px-3 py-1.5 rounded-xl text-on-surface-variant transition-transform hover:text-ink-black" data-path="creator-profile" href="#"><span class="material-symbols-outlined text-[24px]">face</span><span class="font-label-sm text-label-sm uppercase tracking-wider">Me</span></a></div></nav></body></html>

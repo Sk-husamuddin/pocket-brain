@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Plus+Jakarta+Sans:wght@500;600;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-tint": "#006d43", "secondary-fixed-dim": "#ddb7ff", "outline-variant": "#bacbbd", "secondary": "#8127cf", "surface-container": "#efebff", "tertiary": "#b31f56", "error-container": "#ffdad6", "bubblegum-pink": "#ff5c8d", "surface-container-low": "#f6f2ff", "outline": "#6b7b6f", "sunny-marigold": "#fbbf24", "on-primary": "#ffffff", "on-secondary-fixed": "#2c0051", "electric-violet": "#a855f7", "on-tertiary-fixed": "#3f0018", "tertiary-container": "#ffb9c7", "on-surface-variant": "#3b4a40", "on-primary-fixed-variant": "#005232", "inverse-primary": "#00e292", "on-tertiary-fixed-variant": "#8f003f", "on-primary-fixed": "#002111", "secondary-container": "#9c48ea", "on-secondary": "#ffffff", "on-surface": "#181445", "on-error-container": "#93000a", "on-error": "#ffffff", "surface-container-lowest": "#ffffff", "canvas-tint": "#f4f0ea", "primary-fixed": "#51ffad", "error": "#ba1a1a", "on-secondary-container": "#fffbff", "secondary-fixed": "#f0dbff", "surface-container-highest": "#e3dfff", "on-secondary-fixed-variant": "#6900b3", "primary-fixed-dim": "#00e292", "primary-container": "#10e896", "surface-container-high": "#e9e5ff", "surface-variant": "#e3dfff", "ink-black": "#1e1b4b", "sky-pop": "#38bdf8", "canvas-cream": "#fffdf5", "on-tertiary": "#ffffff", "tertiary-fixed": "#ffd9df", "on-primary-container": "#00633d", "inverse-on-surface": "#f3eeff", "surface-bright": "#fcf8ff", "on-tertiary-container": "#a7134d", "electric-lime": "#10e896", "primary": "#006d43", "surface-dim": "#dad6ff", "surface": "#fcf8ff", "inverse-surface": "#2d2a5b", "tertiary-fixed-dim": "#ffb1c1", "on-background": "#181445", "background": "#fcf8ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-lg": "1.5rem", "space-xs": "0.25rem", "gutter": "1rem", "margin-desktop": "2rem", "gutter-desktop": "1.5rem", "space-md": "1rem", "margin": "1.25rem", "space-sm": "0.5rem", "space-xl": "2rem" }, fontFamily: { "display-hero": ["Bricolage Grotesque"], "label-md": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-lg": ["Bricolage Grotesque"], "body-sm": ["Plus Jakarta Sans"], "headline-xl": ["Bricolage Grotesque"], "headline-sm": ["Bricolage Grotesque"], "headline-md": ["Bricolage Grotesque"], "display-hero-mobile": ["Bricolage Grotesque"] }, fontSize: { "display-hero": ["44px", { lineHeight: "52px", letterSpacing: "-0.03em", fontWeight: "800" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.03em", fontWeight: "800" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "500" }], "label-lg": ["14px", { lineHeight: "18px", letterSpacing: "0.02em", fontWeight: "800" }], "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "800" }], "body-lg": ["16px", { lineHeight: "24px", fontWeight: "500" }], "headline-lg": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "600" }], "headline-xl": ["32px", { lineHeight: "38px", letterSpacing: "-0.02em", fontWeight: "800" }], "headline-sm": ["16px", { lineHeight: "22px", letterSpacing: "0.01em", fontWeight: "700" }], "headline-md": ["20px", { lineHeight: "26px", letterSpacing: "0em", fontWeight: "700" }], "display-hero-mobile": ["34px", { lineHeight: "42px", letterSpacing: "-0.02em", fontWeight: "800" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen selection:bg-electric-lime selection:text-ink-black"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(30,27,75,0.06)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center bg-canvas-cream text-ink-black rounded-xl active:translate-x-[2px] active:translate-y-[2px] transition-transform flex-shrink-0 shadow-[2px_2px_0px_#1e1b4b]" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[20px] font-extrabold">arrow_back</span></button><div class="flex flex-col items-center justify-center flex-1 min-w-0 px-space-xs"><div class="flex items-center gap-space-xs max-w-full"><span class="font-headline-sm text-headline-sm uppercase tracking-tight text-ink-black truncate">Brain Lab</span><span class="px-2 py-0.5 bg-electric-lime text-ink-black font-label-sm text-label-sm uppercase tracking-widest rounded-full shadow-[1.5px_1.5px_0px_#1e1b4b] -rotate-2 flex-shrink-0">OFFLINE LOCAL</span></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><a aria-label="Settings" class="w-11 h-11 flex items-center justify-center bg-canvas-cream text-ink-black rounded-xl active:translate-x-[2px] active:translate-y-[2px] transition-transform shadow-[2px_2px_0px_#1e1b4b]" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[1.5px_1.5px_0px_#1e1b4b]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-32 bg-surface min-h-screen"><div class="flex flex-col w-full px-margin space-y-space-md">
+<!-- Section 1: Mode Header & Status -->
+<div class="flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between gap-space-xs">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 bg-sunny-marigold text-ink-black rounded-full shadow-[2px_2px_0px_#1e1b4b] -rotate-1">
+<span class="material-symbols-outlined text-[16px] font-black">location_on</span>
+<span class="font-label-md text-label-md uppercase tracking-tight">Where Am I? (Local Geo)</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-canvas-cream text-ink-black rounded-full shadow-[1.5px_1.5px_0px_#1e1b4b]">
+<span class="w-2 h-2 rounded-full bg-electric-lime animate-pulse"></span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-surface-tint">SRS UI-09</span>
+</div>
+</div>
+<!-- Demo Location Interactive Switch Box -->
+<div class="bg-surface-container p-3 rounded-xl shadow-[3px_3px_0px_#1e1b4b] flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-secondary-fixed flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-secondary text-[22px]">festival</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm uppercase text-secondary font-extrabold tracking-wide">Demo Location Toggle 🎪</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-ink-black truncate" id="demoLocationLabel">Active: T-Hub Phase 2, Hyderabad</span>
+</div>
+</div>
+<button class="relative w-13 h-7 bg-electric-lime rounded-full shadow-[2px_2px_0px_#1e1b4b] transition-colors p-0.5 flex items-center" id="demoToggleBtn" type="button">
+<div class="w-6 h-6 bg-canvas-cream rounded-full shadow-[1.5px_1.5px_0px_#1e1b4b] flex items-center justify-center transition-transform translate-x-6" id="demoKnob">
+<span class="material-symbols-outlined text-[14px] text-ink-black font-extrabold">check</span>
+</div>
+</button>
+</div>
+<!-- GPS One-Shot Accuracy Pill Card -->
+<div class="bg-canvas-cream rounded-xl p-3 shadow-[2.5px_2.5px_0px_#1e1b4b] flex flex-wrap items-center justify-between gap-y-1.5 gap-x-2">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px] font-bold">satellite_alt</span>
+<span class="font-label-md text-label-md text-ink-black">One-Shot Fix: <span class="text-primary font-black">±8m accuracy</span> <span class="text-ink-black/60">(Age: 4s)</span></span>
+</div>
+<div class="flex items-center gap-1 px-2 py-0.5 bg-primary-fixed rounded-full shadow-[1px_1px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-[14px] text-on-primary-container">battery_saver</span>
+<span class="font-label-sm text-label-sm text-on-primary-container uppercase">Zero Background Drain</span>
+</div>
+</div>
+</div>
+<!-- Section 2: Cartoon Offline Map Viewport -->
+<div class="relative bg-canvas-cream rounded-xl shadow-[4px_4px_0px_#1e1b4b] overflow-hidden">
+<!-- Map Canvas & Vector Graphics -->
+<div class="relative w-full h-56 bg-surface-container-low overflow-hidden">
+<!-- Comic Grid Pattern & Roads -->
+<svg class="absolute inset-0 w-full h-full opacity-80" fill="none" viewbox="0 0 360 224" xmlns="http://www.w3.org/2000/svg">
+<!-- Terrain blocks -->
+<rect fill="#e9e5ff" height="90" rx="8" width="130" x="10" y="10"></rect>
+<rect fill="#e3dfff" height="70" rx="8" width="180" x="160" y="15"></rect>
+<rect fill="#e9e5ff" height="85" rx="8" width="120" x="25" y="125"></rect>
+<rect fill="#e3dfff" height="95" rx="8" width="165" x="175" y="115"></rect>
+<!-- Bold Roads -->
+<path d="M-10 108 C110 108, 140 105, 370 108" stroke="#1e1b4b" stroke-linecap="round" stroke-width="14"></path>
+<path d="M-10 108 C110 108, 140 105, 370 108" stroke="#fffdf5" stroke-linecap="round" stroke-width="8"></path>
+<path d="M152 -10 L152 235" stroke="#1e1b4b" stroke-width="14"></path>
+<path d="M152 -10 L152 235" stroke="#fbbf24" stroke-width="8"></path>
+<!-- Cross streets dashed line -->
+<path d="M-10 108 L370 108" stroke="#1e1b4b" stroke-dasharray="4 4" stroke-width="2"></path>
+<path d="M152 -10 L152 235" stroke="#1e1b4b" stroke-dasharray="4 4" stroke-width="2"></path>
+<!-- Landmarks Graphic Pins on Cartoon Map -->
+<!-- Metro Station -->
+<circle cx="65" cy="55" fill="#38bdf8" r="14" stroke="#1e1b4b" stroke-width="2.5"></circle>
+<!-- Chai Stall -->
+<circle cx="230" cy="50" fill="#fbbf24" r="13" stroke="#1e1b4b" stroke-width="2.5"></circle>
+<!-- Clinic -->
+<circle cx="270" cy="165" fill="#ff5c8d" r="13" stroke="#1e1b4b" stroke-width="2.5"></circle>
+<!-- Accuracy Circle (Comic Dashed Ring) -->
+<circle cx="152" cy="108" fill="#10e896" fill-opacity="0.18" r="46" stroke="#006d43" stroke-dasharray="4 3" stroke-width="2"></circle>
+</svg>
+<!-- SVG Mini icons inside the street landmarks -->
+<div class="absolute left-[57px] top-[47px] pointer-events-none text-ink-black">
+<span class="material-symbols-outlined text-[16px] font-black">directions_subway</span>
+</div>
+<div class="absolute left-[222px] top-[42px] pointer-events-none text-ink-black">
+<span class="material-symbols-outlined text-[16px] font-black">local_cafe</span>
+</div>
+<div class="absolute left-[262px] top-[157px] pointer-events-none text-ink-black">
+<span class="material-symbols-outlined text-[16px] font-black">local_hospital</span>
+</div>
+<!-- Comic Label: ±8m radius -->
+<div class="absolute left-[185px] top-[125px] px-2 py-0.5 bg-canvas-cream text-ink-black rounded-md shadow-[1.5px_1.5px_0px_#1e1b4b] -rotate-3">
+<span class="font-label-sm text-label-sm font-black">±8m radius</span>
+</div>
+<!-- Pulsing 'YOU ARE HERE' Comic Mascot Pin -->
+<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center pointer-events-none z-10">
+<div class="px-2 py-0.5 bg-bubblegum-pink text-canvas-cream rounded-full shadow-[2px_2px_0px_#1e1b4b] animate-bounce mb-1 flex items-center gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-extrabold">YOU ARE HERE</span>
+</div>
+<!-- Mascot Brain Avatar Pin -->
+<div class="relative w-12 h-12 bg-electric-lime rounded-full shadow-[3px_3px_0px_#1e1b4b] flex items-center justify-center -rotate-6">
+<span class="material-symbols-outlined text-[28px] text-ink-black">psychology</span>
+<div class="absolute -top-1 -right-1 w-4 h-4 bg-sunny-marigold rounded-full shadow-[1px_1px_0px_#1e1b4b] flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px] text-ink-black font-black">star</span>
+</div>
+</div>
+<!-- Pin point anchor -->
+<div class="w-2.5 h-2.5 bg-ink-black rotate-45 -mt-1"></div>
+</div>
+<!-- Compass & Offline Badge Overlays -->
+<div class="absolute top-2.5 right-2.5 flex flex-col items-end gap-1.5">
+<div class="w-8 h-8 rounded-lg bg-canvas-cream text-ink-black flex items-center justify-center shadow-[2px_2px_0px_#1e1b4b] rotate-3">
+<span class="material-symbols-outlined text-[20px] text-tertiary">explore</span>
+</div>
+<div class="px-2 py-0.5 bg-canvas-cream text-ink-black rounded-md shadow-[1.5px_1.5px_0px_#1e1b4b] flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">cloud_off</span>
+<span class="font-label-sm text-label-sm">Vector Tile Pack</span>
+</div>
+</div>
+</div>
+<!-- Map Footer Info Strip -->
+<div class="px-3 py-2 bg-canvas-cream flex items-center justify-between gap-space-xs">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[18px] text-primary flex-shrink-0">flight_takeoff</span>
+<span class="font-label-sm text-label-sm text-ink-black truncate">
+<strong>Telangana Pack</strong> (42 MB) • 100% Airplane Mode Ready
+        </span>
+</div>
+<button class="px-2 py-0.5 bg-surface-container text-ink-black rounded-md shadow-[1.5px_1.5px_0px_#1e1b4b] active:translate-x-[1px] active:translate-y-[1px] transition-transform flex items-center gap-0.5 flex-shrink-0" type="button">
+<span class="material-symbols-outlined text-[14px]">refresh</span>
+<span class="font-label-sm text-label-sm">Recenter</span>
+</button>
+</div>
+</div>
+<!-- Section 3: Nearest Landmarks & Places Card (Clipped GeoNames 30-50) -->
+<div class="flex flex-col space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-secondary text-[20px]">near_me</span>
+<span class="font-headline-sm text-headline-sm uppercase text-ink-black tracking-tight">Nearest Landmarks</span>
+</div>
+<span class="px-2 py-0.5 bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm rounded-full shadow-[1px_1px_0px_#1e1b4b]">GeoNames DB</span>
+</div>
+<!-- Landmark 1 (Nearest - Venue) -->
+<div class="bg-canvas-cream rounded-xl p-3.5 shadow-[3px_3px_0px_#1e1b4b] relative overflow-hidden transition-transform active:translate-x-[2px] active:translate-y-[2px]">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-electric-lime text-ink-black flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_#1e1b4b] mt-0.5">
+<span class="material-symbols-outlined text-[22px] font-black">domain</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-ink-black truncate">T-Hub Phase 2</span>
+<span class="px-1.5 py-0.2 bg-sunny-marigold text-ink-black font-label-sm text-label-sm rounded shadow-[1px_1px_0px_#1e1b4b]">NEAREST</span>
+</div>
+<span class="font-body-sm text-body-sm text-ink-black/80 truncate">Knowledge City, Raidurg, HITEC</span>
+<div class="flex items-center gap-1.5 mt-1.5 flex-wrap">
+<span class="px-2 py-0.5 bg-surface-container rounded-full text-ink-black font-label-sm text-label-sm shadow-[1px_1px_0px_#1e1b4b]">#Venue</span>
+<span class="px-2 py-0.5 bg-surface-container rounded-full text-ink-black font-label-sm text-label-sm shadow-[1px_1px_0px_#1e1b4b]">#Hackathon</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-headline-md text-headline-md text-primary font-black">45m</span>
+<span class="font-label-sm text-label-sm text-ink-black/60">Heading NW</span>
+</div>
+</div>
+</div>
+<!-- Landmark 2 (Chai Point) -->
+<div class="bg-canvas-cream rounded-xl p-3 shadow-[3px_3px_0px_#1e1b4b] transition-transform active:translate-x-[2px] active:translate-y-[2px]">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-sunny-marigold text-ink-black flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_#1e1b4b] mt-0.5">
+<span class="material-symbols-outlined text-[22px]">local_cafe</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-ink-black truncate">Chai Point &amp; Irani Stall</span>
+<span class="font-body-sm text-body-sm text-ink-black/80 truncate">Ground Floor Kiosk &amp; Snack Hub</span>
+<div class="flex items-center gap-1.5 mt-1.5 flex-wrap">
+<span class="px-2 py-0.5 bg-surface-container rounded-full text-ink-black font-label-sm text-label-sm shadow-[1px_1px_0px_#1e1b4b]">#Food</span>
+<span class="px-2 py-0.5 bg-surface-container rounded-full text-ink-black font-label-sm text-label-sm shadow-[1px_1px_0px_#1e1b4b]">#Recharge</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-headline-md text-headline-md text-ink-black font-black">120m</span>
+<span class="font-label-sm text-label-sm text-ink-black/60">Heading East</span>
+</div>
+</div>
+</div>
+<!-- Landmark 3 (Metro) -->
+<div class="bg-canvas-cream rounded-xl p-3 shadow-[3px_3px_0px_#1e1b4b] transition-transform active:translate-x-[2px] active:translate-y-[2px]">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-sky-pop text-ink-black flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_#1e1b4b] mt-0.5">
+<span class="material-symbols-outlined text-[22px]">directions_subway</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-ink-black truncate">Raidurg Metro (Blue Line)</span>
+<span class="font-body-sm text-body-sm text-ink-black/80 truncate">Terminal Concourse Gate 3</span>
+<div class="flex items-center gap-1.5 mt-1.5">
+<span class="px-2 py-0.5 bg-surface-container rounded-full text-ink-black font-label-sm text-label-sm shadow-[1px_1px_0px_#1e1b4b]">#Transit</span>
+<span class="px-2 py-0.5 bg-surface-container rounded-full text-ink-black font-label-sm text-label-sm shadow-[1px_1px_0px_#1e1b4b]">#Metro</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-headline-md text-headline-md text-ink-black font-black">380m</span>
+<span class="font-label-sm text-label-sm text-ink-black/60">Heading South</span>
+</div>
+</div>
+</div>
+<!-- Landmark 4 (Apollo Pharmacy) -->
+<div class="bg-canvas-cream rounded-xl p-3 shadow-[3px_3px_0px_#1e1b4b] transition-transform active:translate-x-[2px] active:translate-y-[2px]">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-bubblegum-pink text-canvas-cream flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_#1e1b4b] mt-0.5">
+<span class="material-symbols-outlined text-[22px]">local_pharmacy</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-headline-sm text-headline-sm text-ink-black truncate">Apollo Clinic &amp; Pharmacy</span>
+<span class="font-body-sm text-body-sm text-ink-black/80 truncate">Opposite Mindspace West Gate</span>
+<div class="flex items-center gap-1.5 mt-1.5">
+<span class="px-2 py-0.5 bg-surface-container rounded-full text-ink-black font-label-sm text-label-sm shadow-[1px_1px_0px_#1e1b4b]">#Medical</span>
+<span class="px-2 py-0.5 bg-surface-container rounded-full text-ink-black font-label-sm text-label-sm shadow-[1px_1px_0px_#1e1b4b]">#24x7</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0">
+<span class="font-headline-md text-headline-md text-ink-black font-black">510m</span>
+<span class="font-label-sm text-label-sm text-ink-black/60">Heading SW</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Section 4: Context Action & Place Saving Panel -->
+<div class="bg-canvas-cream rounded-xl p-space-md shadow-[4px_4px_0px_#1e1b4b] flex flex-col space-y-space-sm">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-sunny-marigold flex items-center justify-center shadow-[1.5px_1.5px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-[16px] text-ink-black font-black">draw</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-ink-black">Attach Memory To This Spot</span>
+</div>
+<!-- Quick Note Text Input -->
+<div class="relative w-full">
+<input class="w-full h-12 px-3.5 bg-surface-container-lowest text-ink-black placeholder:text-ink-black/50 rounded-xl shadow-[2.5px_2.5px_0px_#1e1b4b] focus:outline-none focus:shadow-[3px_3px_0px_#10e896] transition-all font-body-md text-body-md pr-12" id="placeNoteInput" placeholder="Attach voice or text note to this coordinate..." type="text"/>
+<button aria-label="Record voice note" class="absolute right-2 top-2 w-8 h-8 rounded-lg bg-surface-container text-ink-black flex items-center justify-center shadow-[1.5px_1.5px_0px_#1e1b4b] active:translate-x-[1px] active:translate-y-[1px] transition-transform" type="button">
+<span class="material-symbols-outlined text-[18px]">mic</span>
+</button>
+</div>
+<!-- Big Green Comic Button: Save Place to Brain -->
+<button class="w-full py-3.5 px-space-md bg-electric-lime text-ink-black rounded-xl shadow-[4px_4px_0px_#1e1b4b] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-all flex items-center justify-center gap-2" id="savePlaceBtn" type="button">
+<span class="material-symbols-outlined text-[24px] font-black text-ink-black">star</span>
+<span class="font-label-lg text-label-lg uppercase tracking-wider font-extrabold">Save This Place to Brain</span>
+</button>
+<!-- Privacy & Battery Guarantee Badge -->
+<div class="p-2.5 bg-surface-container-low rounded-xl shadow-[2px_2px_0px_#1e1b4b] flex items-start gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary flex-shrink-0 mt-0.5">verified_user</span>
+<span class="font-label-sm text-label-sm text-ink-black leading-snug">
+<strong>Privacy Guarantee:</strong> One-shot location query only. No persistent location tracking daemon runs in background. 100% private &amp; on-device.
+      </span>
+</div>
+</div>
+<!-- Micro Interaction Toast Slot (Hidden by default) -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 px-4 py-2 bg-ink-black text-canvas-cream rounded-full shadow-[3px_3px_0px_#10e896] font-label-md text-label-md flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-300 z-50" id="toastNotification">
+<span class="material-symbols-outlined text-electric-lime text-[18px]">check_circle</span>
+<span id="toastMessage">Place pinned to Sparks memory board!</span>
+</div>
+</div>
+<script>
+  (function initGeoUI() {
+    const toggleBtn = document.getElementById('demoToggleBtn');
+    const knob = document.getElementById('demoKnob');
+    const label = document.getElementById('demoLocationLabel');
+    const saveBtn = document.getElementById('savePlaceBtn');
+    const toast = document.getElementById('toastNotification');
+    const toastMsg = document.getElementById('toastMessage');
+    const noteInput = document.getElementById('placeNoteInput');
+
+    let isDemoActive = true;
+
+    if (toggleBtn && knob && label) {
+      toggleBtn.addEventListener('click', () => {
+        isDemoActive = !isDemoActive;
+        if (isDemoActive) {
+          knob.classList.add('translate-x-6');
+          toggleBtn.classList.add('bg-electric-lime');
+          toggleBtn.classList.remove('bg-surface-dim');
+          label.textContent = 'Active: T-Hub Phase 2, Hyderabad';
+          showToast('Demo Location: T-Hub Hackathon active');
+        } else {
+          knob.classList.remove('translate-x-6');
+          toggleBtn.classList.remove('bg-electric-lime');
+          toggleBtn.classList.add('bg-surface-dim');
+          label.textContent = 'Hardware GPS: Device Sensor';
+          showToast('Switching to native device GNSS fix...');
+        }
+      });
+    }
+
+    if (saveBtn) {
+      saveBtn.addEventListener('click', () => {
+        const customText = noteInput && noteInput.value.trim() ? noteInput.value.trim() : 'T-Hub Phase 2 Coordinate';
+        showToast('Saved to Brain: ' + customText + ' ⭐');
+        if (noteInput) noteInput.value = '';
+      });
+    }
+
+    function showToast(msg) {
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-4px_16px_rgba(30,27,75,0.06)]" data-active-classes="bg-sunny-marigold text-ink-black shadow-[2px_2px_0px_#1e1b4b] translate-y-[-2px]"><div class="relative flex items-center justify-between h-20 px-space-sm max-w-lg mx-auto"><div class="flex items-center justify-around flex-1"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] px-space-xs py-1 rounded-xl text-ink-black/70 font-label-md text-label-md transition-all" data-path="boards" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="tracking-tight font-extrabold uppercase mt-0.5">BOARDS</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] px-space-xs py-1 rounded-xl text-ink-black/70 font-label-md text-label-md transition-all" data-path="sparks" href="#"><span class="material-symbols-outlined text-[22px]">auto_awesome</span><span class="tracking-tight font-extrabold uppercase mt-0.5">SPARKS</span></a></div><div class="relative -top-5 flex flex-col items-center justify-center px-space-xs z-10"><button aria-label="Quick Capture" class="w-14 h-14 rounded-full bg-bubblegum-pink text-canvas-cream flex items-center justify-center active:translate-x-[2px] active:translate-y-[2px] transition-transform shadow-[3px_3px_0px_#1e1b4b]" type="button"><span class="material-symbols-outlined text-[30px] font-black">bolt</span></button></div><div class="flex items-center justify-around flex-1"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] px-space-xs py-1 rounded-xl text-ink-black/70 font-label-md text-label-md transition-all" data-path="zines" href="#"><span class="material-symbols-outlined text-[22px]">import_contacts</span><span class="tracking-tight font-extrabold uppercase mt-0.5">ZINES</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] px-space-xs py-1 rounded-xl font-label-md transition-all bg-sunny-marigold text-ink-black shadow-[2px_2px_0px_#1e1b4b] translate-y-[-2px]" data-path="brain-lab" href="#"><span class="material-symbols-outlined text-[22px]">science</span><span class="tracking-tight font-extrabold uppercase mt-0.5">BRAIN LAB</span></a></div></div></nav></body></html>

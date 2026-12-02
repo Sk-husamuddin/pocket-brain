@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-dim":"#dad6ff","surface-container-highest":"#e3dfff","on-surface-variant":"#3b4a40","primary-fixed-dim":"#00e292","primary-fixed":"#51ffad","on-primary-fixed":"#002111","electric-lime":"#10e896","tertiary-fixed":"#ffd9df","bubblegum-pink":"#ff5c8d","on-secondary-container":"#fffbff","sunny-marigold":"#fbbf24","on-background":"#181445","canvas-cream":"#fffdf5","on-tertiary-container":"#a7134d","primary":"#006d43","on-primary":"#ffffff","secondary-fixed":"#f0dbff","surface":"#fcf8ff","error":"#ba1a1a","inverse-primary":"#00e292","secondary":"#8127cf","secondary-container":"#9c48ea","on-secondary":"#ffffff","on-error":"#ffffff","surface-container-high":"#e9e5ff","surface-variant":"#e3dfff","secondary-fixed-dim":"#ddb7ff","inverse-on-surface":"#f3eeff","tertiary-container":"#ffb9c7","tertiary":"#b31f56","error-container":"#ffdad6","outline-variant":"#bacbbd","surface-bright":"#fcf8ff","surface-container-low":"#f6f2ff","on-secondary-fixed":"#2c0051","on-tertiary-fixed-variant":"#8f003f","inverse-surface":"#2d2a5b","on-error-container":"#93000a","on-tertiary":"#ffffff","primary-container":"#10e896","on-tertiary-fixed":"#3f0018","surface-tint":"#006d43","outline":"#6b7b6f","canvas-tint":"#f4f0ea","ink-black":"#1e1b4b","background":"#fcf8ff","on-surface":"#181445","tertiary-fixed-dim":"#ffb1c1","on-primary-container":"#00633d","surface-container":"#efebff","on-secondary-fixed-variant":"#6900b3","surface-container-lowest":"#ffffff","on-primary-fixed-variant":"#005232","electric-violet":"#a855f7","sky-pop":"#38bdf8"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-lg":"1.5rem","space-md":"1rem","margin-desktop":"2rem","space-sm":"0.5rem","space-xl":"2rem",gutter:"1rem","space-xs":"0.25rem","gutter-desktop":"1.5rem",margin:"1.25rem"},fontFamily:{"label-lg":["Plus Jakarta Sans"],"headline-sm":["Bricolage Grotesque"],"body-md":["Plus Jakarta Sans"],"headline-md":["Bricolage Grotesque"],"label-sm":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"display-hero-mobile":["Bricolage Grotesque"],"body-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-lg":["Bricolage Grotesque"],"display-hero":["Bricolage Grotesque"],"headline-xl":["Bricolage Grotesque"]},fontSize:{"label-lg":["14px",{lineHeight:"18px",letterSpacing:"0.02em",fontWeight:"800"}],"headline-sm":["16px",{lineHeight:"22px",letterSpacing:"0.01em",fontWeight:"700"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"500"}],"headline-md":["20px",{lineHeight:"26px",letterSpacing:"0em",fontWeight:"700"}],"label-sm":["10px",{lineHeight:"14px",letterSpacing:"0.05em",fontWeight:"800"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"600"}],"display-hero-mobile":["34px",{lineHeight:"42px",letterSpacing:"-0.02em",fontWeight:"800"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"500"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.03em",fontWeight:"800"}],"headline-lg":["24px",{lineHeight:"30px",letterSpacing:"-0.01em",fontWeight:"700"}],"display-hero":["44px",{lineHeight:"52px",letterSpacing:"-0.03em",fontWeight:"800"}],"headline-xl":["32px",{lineHeight:"38px",letterSpacing:"-0.02em",fontWeight:"800"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-canvas-cream border-b-[2.5px] border-ink-black shadow-[0_4px_0_#1e1b4b]"><div class="h-20 w-full px-margin md:px-margin-desktop flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md shrink-0"><div class="w-11 h-11 rounded-xl bg-electric-lime border-[2.5px] border-ink-black shadow-[3px_3px_0_#1e1b4b] flex items-center justify-center -rotate-3 hover:rotate-0 transition-transform"><span class="material-symbols-outlined text-ink-black text-2xl">psychology</span></div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-md text-headline-md text-ink-black tracking-tight">Pocket Brain</span><span class="px-2 py-0.5 rounded-full bg-bubblegum-pink border-[2px] border-ink-black text-on-surface font-label-sm text-label-sm uppercase shadow-[2px_2px_0_#1e1b4b] rotate-2">Web v2.4</span></div><span class="font-body-sm text-body-sm text-on-surface-variant font-bold">Sadik's Web Frontend</span></div></div><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container border-[2px] border-ink-black shadow-[2px_2px_0_#1e1b4b]"><a aria-current="page" class="px-3 py-1.5 rounded-lg font-label-md transition-all bg-primary-container text-on-primary-container border-[2px] border-ink-black shadow-[2px_2px_0_#1e1b4b]" data-path="knowledge-constellation" href="#">Knowledge Constellation (Graph)</a><a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="agent-theatre" href="#">Agent Theatre</a><a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="glass-box-viewer" href="#">Glass Box Viewer</a><a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="judge-dashboard-and-claims" href="#">Judge Dashboard &amp; Claims</a><a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="entry-vault-and-list" href="#">Entry Vault &amp; List</a><a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="backend-and-connection" href="#">Backend &amp; Connection</a></nav><div class="flex items-center gap-space-sm shrink-0"><div class="hidden sm:flex items-center p-1 bg-surface-container-highest rounded-full border-[2.5px] border-ink-black shadow-[2px_2px_0_#1e1b4b]"><button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-electric-lime text-on-primary-container border-[1.5px] border-ink-black">Offline Laptop Hub</button><button class="px-2 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface">Mock Server</button><button class="px-2 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface">Cloud Sync</button></div><div class="hidden lg:flex items-center gap-1 px-2.5 py-1 rounded-full bg-sunny-marigold border-[2px] border-ink-black shadow-[2px_2px_0_#1e1b4b] -rotate-1"><span class="material-symbols-outlined text-ink-black text-[16px]">cloud_off</span><span class="font-label-sm text-label-sm text-ink-black uppercase">Zero-Cloud Local</span></div><button class="px-3 py-1.5 rounded-lg bg-electric-violet text-on-secondary font-label-md text-label-md border-[2.5px] border-ink-black shadow-[3px_3px_0_#1e1b4b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">play_circle</span><span>Demo Mode</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center border-[2px] border-ink-black shadow-[2px_2px_0_#1e1b4b]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)] pb-16"><div class="flex flex-col w-full relative">
+<!-- Top Graph Control Toolbar (WEB-G1 Controls) -->
+<div class="w-full px-margin md:px-margin-desktop py-space-sm bg-canvas-cream border-b-[2.5px] border-ink-black shadow-[0_3px_0_#1e1b4b] z-20 flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-space-sm">
+<!-- Filters & Search -->
+<div class="flex flex-wrap items-center gap-space-xs sm:gap-space-sm">
+<!-- Search Input -->
+<div class="relative min-w-[200px] sm:min-w-[260px] flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-ink-black text-[20px] pointer-events-none">search</span>
+<input class="w-full pl-9 pr-3 py-1.5 h-10 rounded-xl bg-surface-container-lowest text-ink-black font-body-sm text-body-sm border-[2.5px] border-ink-black shadow-[2px_2px_0_#1e1b4b] focus:outline-none focus:shadow-[3px_3px_0_#10e896] transition-all" id="graph-search" placeholder="Search concepts, khata, notes..." type="text" value="Ravi Khata"/>
+<button class="absolute right-2.5 w-5 h-5 rounded-full bg-surface-container-highest flex items-center justify-center text-ink-black hover:bg-error-container">
+<span class="material-symbols-outlined text-[14px]">close</span>
+</button>
+</div>
+<!-- Type Filter Pills -->
+<div class="flex items-center gap-1.5 overflow-x-auto py-1">
+<button class="filter-pill active px-3 py-1 rounded-full border-[2px] border-ink-black font-label-sm text-label-sm uppercase bg-electric-lime text-ink-black shadow-[2px_2px_0_#1e1b4b] flex items-center gap-1 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all">
+<span class="w-2 h-2 rounded-full bg-ink-black"></span>
+<span>Ideas</span>
+<span class="ml-1 px-1.5 py-0.2 bg-surface-container-lowest rounded-full text-ink-black font-bold">42</span>
+</button>
+<button class="filter-pill active px-3 py-1 rounded-full border-[2px] border-ink-black font-label-sm text-label-sm uppercase bg-electric-violet text-on-secondary shadow-[2px_2px_0_#1e1b4b] flex items-center gap-1 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all">
+<span class="w-2 h-2 rounded-full bg-surface-container-lowest"></span>
+<span>Tasks</span>
+<span class="ml-1 px-1.5 py-0.2 bg-surface-container-lowest rounded-full text-ink-black font-bold">18</span>
+</button>
+<button class="filter-pill active px-3 py-1 rounded-full border-[2px] border-ink-black font-label-sm text-label-sm uppercase bg-sunny-marigold text-ink-black shadow-[2px_2px_0_#1e1b4b] flex items-center gap-1 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all ring-2 ring-bubblegum-pink">
+<span class="w-2 h-2 rounded-full bg-ink-black"></span>
+<span>People/Khata</span>
+<span class="ml-1 px-1.5 py-0.2 bg-ink-black text-sunny-marigold rounded-full font-bold">9</span>
+</button>
+<button class="filter-pill active px-3 py-1 rounded-full border-[2px] border-ink-black font-label-sm text-label-sm uppercase bg-bubblegum-pink text-ink-black shadow-[2px_2px_0_#1e1b4b] flex items-center gap-1 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all">
+<span class="w-2 h-2 rounded-full bg-ink-black"></span>
+<span>Scans/Docs</span>
+<span class="ml-1 px-1.5 py-0.2 bg-surface-container-lowest rounded-full text-ink-black font-bold">14</span>
+</button>
+</div>
+<!-- Tag Dropdown & Date -->
+<div class="hidden sm:flex items-center gap-1.5">
+<button class="px-2.5 py-1.5 rounded-lg border-[2px] border-ink-black bg-surface-container-low font-label-sm text-label-sm text-ink-black shadow-[2px_2px_0_#1e1b4b] flex items-center gap-1 hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[16px]">sell</span>
+<span>Tags: All (12)</span>
+<span class="material-symbols-outlined text-[14px]">arrow_drop_down</span>
+</button>
+<button class="px-2.5 py-1.5 rounded-lg border-[2px] border-ink-black bg-surface-container-low font-label-sm text-label-sm text-ink-black shadow-[2px_2px_0_#1e1b4b] flex items-center gap-1 hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined text-[16px]">date_range</span>
+<span>Last 30 Days</span>
+<span class="material-symbols-outlined text-[14px]">arrow_drop_down</span>
+</button>
+</div>
+</div>
+<!-- Right Controls & Engine Stats -->
+<div class="flex items-center justify-between sm:justify-end gap-space-xs shrink-0 pt-2 xl:pt-0">
+<!-- Cluster Toggle -->
+<div class="flex items-center gap-1.5 bg-surface-container px-2 py-1 rounded-xl border-[2px] border-ink-black shadow-[2px_2px_0_#1e1b4b]">
+<span class="font-label-sm text-label-sm text-ink-black uppercase">Gravity Cluster</span>
+<button class="w-10 h-5 bg-electric-lime rounded-full border-[1.5px] border-ink-black relative p-0.5 transition-colors" id="cluster-toggle">
+<div class="w-3.5 h-3.5 bg-ink-black rounded-full translate-x-5 transition-transform"></div>
+</button>
+</div>
+<!-- Node Cap Badge -->
+<div class="px-2.5 py-1 rounded-lg bg-surface-container-highest border-[2px] border-ink-black shadow-[2px_2px_0_#1e1b4b] flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-electric-lime animate-ping"></span>
+<span class="font-label-sm text-label-sm text-ink-black font-extrabold tracking-tight">284 / 300 Capped</span>
+<span class="px-1.5 py-0.2 bg-bubblegum-pink text-ink-black rounded text-[9px] font-black uppercase border border-ink-black">60 FPS</span>
+</div>
+<!-- Viewport Reset -->
+<button class="w-9 h-9 rounded-xl bg-canvas-cream border-[2px] border-ink-black shadow-[2px_2px_0_#1e1b4b] flex items-center justify-center text-ink-black hover:bg-surface-container active:translate-x-[2px] active:translate-y-[2px] active:shadow-none" title="Center on Mascot Hub">
+<span class="material-symbols-outlined text-[20px]">filter_center_focus</span>
+</button>
+</div>
+</div>
+<!-- Comic Screen Stage (Full Interactive Canvas + Sliding Drawer) -->
+<div class="relative w-full h-[calc(100vh-148px)] min-h-[620px] bg-canvas-tint overflow-hidden select-none flex">
+<!-- Comic Background Grid Pattern -->
+<div class="absolute inset-0 opacity-40 pointer-events-none" style="background-image: radial-gradient(#1e1b4b 1.5px, transparent 1.5px); background-size: 24px 24px;"></div>
+<!-- Floating Comic Stamps & Accents -->
+<div class="absolute top-4 left-6 z-10 flex flex-col gap-2 pointer-events-none">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 bg-sunny-marigold text-ink-black border-[2.5px] border-ink-black rounded-full shadow-[3px_3px_0_#1e1b4b] -rotate-2">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Projector Contrast Boosted</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-electric-lime text-on-primary-container border-[2px] border-ink-black rounded-lg shadow-[2px_2px_0_#1e1b4b] rotate-1 w-max">
+<span class="material-symbols-outlined text-[14px]">offline_bolt</span>
+<span class="font-label-sm text-label-sm">Offline Mock Engine Active (0ms Latency)</span>
+</div>
+</div>
+<!-- Interactive Graph Canvas Simulation Area -->
+<div class="relative flex-1 h-full w-full overflow-hidden cursor-grab active:cursor-grabbing" id="constellation-canvas">
+<!-- SVG Connectors Layer -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none z-0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<lineargradient id="link-idea" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#10e896" stop-opacity="0.9"></stop>
+</lineargradient>
+<lineargradient id="link-khata" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#fbbf24" stop-opacity="1"></stop>
+</lineargradient>
+<lineargradient id="link-task" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#a855f7" stop-opacity="0.9"></stop>
+</lineargradient>
+<lineargradient id="link-thing" x1="0%" x2="100%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#1e1b4b" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="#ff5c8d" stop-opacity="0.9"></stop>
+</lineargradient>
+</defs>
+<!-- Dynamic Hub Connectors -->
+<!-- Center Hub to Ravi Khata (Selected) -->
+<path d="M 460 330 C 510 330, 560 300, 610 270" fill="none" stroke="#1e1b4b" stroke-linecap="round" stroke-width="4.5"></path>
+<path class="animate-pulse" d="M 460 330 C 510 330, 560 300, 610 270" fill="none" stroke="#fbbf24" stroke-dasharray="6,4" stroke-width="2.5"></path>
+<!-- Center Hub to Ideas Cluster -->
+<path d="M 410 300 C 350 250, 290 230, 240 210" fill="none" stroke="#1e1b4b" stroke-width="4"></path>
+<path d="M 410 300 C 350 250, 290 230, 240 210" fill="none" stroke="#10e896" stroke-width="2"></path>
+<path d="M 400 350 C 320 380, 280 430, 210 450" fill="none" stroke="#1e1b4b" stroke-width="4"></path>
+<path d="M 400 350 C 320 380, 280 430, 210 450" fill="none" stroke="#10e896" stroke-width="2"></path>
+<!-- Center Hub to Tasks -->
+<path d="M 470 360 C 530 420, 560 480, 570 510" fill="none" stroke="#1e1b4b" stroke-width="4"></path>
+<path d="M 470 360 C 530 420, 560 480, 570 510" fill="none" stroke="#a855f7" stroke-width="2"></path>
+<!-- Center Hub to Scans/Things -->
+<path d="M 440 280 C 430 200, 470 140, 500 110" fill="none" stroke="#1e1b4b" stroke-width="4"></path>
+<path d="M 440 280 C 430 200, 470 140, 500 110" fill="none" stroke="#ff5c8d" stroke-width="2"></path>
+<!-- Secondary Inter-Node Connectors -->
+<path d="M 610 270 C 670 240, 710 230, 760 210" fill="none" stroke="#1e1b4b" stroke-dasharray="4,4" stroke-width="3"></path>
+<path d="M 610 270 C 630 350, 640 400, 660 450" fill="none" stroke="#1e1b4b" stroke-dasharray="4,4" stroke-width="3"></path>
+<path d="M 240 210 C 230 140, 250 90, 290 60" fill="none" stroke="#1e1b4b" stroke-width="3"></path>
+<path d="M 240 210 C 180 200, 140 220, 90 250" fill="none" stroke="#1e1b4b" stroke-width="3"></path>
+<!-- Real-time Ripple Connector to incoming live node -->
+<path d="M 450 370 C 420 460, 390 510, 360 550" fill="none" stroke="#1e1b4b" stroke-width="3.5"></path>
+<path d="M 450 370 C 420 460, 390 510, 360 550" fill="none" stroke="#10e896" stroke-dasharray="3,3" stroke-width="2"></path>
+</svg>
+<!-- Center Exo-Cortex Hub Node with Mascot Face -->
+<div class="absolute left-[380px] top-[260px] z-20 flex flex-col items-center">
+<!-- Floating Speech Thought -->
+<div class="mb-1.5 px-3 py-1 bg-surface-container-lowest border-[2px] border-ink-black rounded-xl shadow-[3px_3px_0_#1e1b4b] -rotate-3 flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-electric-lime"></span>
+<span class="font-headline-sm text-headline-sm text-ink-black">Exo-Cortex Core</span>
+</div>
+<!-- Hub Orb -->
+<div class="w-28 h-28 rounded-full bg-canvas-cream border-[3.5px] border-ink-black shadow-[6px_6px_0_#1e1b4b] flex flex-col items-center justify-center p-1 relative group cursor-pointer hover:scale-105 transition-transform">
+<!-- Mascot Brain doodle illustration -->
+<div class="w-16 h-14 rounded-full bg-bubblegum-pink/20 flex flex-col items-center justify-center relative">
+<span class="material-symbols-outlined text-bubblegum-pink text-[44px]">psychology</span>
+<!-- Cartoon Eyes & Smile overlay -->
+<div class="absolute top-4 flex items-center gap-3">
+<span class="w-2 h-2.5 bg-ink-black rounded-full inline-block"></span>
+<span class="w-2 h-2.5 bg-ink-black rounded-full inline-block"></span>
+</div>
+<div class="w-3.5 h-1.5 border-b-[2px] border-ink-black rounded-full mt-[-6px]"></div>
+</div>
+<span class="font-label-sm text-label-sm text-ink-black uppercase font-black tracking-tighter mt-1 bg-sunny-marigold px-2 py-0.5 rounded-full border border-ink-black">Root Cortex</span>
+<!-- Orbiting mini pulse particles -->
+<div class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-electric-lime border-[2px] border-ink-black flex items-center justify-center shadow-[1px_1px_0_#1e1b4b]">
+<span class="material-symbols-outlined text-[12px] text-ink-black">bolt</span>
+</div>
+</div>
+</div>
+<!-- SELECTED NODE: Ravi Khata Balance (People / Khata) -->
+<div class="absolute left-[580px] top-[210px] z-20 group cursor-pointer" id="node-ravi">
+<!-- Target Reticle & Selection halo -->
+<div class="absolute -inset-3 rounded-2xl border-[3px] border-dashed border-secondary animate-spin-slow pointer-events-none opacity-80"></div>
+<div class="relative px-3.5 py-2.5 bg-sunny-marigold border-[3px] border-ink-black rounded-2xl shadow-[5px_5px_0_#1e1b4b] flex items-center gap-2.5 transition-transform hover:-translate-y-0.5">
+<div class="w-9 h-9 rounded-xl bg-ink-black text-sunny-marigold flex items-center justify-center border border-ink-black shrink-0">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="font-headline-sm text-headline-sm text-ink-black">Ravi Khata Balance</span>
+<span class="px-1.5 py-0.2 rounded-md bg-bubblegum-pink text-ink-black font-label-sm text-[10px] border border-ink-black uppercase">Stale</span>
+</div>
+<span class="font-label-md text-label-md text-ink-black font-bold">₹4,200 <span class="font-body-sm text-[11px] font-normal opacity-80">• 3 weeks stale</span></span>
+</div>
+<!-- Selection indicator tag -->
+<div class="absolute -top-3 -right-2 px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-label-sm text-[9px] uppercase border-[1.5px] border-ink-black shadow-[2px_2px_0_#1e1b4b] rotate-6">
+            Inspecting
+          </div>
+</div>
+</div>
+<!-- Satellite Node: Milk Vendor (People) -->
+<div class="absolute left-[730px] top-[180px] z-10 cursor-pointer hover:scale-105 transition-transform">
+<div class="px-3 py-1.5 bg-canvas-cream border-[2.5px] border-ink-black rounded-xl shadow-[3px_3px_0_#1e1b4b] flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-sunny-marigold border border-ink-black"></span>
+<span class="font-label-md text-label-md text-ink-black">Milk Vendor Weekly</span>
+</div>
+</div>
+<!-- Satellite Node: UPI Ledger (People) -->
+<div class="absolute left-[640px] top-[430px] z-10 cursor-pointer hover:scale-105 transition-transform">
+<div class="px-3 py-1.5 bg-canvas-cream border-[2.5px] border-ink-black rounded-xl shadow-[3px_3px_0_#1e1b4b] flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-sunny-marigold border border-ink-black"></span>
+<span class="font-label-md text-label-md text-ink-black">PhonePe Cash Entry</span>
+</div>
+</div>
+<!-- Cluster: IDEAS (Electric Mint) -->
+<div class="absolute left-[180px] top-[180px] z-10 cursor-pointer hover:scale-105 transition-transform">
+<div class="px-3.5 py-2 bg-electric-lime border-[2.5px] border-ink-black rounded-2xl shadow-[3px_3px_0_#1e1b4b] flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-ink-black">lightbulb</span>
+<span class="font-headline-sm text-headline-sm text-ink-black">Solar Dryer V3 Hack</span>
+</div>
+</div>
+<div class="absolute left-[240px] top-[40px] z-10 cursor-pointer hover:scale-105 transition-transform">
+<div class="px-3 py-1.5 bg-canvas-cream border-[2.5px] border-ink-black rounded-xl shadow-[3px_3px_0_#1e1b4b] flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-electric-lime border border-ink-black"></span>
+<span class="font-label-md text-label-md text-ink-black">LoRa Mesh Node Mesh</span>
+</div>
+</div>
+<div class="absolute left-[60px] top-[230px] z-10 cursor-pointer hover:scale-105 transition-transform">
+<div class="px-3 py-1.5 bg-canvas-cream border-[2.5px] border-ink-black rounded-xl shadow-[3px_3px_0_#1e1b4b] flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-electric-lime border border-ink-black"></span>
+<span class="font-label-md text-label-md text-ink-black">Esp32 Camera Auto-crop</span>
+</div>
+</div>
+<div class="absolute left-[160px] top-[420px] z-10 cursor-pointer hover:scale-105 transition-transform">
+<div class="px-3 py-1.5 bg-canvas-cream border-[2.5px] border-ink-black rounded-xl shadow-[3px_3px_0_#1e1b4b] flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-electric-lime border border-ink-black"></span>
+<span class="font-headline-sm text-headline-sm text-ink-black">Local Voice Pipeline</span>
+</div>
+</div>
+<!-- Cluster: TASKS (Violet) -->
+<div class="absolute left-[540px] top-[490px] z-10 cursor-pointer hover:scale-105 transition-transform">
+<div class="px-3.5 py-2 bg-electric-violet text-on-secondary border-[2.5px] border-ink-black rounded-2xl shadow-[3px_3px_0_#1e1b4b] flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check_box</span>
+<span class="font-headline-sm text-headline-sm">Verify GST B2B Invoice</span>
+</div>
+</div>
+<!-- Cluster: THINGS/SCANS (Coral Pink) -->
+<div class="absolute left-[470px] top-[80px] z-10 cursor-pointer hover:scale-105 transition-transform">
+<div class="px-3.5 py-2 bg-bubblegum-pink border-[2.5px] border-ink-black rounded-2xl shadow-[3px_3px_0_#1e1b4b] flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-ink-black">document_scanner</span>
+<span class="font-headline-sm text-headline-sm text-ink-black">Handwritten Diary 24</span>
+</div>
+</div>
+<!-- LIVE INCOMING STREAM EVENT: Ripple node (Animated incoming capture) -->
+<div class="absolute left-[290px] top-[520px] z-20">
+<!-- Ripple Rings -->
+<div class="absolute -inset-4 rounded-full border-[3px] border-electric-lime animate-ping pointer-events-none opacity-75"></div>
+<div class="absolute -inset-8 rounded-full border-[2px] border-dashed border-ink-black animate-pulse pointer-events-none opacity-50"></div>
+<!-- Animated Speech Bubble -->
+<div class="absolute -top-9 -left-4 px-2.5 py-1 bg-bubblegum-pink text-ink-black border-[2px] border-ink-black rounded-xl font-label-sm text-[10px] uppercase font-black shadow-[2px_2px_0_#1e1b4b] -rotate-3 whitespace-nowrap flex items-center gap-1 animate-bounce">
+<span class="material-symbols-outlined text-[13px]">bolt</span>
+<span>NEW ENTRY RIPPLE!</span>
+</div>
+<!-- Node Pill -->
+<div class="relative px-3.5 py-2 bg-canvas-cream border-[3px] border-ink-black rounded-2xl shadow-[4px_4px_0_#1e1b4b] flex items-center gap-2 cursor-pointer hover:bg-surface-container">
+<div class="w-3.5 h-3.5 rounded-full bg-electric-lime border border-ink-black flex items-center justify-center animate-spin">
+<span class="w-1.5 h-1.5 bg-ink-black rounded-full"></span>
+</div>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-ink-black">Audio Note #89 (Whisper)</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant">Classifying &amp; Vectorizing...</span>
+</div>
+</div>
+</div>
+<!-- Zoom / Minimap HUD Controls (Bottom-Left) -->
+<div class="absolute bottom-5 left-6 z-20 flex items-center gap-2">
+<div class="bg-surface-container-lowest border-[2.5px] border-ink-black rounded-2xl p-1 shadow-[3px_3px_0_#1e1b4b] flex items-center">
+<button class="w-8 h-8 rounded-xl hover:bg-surface-container flex items-center justify-center text-ink-black font-bold text-lg active:translate-x-0.5 active:translate-y-0.5">+</button>
+<span class="px-2 font-label-sm text-label-sm font-black text-ink-black">100%</span>
+<button class="w-8 h-8 rounded-xl hover:bg-surface-container flex items-center justify-center text-ink-black font-bold text-lg active:translate-x-0.5 active:translate-y-0.5">-</button>
+</div>
+<button class="px-3 py-1.5 bg-surface-container-lowest border-[2.5px] border-ink-black rounded-xl shadow-[3px_3px_0_#1e1b4b] flex items-center gap-1 font-label-sm text-label-sm text-ink-black hover:bg-surface-container">
+<span class="material-symbols-outlined text-[16px]">layers</span>
+<span>Radial View</span>
+</button>
+</div>
+</div>
+<!-- RIGHT-SIDE SLIDING INSPECTOR DRAWER (WEB-G4 / WEB-G5) -->
+<aside class="w-full sm:w-[410px] shrink-0 bg-canvas-cream border-l-[2.5px] border-ink-black shadow-[-4px_0_0_#1e1b4b] h-full flex flex-col z-30 transition-transform duration-300 overflow-y-auto" id="inspector-drawer">
+<!-- Drawer Header -->
+<div class="p-space-md border-b-[2.5px] border-ink-black bg-surface-container-high flex items-start justify-between gap-space-sm sticky top-0 z-10">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-xl bg-sunny-marigold border-[2px] border-ink-black shadow-[2px_2px_0_#1e1b4b] flex items-center justify-center text-ink-black">
+<span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+</div>
+<div>
+<div class="flex items-center gap-1.5">
+<span class="px-2 py-0.2 rounded-full bg-ink-black text-sunny-marigold font-label-sm text-[10px] uppercase font-bold">Khata Record</span>
+<span class="font-label-sm text-[10px] text-on-surface-variant font-bold">ID: #REC-4091</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-ink-black leading-tight mt-0.5">Ravi Khata Balance</h2>
+</div>
+</div>
+<button class="w-8 h-8 rounded-xl bg-surface-container-lowest border-[2px] border-ink-black shadow-[2px_2px_0_#1e1b4b] flex items-center justify-center text-ink-black hover:bg-error-container hover:text-error transition-all active:translate-x-[2px] active:translate-y-[2px] active:shadow-none" id="close-drawer-btn" title="Collapse Inspector">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<!-- Drawer Content Body -->
+<div class="p-space-md flex flex-col gap-space-md">
+<!-- Status & Stale Alert Banner -->
+<div class="p-3 bg-bubblegum-pink/20 border-[2px] border-ink-black rounded-xl shadow-[3px_3px_0_#1e1b4b] flex items-start gap-2.5">
+<span class="material-symbols-outlined text-bubblegum-pink text-[22px] shrink-0 mt-0.5">warning</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-ink-black">3 Weeks Overdue Stale Balance</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Last verified transaction was 22 days ago via local notebook photo capture.</p>
+</div>
+</div>
+<!-- Handwritten Photo Crop Thumbnail -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-ink-black font-extrabold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">crop_original</span>
+              Source Evidence Scan
+            </span>
+<span class="font-label-sm text-[11px] text-primary font-bold">OCR Confidence: 94.2%</span>
+</div>
+<div class="relative rounded-2xl border-[2.5px] border-ink-black overflow-hidden shadow-[3px_3px_0_#1e1b4b] group">
+<img class="w-full h-36 object-cover object-center group-hover:scale-105 transition-transform duration-300" data-alt="Close up photograph of a vintage lined paper ledger showing handwritten Marathi or Hindi script accounting with numbers 4200 encircled with red ballpoint pen on rustic textured paper, natural daylight, sharp macro detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCVYLHlT2PjQKxu-k2bAkyRz1Qg3sOsG8zk2RdrDTmG4ZRYgQIW45lV-vG5UMtfz0MI0z12DaRR-ysk8QMX-l_UnMWe71R3YRDaShTI5WP_oCl2ugAuLlje7A-1DF-Td3_mps5PiSfN8xdiCz2bg74UaWbXHYj--bA9s2j_U_muT6A5aARMbVQkEeGddxeIYdOZZgnygK2qT6X35bHEobDsJajRPPjSocun8voXa0"/>
+<!-- Overlay Stamp -->
+<div class="absolute bottom-2 left-2 px-2 py-0.5 rounded-lg bg-canvas-cream/90 border-[1.5px] border-ink-black text-ink-black font-label-sm text-[10px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">calendar_today</span>
+<span>Logged Oct 14, 2024</span>
+</div>
+<!-- Bounding Box Annotation Doodle -->
+<div class="absolute top-6 right-8 w-20 h-10 border-2 border-bubblegum-pink rounded bg-bubblegum-pink/20 flex items-center justify-center">
+<span class="text-[9px] font-black text-ink-black bg-sunny-marigold px-1 rounded border border-ink-black">₹4,200</span>
+</div>
+</div>
+</div>
+<!-- Extracted Metadata / Amount Card -->
+<div class="grid grid-cols-2 gap-space-xs">
+<div class="p-3 bg-surface-container-lowest border-[2px] border-ink-black rounded-xl shadow-[2px_2px_0_#1e1b4b]">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-bold">Claimed Amount</span>
+<div class="font-headline-lg text-headline-lg text-ink-black mt-0.5">₹4,200.00</div>
+</div>
+<div class="p-3 bg-surface-container-lowest border-[2px] border-ink-black rounded-xl shadow-[2px_2px_0_#1e1b4b]">
+<span class="font-label-sm text-[10px] uppercase text-on-surface-variant font-bold">Counterparty</span>
+<div class="font-headline-md text-headline-md text-ink-black mt-0.5 truncate">Ravi Kirana</div>
+</div>
+</div>
+<!-- Markdown Notes / Context -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm uppercase text-ink-black font-extrabold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">notes</span>
+            Context &amp; Agent Notes
+          </span>
+<div class="p-3 bg-surface-container-lowest border-[2px] border-ink-black rounded-xl font-body-sm text-body-sm text-ink-black shadow-[2px_2px_0_#1e1b4b] space-y-1.5">
+<p><strong>Note:</strong> Ravi requested a deferral on the previous fertilizer batch. Mentioned settlement once the harvest truck arrives at the mandi.</p>
+<div class="p-2 bg-surface-container rounded-lg border border-ink-black font-mono text-[11px] text-on-surface-variant">
+              &gt; Auto-reconciliation flag: Cross-check against SBI UPI statement CSV when exported.
+            </div>
+</div>
+</div>
+<!-- Tags List -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm uppercase text-ink-black font-extrabold">Attached Tags</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2.5 py-1 rounded-full bg-sunny-marigold text-ink-black font-label-sm text-label-sm border-[1.5px] border-ink-black shadow-[1.5px_1.5px_0_#1e1b4b]">#khata</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-ink-black font-label-sm text-label-sm border-[1.5px] border-ink-black shadow-[1.5px_1.5px_0_#1e1b4b]">#kirana-store</span>
+<span class="px-2.5 py-1 rounded-full bg-bubblegum-pink text-ink-black font-label-sm text-label-sm border-[1.5px] border-ink-black shadow-[1.5px_1.5px_0_#1e1b4b]">#stale-balance</span>
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest text-ink-black font-label-sm text-label-sm border-[1.5px] border-ink-black shadow-[1.5px_1.5px_0_#1e1b4b] flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">add</span>
+<span>Add Tag</span>
+</span>
+</div>
+</div>
+<!-- Related Graph Connections -->
+<div class="flex flex-col gap-1.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-ink-black font-extrabold flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">hub</span>
+              Direct Links (3)
+            </span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">Weight: Strong</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<a class="p-2 bg-surface-container-lowest hover:bg-surface-container border-[1.5px] border-ink-black rounded-xl shadow-[2px_2px_0_#1e1b4b] flex items-center justify-between transition-all" href="#">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-bubblegum-pink border border-ink-black"></span>
+<span class="font-label-sm text-label-sm text-ink-black">Scan: Oct Lined Ledger P.4</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-ink-black">arrow_forward</span>
+</a>
+<a class="p-2 bg-surface-container-lowest hover:bg-surface-container border-[1.5px] border-ink-black rounded-xl shadow-[2px_2px_0_#1e1b4b] flex items-center justify-between transition-all" href="#">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-electric-violet border border-ink-black"></span>
+<span class="font-label-sm text-label-sm text-ink-black">Task: Follow-up Phone Call</span>
+</div>
+<span class="material-symbols-outlined text-[16px] text-ink-black">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Action CTAs: Open Glass Box Trace -->
+<div class="pt-2 flex flex-col gap-2">
+<button class="w-full py-2.5 px-4 rounded-xl bg-electric-lime text-on-primary-container font-label-lg text-label-lg border-[2.5px] border-ink-black shadow-[4px_4px_0_#1e1b4b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">search_insights</span>
+<span>Open Glass Box Trace</span>
+</button>
+<div class="grid grid-cols-2 gap-2">
+<button class="py-2 px-3 rounded-xl bg-canvas-cream text-ink-black font-label-md text-label-md border-[2px] border-ink-black shadow-[2px_2px_0_#1e1b4b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none flex items-center justify-center gap-1.5 hover:bg-surface-container">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+<span>Edit Claims</span>
+</button>
+<button class="py-2 px-3 rounded-xl bg-canvas-cream text-ink-black font-label-md text-label-md border-[2px] border-ink-black shadow-[2px_2px_0_#1e1b4b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none flex items-center justify-center gap-1.5 hover:bg-surface-container">
+<span class="material-symbols-outlined text-[16px]">share</span>
+<span>Export Node</span>
+</button>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Comic Floating Dock Accent (Radial capture trigger anchor) -->
+<div class="fixed bottom-6 right-6 z-40">
+<button class="w-14 h-14 rounded-full bg-electric-lime text-ink-black border-[3px] border-ink-black shadow-[5px_5px_0_#1e1b4b] flex items-center justify-center group active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all" id="quick-capture-fab" title="Quick Add to Constellation">
+<span class="material-symbols-outlined text-[30px] font-bold group-hover:rotate-90 transition-transform">add</span>
+</button>
+</div>
+</div>
+<script>
+  // Simple interactive drawer toggle & pill state micro-interactions
+  const closeBtn = document.getElementById('close-drawer-btn');
+  const drawer = document.getElementById('inspector-drawer');
+  const nodeRavi = document.getElementById('node-ravi');
+  const clusterToggle = document.getElementById('cluster-toggle');
+  
+  if (closeBtn && drawer) {
+    closeBtn.addEventListener('click', () => {
+      drawer.classList.toggle('translate-x-full');
+      drawer.classList.toggle('hidden');
+    });
+  }
+
+  if (nodeRavi && drawer) {
+    nodeRavi.addEventListener('click', () => {
+      drawer.classList.remove('translate-x-full');
+      drawer.classList.remove('hidden');
+    });
+  }
+
+  if (clusterToggle) {
+    clusterToggle.addEventListener('click', () => {
+      const knob = clusterToggle.firstElementChild;
+      if (knob.classList.contains('translate-x-5')) {
+        knob.classList.remove('translate-x-5');
+        knob.classList.add('translate-x-0');
+        clusterToggle.classList.remove('bg-electric-lime');
+        clusterToggle.classList.add('bg-surface-container-highest');
+      } else {
+        knob.classList.add('translate-x-5');
+        knob.classList.remove('translate-x-0');
+        clusterToggle.classList.add('bg-electric-lime');
+        clusterToggle.classList.remove('bg-surface-container-highest');
+      }
+    });
+  }
+
+  // Interactive filter pills toggle
+  document.querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      pill.classList.toggle('opacity-50');
+      pill.classList.toggle('scale-95');
+    });
+  });
+</script></main><footer class="w-full bg-canvas-cream border-t-[2.5px] border-ink-black py-space-lg"><div class="w-full px-margin md:px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-lg bg-bubblegum-pink border-[2px] border-ink-black flex items-center justify-center text-ink-black"><span class="material-symbols-outlined text-sm">bolt</span></div><span class="font-headline-sm text-headline-sm text-ink-black">Pocket Brain Local-First Engine</span><span class="px-2 py-0.5 rounded-full bg-surface-container border-[1.5px] border-ink-black font-label-sm text-label-sm text-on-surface-variant">Judges &amp; Reviewers Edition</span></div><div class="flex items-center gap-space-md"><span class="font-body-sm text-body-sm text-on-surface-variant">Designed for offline sovereignty &amp; visual agent traces.</span><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-electric-lime border border-ink-black animate-pulse"></span><span class="font-label-sm text-label-sm text-ink-black uppercase tracking-wider">Node Active</span></div></div></div></footer></body></html>

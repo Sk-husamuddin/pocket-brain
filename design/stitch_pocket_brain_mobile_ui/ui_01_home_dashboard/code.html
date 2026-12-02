@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="mobile_tab" name="shell-type"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Gaegu:wght@700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-high": "#e9e5ff",
+            "surface-tint": "#006d43",
+            "primary-container": "#10e896",
+            "secondary-fixed-dim": "#ddb7ff",
+            "tertiary-container": "#ffb9c7",
+            "surface-dim": "#dad6ff",
+            "outline-variant": "#bacbbd",
+            "on-tertiary": "#ffffff",
+            "ink-black": "#181445",
+            "ink-dark": "#0f172a",
+            "comic-border": "#18181b",
+            "comic-paper": "#faf7f2",
+            "comic-cream": "#fffdf5",
+            "comic-yellow": "#fbbf24",
+            "comic-mint": "#10e896",
+            "comic-pink": "#ff5c8d",
+            "comic-violet": "#a855f7",
+            "comic-blue": "#38bdf8",
+            "background": "#faf7f2",
+            "surface": "#ffffff",
+            "on-background": "#181445",
+            "on-surface": "#181445",
+            "primary": "#006d43",
+            "electric-lime": "#10e896"
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.75rem",
+            "xl": "1rem",
+            "2xl": "1.25rem",
+            "3xl": "1.75rem",
+            "full": "9999px"
+          },
+          fontFamily: {
+            "headline": ["Bricolage Grotesque", "sans-serif"],
+            "body": ["Plus Jakarta Sans", "sans-serif"],
+            "doodle": ["Gaegu", "cursive", "sans-serif"]
+          },
+          boxShadow: {
+            "comic-sm": "2px 2px 0px #18181b",
+            "comic": "3.5px 3.5px 0px #18181b",
+            "comic-lg": "5px 5px 0px #18181b",
+            "comic-dock": "0px -4px 0px #18181b, 0px 8px 0px #18181b"
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: #faf7f2;
+      }
+      body {
+        overscroll-behavior-y: none;
+        -webkit-tap-highlight-color: transparent;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+      }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    }
+    ::-webkit-scrollbar { display: none; }
+    
+    /* Halftone dot pattern for comic vibe */
+    .comic-dots-pattern {
+      background-image: radial-gradient(#18181b 0.75px, transparent 0.75px);
+      background-size: 8px 8px;
+    }
+    
+    /* Playful wobble keyframes */
+    @keyframes bobble {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    .mascot-bob {
+      animation: bobble 3s ease-in-out infinite;
+    }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+      50% { transform: scale(1.25) rotate(15deg); opacity: 1; }
+    }
+    .star-pulse {
+      animation: starPulse 2.2s ease-in-out infinite;
+    }
+
+    .comic-btn-active:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px #18181b !important;
+    }
+  </style>
+</head>
+<body class="bg-[#faf7f2] text-ink-black min-h-screen flex flex-col relative select-none">
+<!-- COMIC HEADER -->
+<header class="fixed top-0 inset-x-0 z-50 pt-safe bg-[#fffdf5]/95 backdrop-blur-md border-b-[2.5px] border-comic-border">
+<div class="h-20 px-4 flex items-center justify-between gap-2">
+<!-- Title & Mascot badge -->
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center gap-1.5">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-comic-yellow border-2 border-comic-border shadow-comic-sm font-headline text-[10px] font-extrabold uppercase tracking-wider text-comic-border">
+            ⚡ POCKET BRAIN
+          </span>
+<span class="font-doodle text-xs text-comic-pink font-bold hidden sm:inline">Issue #42</span>
+</div>
+<h1 class="font-headline text-xl font-extrabold text-ink-black tracking-tight truncate mt-0.5 flex items-center gap-1">
+          Cognitive Dashboard
+          <span class="text-comic-mint text-lg">✦</span>
+</h1>
+</div>
+<!-- Action items: Synced speech bubble & cartoon buttons -->
+<div class="flex items-center gap-2 shrink-0">
+<!-- Live status comic sticker -->
+<div class="px-2.5 py-1 rounded-full bg-[#10e896] border-2 border-comic-border shadow-comic-sm flex items-center gap-1.5 rotate-[-1deg]">
+<span class="w-2 h-2 rounded-full bg-white border border-comic-border animate-ping"></span>
+<span class="font-headline text-[11px] font-black uppercase text-comic-border tracking-wide whitespace-nowrap">Online · Synced</span>
+</div>
+<!-- Sync Button (Round Comic Pop) -->
+<button aria-label="Search or Sync" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white border-2 border-comic-border shadow-comic-sm text-comic-border hover:bg-amber-100 comic-btn-active transition-transform">
+<span class="material-symbols-outlined text-[20px] font-black">sync</span>
+</button>
+<!-- Avatar (Comic Profile) -->
+<div class="w-10 h-10 rounded-xl bg-comic-pink border-2 border-comic-border shadow-comic-sm flex items-center justify-center shrink-0 rotate-[2deg]">
+<span class="material-symbols-outlined text-white text-[22px]">face</span>
+</div>
+</div>
+</div>
+</header>
+<!-- MAIN SCROLLABLE CONTENT -->
+<main class="flex-1 flex flex-col w-full px-4 pt-24 pb-28 bg-[#faf7f2]">
+<div class="flex flex-col w-full relative">
+<!-- Comic Sub-Header: State Switcher Pill Box -->
+<div class="flex items-center justify-between gap-2 overflow-x-auto pb-2 mb-2 pt-1 no-scrollbar">
+<div class="flex items-center gap-1.5 p-1 bg-white border-2 border-comic-border rounded-2xl shadow-comic-sm">
+<button class="state-pill px-3 py-1 rounded-xl font-headline text-xs font-bold transition-all bg-comic-mint text-comic-border border-2 border-comic-border shadow-comic-sm" id="tab-active" onclick="switchBrainState('active')">
+            Active!
+          </button>
+<button class="state-pill px-3 py-1 rounded-xl font-headline text-xs font-bold transition-all text-slate-600 hover:text-ink-black" id="tab-empty" onclick="switchBrainState('empty')">
+            Quiet 💤
+          </button>
+<button class="state-pill px-3 py-1 rounded-xl font-headline text-xs font-bold transition-all text-slate-600 hover:text-ink-black" id="tab-syncing" onclick="switchBrainState('syncing')">
+            Syncing 🚀
+          </button>
+<button class="state-pill px-3 py-1 rounded-xl font-headline text-xs font-bold transition-all text-slate-600 hover:text-ink-black" id="tab-error" onclick="switchBrainState('error')">
+            Offline 📡
+          </button>
+</div>
+<!-- 60FPS Comic Spark Tag -->
+<div class="shrink-0 flex items-center gap-1 px-2.5 py-1 rounded-xl bg-comic-yellow border-2 border-comic-border shadow-comic-sm text-comic-border rotate-1">
+<span class="material-symbols-outlined text-[15px] font-black">bolt</span>
+<span class="font-headline text-[10px] font-black uppercase tracking-wider">16ms Turbo!</span>
+</div>
+</div>
+<!-- Comic Status Speech Bubble Banner & Hub Tuning -->
+<div class="flex items-center justify-between gap-2 mb-3">
+<!-- Dynamic Network Status Comic Badge -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-2xl bg-white border-2 border-comic-border shadow-comic-sm transition-all" id="network-chip">
+<span class="relative flex h-2.5 w-2.5">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-comic-pink opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-comic-pink border border-comic-border" id="network-dot"></span>
+</span>
+<span class="font-headline text-xs font-black text-ink-black" id="network-label">3 Notes Waiting to Fly!</span>
+<span class="px-2 py-0.5 rounded-full bg-comic-pink text-white font-headline text-[11px] font-black border border-comic-border" id="network-badge">3</span>
+</div>
+<!-- Graph & Tuning Comic Buttons -->
+<div class="flex items-center gap-1.5 shrink-0">
+<button aria-label="Open Knowledge Graph" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white border-2 border-comic-border shadow-comic-sm text-comic-border hover:bg-violet-100 comic-btn-active">
+<span class="material-symbols-outlined text-[20px] font-bold">hub</span>
+</button>
+<button aria-label="Brain Configuration Settings" class="w-10 h-10 flex items-center justify-center rounded-xl bg-white border-2 border-comic-border shadow-comic-sm text-comic-border hover:bg-sky-100 comic-btn-active">
+<span class="material-symbols-outlined text-[20px] font-bold">tune</span>
+</button>
+</div>
+</div>
+<!-- CENTER STAGE: Cartoon "Brainy" Mascot Area -->
+<div class="relative w-full py-4 flex flex-col items-center justify-center overflow-visible">
+<!-- Comic Speed Lines & Halftone backdrop -->
+<div class="absolute w-64 h-64 rounded-full border-2 border-dashed border-comic-border/30 comic-dots-pattern opacity-40 pointer-events-none -z-10"></div>
+<!-- Floating Doodles / Orbiting Stars -->
+<div class="absolute -top-1 left-16 text-comic-yellow text-xl star-pulse">✨</div>
+<div class="absolute top-8 right-14 text-comic-pink text-lg star-pulse" style="animation-delay: 0.7s;">★</div>
+<div class="absolute bottom-12 left-12 text-comic-mint text-2xl font-doodle font-bold rotate-[-12deg]">ZAP!</div>
+<div class="absolute bottom-10 right-14 text-comic-violet text-lg star-pulse" style="animation-delay: 1.2s;">✦</div>
+<!-- THE CARTOON MASCOT: Brainy / Exo-Cortex buddy -->
+<div class="relative w-36 h-36 flex items-center justify-center mascot-bob cursor-pointer" title="Brainy is online!">
+<!-- Thought Bubble Cloud behind Brainy -->
+<div class="absolute -top-3 right-0 bg-white border-2 border-comic-border px-2 py-0.5 rounded-full shadow-comic-sm rotate-6 z-20">
+<span class="font-headline text-[10px] font-black text-comic-border tracking-wider">ALL SYNAPSED!</span>
+</div>
+<!-- Illustrated Cartoon Brain Body -->
+<div class="relative w-28 h-28 rounded-[2rem] bg-gradient-to-b from-[#ff8ebb] via-[#ff6599] to-[#ee4b83] border-[3px] border-comic-border shadow-comic-lg flex flex-col items-center justify-center overflow-hidden">
+<!-- Brain Gyri / Doodle wrinkles -->
+<div class="absolute -top-2 left-3 w-8 h-8 rounded-full border-[2.5px] border-comic-border bg-[#ffa3c7]"></div>
+<div class="absolute -top-2 right-3 w-8 h-8 rounded-full border-[2.5px] border-comic-border bg-[#ffa3c7]"></div>
+<div class="absolute -bottom-2 left-4 w-7 h-7 rounded-full border-[2px] border-comic-border bg-[#e63e77]"></div>
+<div class="absolute -bottom-2 right-4 w-7 h-7 rounded-full border-[2px] border-comic-border bg-[#e63e77]"></div>
+<!-- Cute Expressive Cartoon Eyes -->
+<div class="relative z-10 flex items-center gap-3 mt-1">
+<!-- Left Eye -->
+<div class="w-6 h-6 rounded-full bg-white border-2 border-comic-border flex items-center justify-center relative shadow-sm">
+<div class="w-2.5 h-2.5 rounded-full bg-comic-border relative top-0.5 left-0.5">
+<div class="w-1 h-1 rounded-full bg-white absolute top-0 left-0"></div>
+</div>
+</div>
+<!-- Right Eye (Winking or cheerful big eye) -->
+<div class="w-6 h-6 rounded-full bg-white border-2 border-comic-border flex items-center justify-center relative shadow-sm">
+<div class="w-2.5 h-2.5 rounded-full bg-comic-border relative top-0.5 left-0.5">
+<div class="w-1 h-1 rounded-full bg-white absolute top-0 left-0"></div>
+</div>
+</div>
+</div>
+<!-- Rosy Cheeks & Happy Smile -->
+<div class="relative z-10 flex items-center gap-6 -mt-0.5">
+<div class="w-2 h-1.5 rounded-full bg-[#ffccd9]"></div>
+<div class="w-2 h-1.5 rounded-full bg-[#ffccd9]"></div>
+</div>
+<!-- Comic mouth -->
+<div class="w-3.5 h-2 border-b-[2.5px] border-comic-border rounded-b-full -mt-0.5 z-10"></div>
+<!-- Mini Tie or Badge -->
+<div class="mt-1 px-1.5 py-0.2 rounded-md bg-comic-yellow border border-comic-border z-10">
+<span class="font-headline text-[8px] font-black text-comic-border uppercase tracking-widest">EXO-CORTEX</span>
+</div>
+</div>
+</div>
+<!-- Mascot Tagline / Companion Name -->
+<div class="flex items-center gap-1.5 mt-0.5">
+<span class="font-doodle text-base font-bold text-comic-border rotate-[-2deg]">Brainy Companion v2.0</span>
+<span class="px-2 py-0.2 rounded-md bg-comic-mint border border-comic-border font-headline text-[9px] font-black text-comic-border uppercase">READY</span>
+</div>
+<!-- Synapse Metrics Barometer (Styled as Comic Scoreboards) -->
+<div class="mt-3 w-full grid grid-cols-3 gap-2 px-1">
+<!-- Metric 1 -->
+<div class="p-2 rounded-2xl bg-white border-2 border-comic-border shadow-comic-sm text-center">
+<p class="font-headline text-lg font-black text-comic-border leading-none">1,428</p>
+<p class="font-headline text-[10px] font-extrabold text-slate-500 uppercase tracking-wider mt-1">Nodes Mapped</p>
+</div>
+<!-- Metric 2 -->
+<div class="p-2 rounded-2xl bg-comic-cream border-2 border-comic-border shadow-comic-sm text-center">
+<p class="font-headline text-lg font-black text-emerald-600 leading-none">0.4 ms</p>
+<p class="font-headline text-[10px] font-extrabold text-slate-500 uppercase tracking-wider mt-1">Local Recall</p>
+</div>
+<!-- Metric 3 -->
+<div class="p-2 rounded-2xl bg-white border-2 border-comic-border shadow-comic-sm text-center">
+<p class="font-headline text-lg font-black text-comic-violet leading-none">99.2%</p>
+<p class="font-headline text-[10px] font-extrabold text-slate-500 uppercase tracking-wider mt-1">Entropy Shield</p>
+</div>
+</div>
+</div>
+<!-- STATE 1: ACTIVE NEURAL SUGGESTIONS (Default) -->
+<div class="flex flex-col gap-3 mt-4" id="state-active">
+<!-- Header row -->
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="w-3 h-3 rounded-md bg-comic-mint border-2 border-comic-border shadow-comic-sm rotate-45"></span>
+<h2 class="font-headline text-lg font-black text-comic-border tracking-tight">Synaptic Surfacing</h2>
+</div>
+<span class="px-2.5 py-0.5 rounded-full bg-white border-2 border-comic-border shadow-comic-sm font-headline text-[10px] font-black uppercase text-comic-border">
+            Priority Queue
+          </span>
+</div>
+<!-- Card 1: PEOPLE (Sunshine Yellow Accent) - Ravi's Balance -->
+<div class="relative rounded-2xl p-4 bg-white border-[2.5px] border-comic-border shadow-comic transition-all hover:bg-amber-50/40 overflow-hidden">
+<!-- Comic Tilted Micro-Sticker -->
+<div class="absolute top-2.5 right-3 bg-comic-yellow border-2 border-comic-border px-2 py-0.5 rounded-lg shadow-comic-sm rotate-3 z-10">
+<span class="font-headline text-[10px] font-black uppercase text-comic-border">STALE!</span>
+</div>
+<div class="flex items-start gap-3 min-w-0">
+<!-- Icon Box -->
+<div class="w-11 h-11 rounded-xl bg-comic-yellow border-2 border-comic-border shadow-comic-sm flex items-center justify-center shrink-0 text-comic-border rotate-[-2deg]">
+<span class="material-symbols-outlined text-[22px] font-black">person_alert</span>
+</div>
+<div class="min-w-0 flex-1 pr-14">
+<div class="flex items-center gap-1.5">
+<span class="font-headline text-[10px] font-black px-2 py-0.5 rounded-md bg-amber-100 border border-comic-border text-amber-900 uppercase">
+                  PEOPLE
+                </span>
+<span class="font-body text-xs font-bold text-slate-500">3 weeks stale</span>
+</div>
+<h3 class="font-headline text-base font-extrabold text-ink-black mt-1 leading-snug">
+                Ravi's balance is 3 weeks old
+              </h3>
+<p class="font-body text-xs font-semibold text-slate-600 mt-0.5">
+                ₹4,200 pending khata entry from Hardware Supply Co.
+              </p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-3.5 flex items-center gap-2 pt-2 border-t-2 border-dashed border-comic-border/20">
+<button class="min-h-[44px] px-4 rounded-xl bg-comic-yellow border-2 border-comic-border shadow-comic-sm text-comic-border font-headline text-xs font-black flex items-center gap-1.5 comic-btn-active uppercase tracking-wide">
+<span class="material-symbols-outlined text-[18px]">send</span>
+              PING NOW!
+            </button>
+<button class="min-h-[44px] px-4 rounded-xl bg-white border-2 border-comic-border shadow-comic-sm text-comic-border font-headline text-xs font-black flex items-center gap-1.5 hover:bg-slate-100 comic-btn-active uppercase tracking-wide">
+<span class="material-symbols-outlined text-[18px]">history_edu</span>
+              REVIEW KHATA
+            </button>
+</div>
+</div>
+<!-- Card 2: TASKS (Bubblegum Violet Accent) - Lab Record Submission -->
+<div class="relative rounded-2xl p-4 bg-white border-[2.5px] border-comic-border shadow-comic transition-all hover:bg-violet-50/40 overflow-hidden">
+<!-- Micro-Sticker -->
+<div class="absolute top-2.5 right-3 bg-comic-violet border-2 border-comic-border px-2 py-0.5 rounded-lg shadow-comic-sm rotate-[-2deg] z-10">
+<span class="font-headline text-[10px] font-black uppercase text-white">LAB ALERT!</span>
+</div>
+<div class="flex items-start gap-3 min-w-0">
+<!-- Icon Box -->
+<div class="w-11 h-11 rounded-xl bg-comic-violet border-2 border-comic-border shadow-comic-sm flex items-center justify-center shrink-0 text-white rotate-[2deg]">
+<span class="material-symbols-outlined text-[22px] font-black">assignment_late</span>
+</div>
+<div class="min-w-0 flex-1 pr-16">
+<div class="flex items-center gap-1.5">
+<span class="font-headline text-[10px] font-black px-2 py-0.5 rounded-md bg-purple-100 border border-comic-border text-purple-900 uppercase">
+                  TASKS
+                </span>
+<span class="font-body text-xs font-bold text-slate-500">Tomorrow at 09:00</span>
+</div>
+<h3 class="font-headline text-base font-extrabold text-ink-black mt-1 leading-snug">
+                Tomorrow: 9:00 AM Lab Record submission
+              </h3>
+<p class="font-body text-xs font-semibold text-slate-600 mt-0.5">
+                Physics Experiment IV: Photonic Bandgap validation.
+              </p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="mt-3.5 flex items-center gap-2 pt-2 border-t-2 border-dashed border-comic-border/20">
+<button class="min-h-[44px] px-4 rounded-xl bg-comic-violet border-2 border-comic-border shadow-comic-sm text-white font-headline text-xs font-black flex items-center gap-1.5 comic-btn-active uppercase tracking-wide">
+<span class="material-symbols-outlined text-[18px]">alarm_on</span>
+              SET REMINDER
+            </button>
+<button class="min-h-[44px] px-4 rounded-xl bg-white border-2 border-comic-border shadow-comic-sm text-comic-border font-headline text-xs font-black flex items-center gap-1.5 hover:bg-slate-100 comic-btn-active uppercase tracking-wide">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+              INSPECT PDF
+            </button>
+</div>
+</div>
+<!-- Card 3: THINGS (Hot Pink / Coral Accent) - Cropped Receipt -->
+<div class="relative rounded-2xl p-4 bg-white border-[2.5px] border-comic-border shadow-comic transition-all hover:bg-pink-50/40 overflow-hidden">
+<!-- Micro-Sticker -->
+<div class="absolute top-2.5 right-3 bg-comic-pink border-2 border-comic-border px-2 py-0.5 rounded-lg shadow-comic-sm rotate-2 z-10">
+<span class="font-headline text-[10px] font-black uppercase text-white">NEW RECEIPT!</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-start gap-3 min-w-0 flex-1 pr-2">
+<div class="w-11 h-11 rounded-xl bg-comic-pink border-2 border-comic-border shadow-comic-sm flex items-center justify-center shrink-0 text-white rotate-[-1deg]">
+<span class="material-symbols-outlined text-[22px] font-black">receipt_long</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-1.5">
+<span class="font-headline text-[10px] font-black px-2 py-0.5 rounded-md bg-pink-100 border border-comic-border text-pink-900 uppercase">
+                    THINGS
+                  </span>
+<span class="font-body text-xs font-bold text-slate-500">Parsed Yesterday</span>
+</div>
+<h3 class="font-headline text-base font-extrabold text-ink-black mt-1 truncate">
+                  Cropped receipt parsed: 4 items
+                </h3>
+<p class="font-body text-xs font-semibold text-slate-600 truncate mt-0.5">
+                  Auto-assigned to Electronics &amp; Solder Kit
+                </p>
+</div>
+</div>
+<!-- Round Comic arrow button -->
+<button aria-label="Review receipt" class="w-11 h-11 rounded-xl bg-white border-2 border-comic-border shadow-comic-sm flex items-center justify-center text-comic-border shrink-0 hover:bg-pink-100 comic-btn-active">
+<span class="material-symbols-outlined text-[22px] font-black">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Card 4: IDEAS (Electric Mint Accent) - Audio Note -->
+<div class="relative rounded-2xl p-4 bg-white border-[2.5px] border-comic-border shadow-comic transition-all hover:bg-emerald-50/40 overflow-hidden">
+<!-- Micro-Sticker -->
+<div class="absolute top-2.5 right-3 bg-comic-mint border-2 border-comic-border px-2 py-0.5 rounded-lg shadow-comic-sm rotate-[-3deg] z-10">
+<span class="font-headline text-[10px] font-black uppercase text-comic-border">VOICE 42S</span>
+</div>
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-start gap-3 min-w-0 flex-1 pr-2">
+<div class="w-11 h-11 rounded-xl bg-comic-mint border-2 border-comic-border shadow-comic-sm flex items-center justify-center shrink-0 text-comic-border rotate-2">
+<span class="material-symbols-outlined text-[22px] font-black">graphic_eq</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="flex items-center gap-1.5">
+<span class="font-headline text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-100 border border-comic-border text-emerald-900 uppercase">
+                    IDEAS
+                  </span>
+<span class="font-body text-xs font-bold text-slate-500">Voice Memo</span>
+</div>
+<h3 class="font-headline text-base font-extrabold text-ink-black mt-1 truncate">
+                  Audio note: 'Vector cache indexing concept'
+                </h3>
+<p class="font-body text-xs font-semibold text-slate-600 truncate mt-0.5">
+                  Hierarchical HNSW search applied on local SQLite blob.
+                </p>
+</div>
+</div>
+<!-- Play Audio Comic Button -->
+<button aria-label="Play audio note" class="w-11 h-11 rounded-xl bg-comic-mint border-2 border-comic-border shadow-comic-sm flex items-center justify-center text-comic-border shrink-0 hover:scale-105 comic-btn-active">
+<span class="material-symbols-outlined text-[24px] font-black">play_arrow</span>
+</button>
+</div>
+</div>
+</div>
+<!-- STATE 2: EMPTY / QUIET STATE -->
+<div class="hidden flex-col items-center justify-center text-center p-6 bg-white border-[2.5px] border-comic-border shadow-comic rounded-3xl mt-4" id="state-empty">
+<div class="w-16 h-16 rounded-2xl bg-comic-cream border-2 border-comic-border shadow-comic-sm flex items-center justify-center text-comic-border mb-3 rotate-3">
+<span class="material-symbols-outlined text-[34px] text-comic-mint">spa</span>
+</div>
+<h3 class="font-headline text-xl font-extrabold text-ink-black">Your brain is quiet! 💤</h3>
+<p class="font-body text-xs font-bold text-slate-600 max-w-xs mt-1">
+          No urgent actions pending. All inputs synthesized into the permanent graph. Tap the camera to capture notes.
+        </p>
+<div class="mt-4 flex items-center gap-2">
+<button class="min-h-[46px] px-5 rounded-xl bg-comic-yellow border-2 border-comic-border shadow-comic-sm text-comic-border font-headline text-xs font-black flex items-center gap-2 comic-btn-active uppercase" onclick="switchBrainState('active')">
+<span class="material-symbols-outlined text-[18px]">add_a_photo</span>
+            Capture Instant Thought
+          </button>
+</div>
+</div>
+<!-- STATE 3: SYNCING STATE -->
+<div class="hidden flex-col gap-2 mt-4" id="state-syncing">
+<div class="rounded-2xl p-4 bg-white border-[2.5px] border-comic-border shadow-comic flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl bg-comic-blue border-2 border-comic-border shadow-comic-sm flex items-center justify-center text-white shrink-0 animate-spin">
+<span class="material-symbols-outlined text-[24px] font-black">sync</span>
+</div>
+<div class="min-w-0 flex-1">
+<h3 class="font-headline text-base font-extrabold text-ink-black">Reconciling Delta Sync</h3>
+<p class="font-body text-xs font-bold text-slate-600 mt-0.5">Encrypting 3 pending items with vault key · 64%</p>
+<div class="w-full bg-slate-100 border-2 border-comic-border h-3.5 rounded-full mt-2 overflow-hidden p-0.5">
+<div class="bg-comic-mint h-full rounded-full w-2/3 border border-comic-border"></div>
+</div>
+</div>
+</div>
+<div class="p-2.5 rounded-xl bg-comic-yellow/30 border-2 border-dashed border-comic-border text-center">
+<p class="font-headline text-[10px] font-black text-comic-border uppercase tracking-wide">Mali-G57 optimized pipeline: Zero UI lock during crypto hashing</p>
+</div>
+</div>
+<!-- STATE 4: AIRPLANE / OFFLINE STATE -->
+<div class="hidden flex-col gap-2 mt-4" id="state-error">
+<div class="rounded-2xl p-4 bg-[#fff1f2] border-[2.5px] border-comic-border shadow-comic flex items-start gap-3">
+<div class="w-12 h-12 rounded-xl bg-comic-pink border-2 border-comic-border shadow-comic-sm text-white flex items-center justify-center shrink-0 rotate-[-3deg]">
+<span class="material-symbols-outlined text-[24px] font-black">airplanemode_active</span>
+</div>
+<div class="min-w-0 flex-1">
+<h3 class="font-headline text-base font-extrabold text-ink-black">Offline Protocol Engaged!</h3>
+<p class="font-body text-xs font-bold text-slate-600 mt-0.5">
+              Network unreachable. Pocket Brain is safely storing high-res scans and audio transcripts locally on flash.
+            </p>
+<div class="mt-3 flex gap-2">
+<button class="min-h-[40px] px-3.5 rounded-xl bg-white border-2 border-comic-border shadow-comic-sm text-comic-border font-headline text-xs font-black comic-btn-active uppercase">
+                View Local Cache (12MB)
+              </button>
+</div>
+</div>
+</div>
+</div>
+<!-- VISUAL MEMORY INDEX: Illustrated Photo Reel -->
+<div class="mt-6 flex flex-col gap-2.5">
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[20px] text-comic-border font-black">photo_library</span>
+<h2 class="font-headline text-lg font-black text-comic-border tracking-tight">Spatial Memory Ingestion</h2>
+</div>
+<span class="font-headline text-xs font-black text-comic-violet uppercase cursor-pointer hover:underline">
+            All Scans ➔
+          </span>
+</div>
+<!-- Scanned artifacts scroll shelf -->
+<div class="flex gap-3 overflow-x-auto pb-2 pt-1 no-scrollbar">
+<!-- Image Capsule 1 -->
+<div class="relative w-44 h-32 rounded-2xl overflow-hidden shrink-0 bg-white border-[2.5px] border-comic-border shadow-comic group rotate-[-1deg]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="Close up photograph of hand-written engineering mathematics notes on grid paper under moody warm desk light, high contrast, clean cyberpunk student aesthetic, teal accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCfnY0_qhEPcueS4MEvG7wvsYSf-Zt55c_TZLvHvKSs70MZX2Zle0wRY2zUBzerZtEEwfkJRCtmkWdQFqmXJHbnsGDIcCbrjGO6_Y3q206dFT67iqERoyj9NuZClhG7pRqktWruo9QO0CC-i2KE0O0bEYb2V9h_q-8de_mGKbSnz2I5cVfBLMWg0SmGDoUMFNrh7sBto1DM2h4QR2o90anGHh2HGvP0ZxmD8sZDx0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-comic-border/80 via-transparent to-transparent"></div>
+<div class="absolute top-2 left-2">
+<span class="font-headline text-[9px] font-black px-1.5 py-0.5 rounded bg-comic-mint border border-comic-border text-comic-border uppercase shadow-sm">
+                Math Formula
+              </span>
+</div>
+<div class="absolute bottom-2 left-2 right-2">
+<p class="font-headline text-xs font-black text-white truncate drop-shadow-sm">Calculus Page 42</p>
+</div>
+</div>
+<!-- Image Capsule 2 -->
+<div class="relative w-44 h-32 rounded-2xl overflow-hidden shrink-0 bg-white border-[2.5px] border-comic-border shadow-comic group rotate-[1deg]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="A small printed thermal paper invoice receipt on a dark obsidian slate background, sharp macro focus, soft neon cyan edge highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv_tSMQvUMlWbSAoIEbO-GeWJfC4rtz7WNENuivMaiiY1WX7SuSu0PoBJr-xUxTzUGML2RrpbZnguWgrJl32e6G6lx4onzK3p56cB_F2xMBvmjagzmNoGQc6wHH72W7B8Aav6IwehTBzbT01EAUVjHO7sdXcCv4GV3UUKlWrm2bmZy8FXQibxlDQbYtUizQi0EgOrebNOYFd42Gu0OirwzikGSMOLN-ZZDxFyy_ko"/>
+<div class="absolute inset-0 bg-gradient-to-t from-comic-border/80 via-transparent to-transparent"></div>
+<div class="absolute top-2 left-2">
+<span class="font-headline text-[9px] font-black px-1.5 py-0.5 rounded bg-comic-pink border border-comic-border text-white uppercase shadow-sm">
+                Expense Scan
+              </span>
+</div>
+<div class="absolute bottom-2 left-2 right-2">
+<p class="font-headline text-xs font-black text-white truncate drop-shadow-sm">Blue Tokai Cafe</p>
+</div>
+</div>
+<!-- Image Capsule 3 -->
+<div class="relative w-44 h-32 rounded-2xl overflow-hidden shrink-0 bg-white border-[2.5px] border-comic-border shadow-comic group rotate-[-1deg]">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="Whiteboard architectural diagram with hand-drawn network nodes, violet and teal dry-erase marker lines, deep dark futuristic studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqLoQE2oVQWsaGQnHYJVcUc1O7zKM-uYgP1-Q6W_OQ23oy4F874ZiAHwjhrOv42DzzoyhkyG7LpsyJAel5B-_I3qsu5-m2lko0jfUmv_YkZnntYwwRck6l3f6N3KY3nQ6xJcU_HSXZvbvCFPFTkko8msRPFeyp7HB25N8LDrenDMODOUw-EeFi94BAXPMG2KXwX1Z4JTzo8JcJBc0kON_RFn5V1YX-T2CAWisJ-kc"/>
+<div class="absolute inset-0 bg-gradient-to-t from-comic-border/80 via-transparent to-transparent"></div>
+<div class="absolute top-2 left-2">
+<span class="font-headline text-[9px] font-black px-1.5 py-0.5 rounded bg-comic-violet border border-comic-border text-white uppercase shadow-sm">
+                Whiteboard
+              </span>
+</div>
+<div class="absolute bottom-2 left-2 right-2">
+<p class="font-headline text-xs font-black text-white truncate drop-shadow-sm">Database Schema</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Script for interactive preview tab switches -->
+<script>
+      function switchBrainState(targetState) {
+        const states = ['active', 'empty', 'syncing', 'error'];
+        const netLabel = document.getElementById('network-label');
+        const netDot = document.getElementById('network-dot');
+        const netBadge = document.getElementById('network-badge');
+
+        states.forEach(st => {
+          const container = document.getElementById('state-' + st);
+          const pill = document.getElementById('tab-' + st);
+          if (container) {
+            if (st === targetState) {
+              container.classList.remove('hidden');
+              container.classList.add('flex');
+            } else {
+              container.classList.add('hidden');
+              container.classList.remove('flex');
+            }
+          }
+          if (pill) {
+            if (st === targetState) {
+              pill.className = "state-pill px-3 py-1 rounded-xl font-headline text-xs font-bold transition-all bg-comic-mint text-comic-border border-2 border-comic-border shadow-comic-sm";
+            } else {
+              pill.className = "state-pill px-3 py-1 rounded-xl font-headline text-xs font-bold transition-all text-slate-600 hover:text-ink-black";
+            }
+          }
+        });
+
+        // Comic-style network badge update
+        if (targetState === 'active') {
+          netLabel.textContent = "3 Notes Waiting to Fly!";
+          netDot.className = "relative inline-flex rounded-full h-2.5 w-2.5 bg-comic-pink border border-comic-border";
+          netBadge.style.display = "inline-block";
+          netBadge.textContent = "3";
+        } else if (targetState === 'empty') {
+          netLabel.textContent = "Graph 100% Synced & Quiet!";
+          netDot.className = "relative inline-flex rounded-full h-2.5 w-2.5 bg-comic-mint border border-comic-border";
+          netBadge.style.display = "none";
+        } else if (targetState === 'syncing') {
+          netLabel.textContent = "Syncing with Vault Vault...";
+          netDot.className = "relative inline-flex rounded-full h-2.5 w-2.5 bg-comic-blue border border-comic-border";
+          netBadge.style.display = "none";
+        } else if (targetState === 'error') {
+          netLabel.textContent = "100% On-Device Secret Mode!";
+          netDot.className = "relative inline-flex rounded-full h-2.5 w-2.5 bg-comic-pink border border-comic-border";
+          netBadge.style.display = "inline-block";
+          netBadge.textContent = "!";
+        }
+      }
+    </script>
+</main>
+<!-- COMIC DOCK: Playful oversized bubbly buttons with cartoon doodle icons -->
+<nav class="fixed bottom-5 inset-x-0 z-50 flex items-center justify-center pointer-events-none pb-safe">
+<div class="pointer-events-auto flex items-center justify-center gap-3 p-2 px-4 rounded-3xl bg-[#fffdf5] border-[2.5px] border-comic-border shadow-comic-lg">
+<!-- Voice Note Button (Retro Mic in Yellow) -->
+<a aria-label="Voice Capture" class="w-12 h-12 flex items-center justify-center rounded-2xl bg-comic-yellow border-2 border-comic-border shadow-comic-sm text-comic-border hover:rotate-6 comic-btn-active transition-transform" data-path="quick-voice" href="#">
+<span class="material-symbols-outlined text-[24px] font-black">mic</span>
+</a>
+<!-- Primary Big Camera Scan Button (Candy Mint Hero) -->
+<a aria-label="Camera Scan" class="w-16 h-16 flex flex-col items-center justify-center rounded-2xl bg-comic-mint border-[2.5px] border-comic-border shadow-comic text-comic-border -translate-y-2 hover:-translate-y-3 comic-btn-active transition-transform" data-path="lens-scan" href="#">
+<span class="material-symbols-outlined text-[30px] font-black">photo_camera</span>
+<span class="font-headline text-[8px] font-black uppercase -mt-0.5 tracking-tighter">SNAP</span>
+</a>
+<!-- Quick Text Memo Button (Pink Pencil/Note) -->
+<a aria-label="Text Capture" class="w-12 h-12 flex items-center justify-center rounded-2xl bg-comic-pink border-2 border-comic-border shadow-comic-sm text-white hover:-rotate-6 comic-btn-active transition-transform" data-path="quick-memo" href="#">
+<span class="material-symbols-outlined text-[24px] font-black">edit_note</span>
+</a>
+</div>
+</nav>
+</body></html>

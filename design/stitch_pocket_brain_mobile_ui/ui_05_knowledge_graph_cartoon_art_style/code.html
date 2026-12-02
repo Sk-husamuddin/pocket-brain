@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "primary-fixed-dim": "#00e292", "secondary-fixed-dim": "#ddb7ff", "surface-container-highest": "#e3dfff", "outline": "#6b7b6f", "on-secondary-fixed-variant": "#6900b3", "surface-container": "#efebff", "surface-container-high": "#e9e5ff", "on-secondary-container": "#fffbff", "inverse-primary": "#00e292", "secondary": "#8127cf", "on-surface": "#181445", "primary-container": "#10e896", "on-background": "#181445", "tertiary-fixed-dim": "#ffb1c1", "surface-tint": "#006d43", "surface-bright": "#fcf8ff", "tertiary-container": "#ffb9c7", "on-tertiary": "#ffffff", "on-error": "#ffffff", "on-tertiary-fixed": "#3f0018", "on-tertiary-fixed-variant": "#8f003f", "inverse-surface": "#2d2a5b", "surface-container-low": "#f6f2ff", "canvas-tint": "#f4f0ea", "background": "#fcf8ff", "ink-black": "#1e1b4b", "canvas-cream": "#fffdf5", "primary-fixed": "#51ffad", "sunny-marigold": "#fbbf24", "secondary-fixed": "#f0dbff", "surface-container-lowest": "#ffffff", "inverse-on-surface": "#f3eeff", "surface-dim": "#dad6ff", "on-primary-fixed": "#002111", "surface": "#fcf8ff", "on-secondary": "#ffffff", "outline-variant": "#bacbbd", "electric-violet": "#a855f7", "tertiary": "#b31f56", "sky-pop": "#38bdf8", "primary": "#006d43", "tertiary-fixed": "#ffd9df", "surface-variant": "#e3dfff", "on-primary": "#ffffff", "on-tertiary-container": "#a7134d", "on-primary-fixed-variant": "#005232", "electric-lime": "#10e896", "on-error-container": "#93000a", "error": "#ba1a1a", "bubblegum-pink": "#ff5c8d", "on-surface-variant": "#3b4a40", "on-primary-container": "#00633d", "on-secondary-fixed": "#2c0051", "error-container": "#ffdad6", "secondary-container": "#9c48ea" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter-desktop": "1.5rem", "margin-desktop": "2rem", "space-sm": "0.5rem", "space-md": "1rem", "gutter": "1rem", "space-xl": "2rem", "margin": "1.25rem", "space-xs": "0.25rem", "space-lg": "1.5rem" }, fontFamily: { "body-lg": ["Plus Jakarta Sans"], "headline-lg": ["Bricolage Grotesque"], "body-md": ["Plus Jakarta Sans"], "display-hero": ["Bricolage Grotesque"], "label-md": ["Plus Jakarta Sans"], "headline-sm": ["Bricolage Grotesque"], "display-hero-mobile": ["Bricolage Grotesque"], "headline-md": ["Bricolage Grotesque"], "headline-xl": ["Bricolage Grotesque"], "body-sm": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"] }, fontSize: { "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "headline-lg": ["24px", { "lineHeight": "30px", "letterSpacing": "-0.01em", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "500" }], "display-hero": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.03em", "fontWeight": "800" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "800" }], "headline-sm": ["16px", { "lineHeight": "22px", "letterSpacing": "0.01em", "fontWeight": "700" }], "display-hero-mobile": ["34px", { "lineHeight": "42px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "headline-md": ["20px", { "lineHeight": "26px", "letterSpacing": "0em", "fontWeight": "700" }], "headline-xl": ["32px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "label-lg": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "800" }], "label-sm": ["10px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "800" }] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><div class="w-10 h-10 rounded-full bg-electric-lime flex items-center justify-center shadow-[2px_2px_0px_#1e1b4b]"><span class="material-symbols-outlined text-ink-black text-[22px]">psychology</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-ink-black truncate leading-tight">Brainy Companion</span><div class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">SYNCD • Synapse Map</span></div></div></div><div class="flex items-center gap-space-sm"><div class="px-space-sm py-0.5 rounded-full bg-sunny-marigold text-ink-black font-label-sm text-label-sm shadow-[2px_2px_0px_#1e1b4b] -rotate-2 hidden sm:flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">bolt</span><span>ACTIVE</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[2px_2px_0px_#1e1b4b]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 bg-surface min-h-screen"><div class="flex flex-col w-full px-margin gap-space-lg select-none">
+<!-- Top Header & Live Metric Badges -->
+<div class="flex flex-col gap-space-xs mt-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<h1 class="font-headline-md text-headline-md text-ink-black tracking-tight flex items-center gap-1.5">
+<span>Synapse Constellation</span>
+<span class="material-symbols-outlined text-secondary text-[22px] animate-bounce">auto_awesome</span>
+</h1>
+</div>
+<div class="flex items-center gap-1 px-space-sm py-1 bg-surface-container-highest rounded-full shadow-sm">
+<span class="w-2 h-2 rounded-full bg-electric-lime animate-ping"></span>
+<span class="font-label-sm text-label-sm text-ink-black uppercase tracking-wider">312 Nodes • 60fps</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Live associative mind-map &amp; neural khata links</p>
+</div>
+<!-- Category Filter Pills (Horizontal Scroll) -->
+<div class="flex items-center gap-space-sm overflow-x-auto pb-1 -mx-margin px-margin scrollbar-none">
+<button class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-ink-black font-label-md text-label-md shadow-[3px_3px_0px_#1e1b4b] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1e1b4b] transition-all flex-shrink-0">
+<span>💡</span>
+<span>Ideas (42)</span>
+</button>
+<button class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-highest text-ink-black font-label-md text-label-md shadow-[3px_3px_0px_#1e1b4b] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1e1b4b] transition-all flex-shrink-0">
+<span>✅</span>
+<span>Tasks (18)</span>
+</button>
+<button class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sunny-marigold text-ink-black font-label-md text-label-md shadow-[3px_3px_0px_#1e1b4b] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1e1b4b] transition-all flex-shrink-0 -rotate-1">
+<span>👤</span>
+<span>People (9)</span>
+</button>
+<button class="filter-pill flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-tertiary-container text-ink-black font-label-md text-label-md shadow-[3px_3px_0px_#1e1b4b] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1e1b4b] transition-all flex-shrink-0">
+<span>📦</span>
+<span>Things (24)</span>
+</button>
+</div>
+<!-- Interactive Cartoon Node Constellation Canvas -->
+<div class="relative w-full h-[360px] bg-canvas-cream rounded-2xl shadow-[4px_4px_0px_#1e1b4b] overflow-hidden flex items-center justify-center">
+<!-- Comic Dotted / Star Grid Pattern Background -->
+<svg class="absolute inset-0 w-full h-full opacity-35 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="36" id="comic-star-grid" patternunits="userSpaceOnUse" width="36">
+<circle cx="18" cy="18" fill="#1e1b4b" opacity="0.45" r="1.5"></circle>
+<path d="M 6 6 L 8 6 M 7 5 L 7 7" stroke="#1e1b4b" stroke-linecap="round" stroke-width="1"></path>
+<path d="M 30 28 L 32 28 M 31 27 L 31 29" stroke="#1e1b4b" stroke-linecap="round" stroke-width="1"></path>
+</pattern>
+</defs>
+<rect fill="url(#comic-star-grid)" height="100%" width="100%"></rect>
+</svg>
+<!-- Synapse Doodle Connectors (SVG Curves) -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<!-- To Ravi's Khata (Bottom-Left) -->
+<path d="M 180 180 C 130 190, 80 230, 75 270" fill="none" stroke="#1e1b4b" stroke-dasharray="6,4" stroke-linecap="round" stroke-width="3"></path>
+<!-- To Azithromycin (Top-Left) -->
+<path d="M 180 170 C 130 150, 95 110, 70 75" fill="none" stroke="#1e1b4b" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- To Vector Cache HNSW (Top-Right) -->
+<path d="M 210 160 C 260 140, 290 110, 310 70" fill="none" stroke="#1e1b4b" stroke-linecap="round" stroke-width="3"></path>
+<!-- To Calculus P.42 (Bottom-Right) -->
+<path d="M 210 190 C 250 210, 280 235, 295 275" fill="none" stroke="#1e1b4b" stroke-dasharray="5,5" stroke-linecap="round" stroke-width="2.5"></path>
+<!-- Sub-connections -->
+<path d="M 75 270 C 95 320, 130 330, 165 330" fill="none" stroke="#fbbf24" stroke-linecap="round" stroke-width="2.5"></path>
+<path d="M 310 70 C 330 90, 335 125, 330 150" fill="none" stroke="#10e896" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<!-- Animated Ripple for Newly Arrived Node (Physics Lab / Calculus) -->
+<div class="absolute right-5 bottom-12 flex items-center justify-center pointer-events-none">
+<div class="w-20 h-20 rounded-full bg-electric-lime/25 animate-ping absolute"></div>
+<div class="w-14 h-14 rounded-full bg-electric-lime/40 animate-pulse absolute"></div>
+</div>
+<!-- Sticker Banner: "NEW NODE ARRIVED!" -->
+<div class="absolute top-3 right-3 px-space-sm py-1 bg-bubblegum-pink text-canvas-cream font-label-sm text-label-sm uppercase rounded-full shadow-[2px_2px_0px_#1e1b4b] rotate-3 flex items-center gap-1 z-20">
+<span class="material-symbols-outlined text-[13px]">arrow_back_ios_new</span>
+<span>NEW NODE!</span>
+</div>
+<!-- Node 1: Azithromycin (Top-Left, Health/Lab) -->
+<div class="absolute top-6 left-6 flex flex-col items-center group cursor-pointer active:scale-95 transition-transform" onclick="selectNode('Azithromycin 500mg', 'HEALTH / LAB', '💊 Prescription refill logged via Smart Snap receipt. 2 tablets remaining.', '💡 1 symptom log', '🏥 Dr. Varma Clinic', 'bg-tertiary-container', 'text-ink-black')">
+<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center shadow-[3px_3px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-ink-black text-[22px]">medication</span>
+</div>
+<span class="mt-1 px-2 py-0.5 rounded-full bg-surface-container-lowest text-ink-black font-label-sm text-label-sm shadow-[2px_2px_0px_#1e1b4b] whitespace-nowrap">Azithromycin</span>
+</div>
+<!-- Node 2: Vector Cache HNSW (Top-Right, AI Research) -->
+<div class="absolute top-5 right-10 flex flex-col items-center cursor-pointer active:scale-95 transition-transform" onclick="selectNode('Vector Cache HNSW', 'AI / EMBEDDINGS', '⚡ Cosine similarity indexing with quantized vectors for instantaneous associative recall.', '3 research papers', '1 colab snippet', 'bg-primary-container', 'text-ink-black')">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center shadow-[3px_3px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-ink-black text-[22px]">deployed_code</span>
+</div>
+<span class="mt-1 px-2 py-0.5 rounded-full bg-surface-container-lowest text-ink-black font-label-sm text-label-sm shadow-[2px_2px_0px_#1e1b4b] whitespace-nowrap">HNSW Cache</span>
+</div>
+<!-- Node 3: Calculus P.42 (Bottom-Right, Physics Lab) -->
+<div class="absolute bottom-8 right-6 flex flex-col items-center cursor-pointer active:scale-95 transition-transform" onclick="selectNode('Calculus P.42', 'PHYSICS / STUDY', '📐 Differential equations assignment notes with handwritten scribbles.', '4 snapshot cards', 'Physics Lab group', 'bg-surface-container-highest', 'text-ink-black')">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest flex items-center justify-center shadow-[3px_3px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-ink-black text-[22px]">menu_book</span>
+</div>
+<span class="mt-1 px-2 py-0.5 rounded-full bg-surface-container-lowest text-ink-black font-label-sm text-label-sm shadow-[2px_2px_0px_#1e1b4b] whitespace-nowrap">Calculus P.42</span>
+</div>
+<!-- Node 4 (Active/Target): Ravi Khata (Bottom-Left, Hardware Store) -->
+<div class="absolute bottom-8 left-6 flex flex-col items-center cursor-pointer active:scale-95 transition-transform z-10" onclick="selectNode('Ravi\'s Khata Balance', 'PEOPLE / KHATA', '₹4,200 pending khata entry from Hardware Supply Co. (3 weeks stale).', '2 related notes', '1 optical receipt', 'bg-sunny-marigold', 'text-ink-black')">
+<div class="relative">
+<div class="w-14 h-14 rounded-full bg-sunny-marigold flex items-center justify-center shadow-[4px_4px_0px_#1e1b4b] animate-pulse">
+<span class="material-symbols-outlined text-ink-black text-[26px]">account_balance_wallet</span>
+</div>
+<div class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-bubblegum-pink text-surface-container-lowest flex items-center justify-center text-[10px] font-bold shadow-[1px_1px_0px_#1e1b4b]">!</div>
+</div>
+<span class="mt-1 px-2 py-0.5 rounded-full bg-sunny-marigold text-ink-black font-label-sm text-label-sm shadow-[2px_2px_0px_#1e1b4b] font-bold whitespace-nowrap -rotate-2">Ravi ₹4,200</span>
+</div>
+<!-- Central Brain Node: EXO-CORTEX Core -->
+<div class="relative flex flex-col items-center z-10">
+<!-- Comic Halo Ring -->
+<div class="absolute -top-5 w-16 h-5 rounded-full border-t-2 border-r-2 border-sunny-marigold/90 -rotate-12 pointer-events-none"></div>
+<!-- Cartoon Brain Face -->
+<div class="w-20 h-20 rounded-full bg-electric-lime flex flex-col items-center justify-center shadow-[4px_4px_0px_#1e1b4b] relative cursor-pointer active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1e1b4b] transition-all" onclick="selectNode('EXO-CORTEX Core', 'SYSTEM / SYNAPSE', 'Central cognitive cluster handling 312 contextual memories with 60fps graph layout acceleration.', '312 dynamic nodes', '14 cognitive tags', 'bg-electric-lime', 'text-ink-black')">
+<!-- Playful Cartoon Eyes -->
+<div class="flex items-center gap-2 mb-0.5">
+<div class="w-2.5 h-3.5 bg-ink-black rounded-full relative flex items-start justify-end p-0.5">
+<span class="w-1 h-1 bg-surface-container-lowest rounded-full"></span>
+</div>
+<div class="w-2.5 h-3.5 bg-ink-black rounded-full relative flex items-start justify-end p-0.5">
+<span class="w-1 h-1 bg-surface-container-lowest rounded-full"></span>
+</div>
+</div>
+<!-- Happy Curved Smile SVG -->
+<svg fill="none" height="8" viewbox="0 0 18 8" width="18">
+<path d="M 2 2 Q 9 9, 16 2" stroke="#1e1b4b" stroke-linecap="round" stroke-width="2.5"></path>
+</svg>
+<!-- Brain icon overlay -->
+<span class="material-symbols-outlined text-ink-black/20 text-[36px] absolute -z-0">psychology</span>
+</div>
+<!-- Core Label Pill -->
+<div class="mt-1.5 px-2.5 py-0.5 rounded-full bg-ink-black text-electric-lime font-label-sm text-label-sm uppercase tracking-wider shadow-[2px_2px_0px_#10e896]">
+        EXO-CORTEX
+      </div>
+</div>
+<!-- Canvas Floating Micro Controls (Zoom & Center) -->
+<div class="absolute bottom-3 right-3 flex flex-col gap-1.5 z-20">
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-ink-black flex items-center justify-center shadow-[2px_2px_0px_#1e1b4b] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-ink-black flex items-center justify-center shadow-[2px_2px_0px_#1e1b4b] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all">
+<span class="material-symbols-outlined text-[18px]">filter_center_focus</span>
+</button>
+</div>
+</div>
+<!-- Selected Node Pop-up Sheet / Inspect Drawer -->
+<div class="w-full bg-surface-container-lowest rounded-2xl p-space-md shadow-[4px_4px_0px_#1e1b4b] flex flex-col gap-space-md transition-all" id="inspect-drawer">
+<!-- Header of Selected Card -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs mb-1">
+<span class="px-2 py-0.5 rounded-full bg-sunny-marigold text-ink-black font-label-sm text-label-sm uppercase -rotate-1 shadow-[2px_2px_0px_#1e1b4b]" id="inspect-chip">
+            PEOPLE / KHATA
+          </span>
+<span class="font-label-sm text-label-sm text-bubblegum-pink flex items-center gap-0.5 font-bold">
+<span class="material-symbols-outlined text-[14px]">warning</span>
+<span>3 WEEKS STALE</span>
+</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-ink-black truncate leading-snug" id="inspect-title">
+          Ravi's Khata Balance
+        </h2>
+</div>
+<!-- Quick Dismiss or Pin Icon -->
+<button class="w-8 h-8 rounded-full bg-surface-container-low text-ink-black flex items-center justify-center shadow-[2px_2px_0px_#1e1b4b] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+</button>
+</div>
+<!-- Description / Insight Memo -->
+<div class="p-space-sm rounded-xl bg-canvas-cream shadow-[2px_2px_0px_#1e1b4b]">
+<p class="font-body-md text-body-md text-ink-black" id="inspect-desc">
+        ₹4,200 pending khata entry from Hardware Supply Co. (3 weeks stale).
+      </p>
+</div>
+<!-- Connected Synaptic Links -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<div class="flex items-center gap-1.5 px-space-sm py-1 rounded-lg bg-surface-container text-ink-black shadow-[2px_2px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-secondary text-[16px]">link</span>
+<span class="font-label-sm text-label-sm font-bold" id="inspect-link1">2 related notes</span>
+</div>
+<div class="flex items-center gap-1.5 px-space-sm py-1 rounded-lg bg-surface-container text-ink-black shadow-[2px_2px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-primary text-[16px]">receipt_long</span>
+<span class="font-label-sm text-label-sm font-bold" id="inspect-link2">1 optical receipt</span>
+</div>
+</div>
+<!-- Chunky Action Buttons -->
+<div class="grid grid-cols-2 gap-space-sm pt-1">
+<button class="flex items-center justify-center gap-1.5 py-3 px-space-sm rounded-xl bg-primary-container text-ink-black font-label-lg text-label-lg uppercase shadow-[3px_3px_0px_#1e1b4b] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[0px_0px_0px_#1e1b4b] transition-all">
+<span>OPEN ENTRY</span>
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+</button>
+<button class="flex items-center justify-center gap-1.5 py-3 px-space-sm rounded-xl bg-sunny-marigold text-ink-black font-label-lg text-label-lg uppercase shadow-[3px_3px_0px_#1e1b4b] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[0px_0px_0px_#1e1b4b] transition-all">
+<span>QUICK PING</span>
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+</button>
+</div>
+</div>
+</div>
+<script>
+  function selectNode(title, chipText, desc, link1, link2, chipBg, chipTextCol) {
+    const drawer = document.getElementById('inspect-drawer');
+    const titleEl = document.getElementById('inspect-title');
+    const chipEl = document.getElementById('inspect-chip');
+    const descEl = document.getElementById('inspect-desc');
+    const link1El = document.getElementById('inspect-link1');
+    const link2El = document.getElementById('inspect-link2');
+
+    if (!drawer || !titleEl) return;
+
+    // Pop animation trigger
+    drawer.style.transform = 'scale(0.98)';
+    setTimeout(() => {
+      drawer.style.transform = 'scale(1)';
+    }, 100);
+
+    titleEl.innerText = title;
+    chipEl.innerText = chipText;
+    descEl.innerText = desc;
+    link1El.innerText = link1;
+    link2El.innerText = link2;
+
+    chipEl.className = 'px-2 py-0.5 rounded-full font-label-sm text-label-sm uppercase -rotate-1 shadow-[2px_2px_0px_#1e1b4b] ' + chipBg + ' ' + chipTextCol;
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="bg-primary-container text-ink-black shadow-[3px_3px_0px_#1e1b4b]"><div class="flex justify-around items-center h-20 px-margin"><a class="flex flex-col items-center justify-center gap-0.5 w-14 h-14 rounded-xl text-on-surface-variant transition-transform active:translate-y-0.5" data-path="notebook-feed" href="#"><span class="material-symbols-outlined text-[24px]">stylus_note</span><span class="font-label-sm text-label-sm">Notes</span></a><a class="flex flex-col items-center justify-center gap-0.5 w-14 h-14 rounded-xl text-on-surface-variant transition-transform active:translate-y-0.5" data-path="voice-capture" href="#"><span class="material-symbols-outlined text-[24px]">mic</span><span class="font-label-sm text-label-sm">Mic</span></a><div class="relative -top-4"><a class="flex items-center justify-center w-14 h-14 rounded-full bg-electric-lime text-ink-black shadow-[4px_4px_0px_#1e1b4b] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1e1b4b] transition-all" data-path="smart-snap" href="#"><span class="material-symbols-outlined text-[28px]">document_scanner</span></a></div><a class="flex flex-col items-center justify-center gap-0.5 w-14 h-14 rounded-xl text-on-surface-variant transition-transform active:translate-y-0.5" data-path="brain-vault" href="#"><span class="material-symbols-outlined text-[24px]">folder_special</span><span class="font-label-sm text-label-sm">Vault</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 w-14 h-14 rounded-xl transition-transform active:translate-y-0.5 bg-primary-container text-ink-black shadow-[3px_3px_0px_#1e1b4b]" data-path="synapse-map" href="#"><span class="material-symbols-outlined text-[24px]">hub</span><span class="font-label-sm text-label-sm">Map</span></a></div></nav></body></html>

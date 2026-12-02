@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"surface-dim":"#dad6ff","surface-container-highest":"#e3dfff","on-surface-variant":"#3b4a40","primary-fixed-dim":"#00e292","primary-fixed":"#51ffad","on-primary-fixed":"#002111","electric-lime":"#10e896","tertiary-fixed":"#ffd9df","bubblegum-pink":"#ff5c8d","on-secondary-container":"#fffbff","sunny-marigold":"#fbbf24","on-background":"#181445","canvas-cream":"#fffdf5","on-tertiary-container":"#a7134d","primary":"#006d43","on-primary":"#ffffff","secondary-fixed":"#f0dbff","surface":"#fcf8ff","error":"#ba1a1a","inverse-primary":"#00e292","secondary":"#8127cf","secondary-container":"#9c48ea","on-secondary":"#ffffff","on-error":"#ffffff","surface-container-high":"#e9e5ff","surface-variant":"#e3dfff","secondary-fixed-dim":"#ddb7ff","inverse-on-surface":"#f3eeff","tertiary-container":"#ffb9c7","tertiary":"#b31f56","error-container":"#ffdad6","outline-variant":"#bacbbd","surface-bright":"#fcf8ff","surface-container-low":"#f6f2ff","on-secondary-fixed":"#2c0051","on-tertiary-fixed-variant":"#8f003f","inverse-surface":"#2d2a5b","on-error-container":"#93000a","on-tertiary":"#ffffff","primary-container":"#10e896","on-tertiary-fixed":"#3f0018","surface-tint":"#006d43","outline":"#6b7b6f","canvas-tint":"#f4f0ea","ink-black":"#1e1b4b","background":"#fcf8ff","on-surface":"#181445","tertiary-fixed-dim":"#ffb1c1","on-primary-container":"#00633d","surface-container":"#efebff","on-secondary-fixed-variant":"#6900b3","surface-container-lowest":"#ffffff","on-primary-fixed-variant":"#005232","electric-violet":"#a855f7","sky-pop":"#38bdf8"},borderRadius:{DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px"},spacing:{"space-lg":"1.5rem","space-md":"1rem","margin-desktop":"2rem","space-sm":"0.5rem","space-xl":"2rem",gutter:"1rem","space-xs":"0.25rem","gutter-desktop":"1.5rem",margin:"1.25rem"},fontFamily:{"label-lg":["Plus Jakarta Sans"],"headline-sm":["Bricolage Grotesque"],"body-md":["Plus Jakarta Sans"],"headline-md":["Bricolage Grotesque"],"label-sm":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"display-hero-mobile":["Bricolage Grotesque"],"body-lg":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-lg":["Bricolage Grotesque"],"display-hero":["Bricolage Grotesque"],"headline-xl":["Bricolage Grotesque"]},fontSize:{"label-lg":["14px",{lineHeight:"18px",letterSpacing:"0.02em",fontWeight:"800"}],"headline-sm":["16px",{lineHeight:"22px",letterSpacing:"0.01em",fontWeight:"700"}],"body-md":["14px",{lineHeight:"20px",fontWeight:"500"}],"headline-md":["20px",{lineHeight:"26px",letterSpacing:"0em",fontWeight:"700"}],"label-sm":["10px",{lineHeight:"14px",letterSpacing:"0.05em",fontWeight:"800"}],"body-sm":["12px",{lineHeight:"16px",fontWeight:"600"}],"display-hero-mobile":["34px",{lineHeight:"42px",letterSpacing:"-0.02em",fontWeight:"800"}],"body-lg":["16px",{lineHeight:"24px",fontWeight:"500"}],"label-md":["12px",{lineHeight:"16px",letterSpacing:"0.03em",fontWeight:"800"}],"headline-lg":["24px",{lineHeight:"30px",letterSpacing:"-0.01em",fontWeight:"700"}],"display-hero":["44px",{lineHeight:"52px",letterSpacing:"-0.03em",fontWeight:"800"}],"headline-xl":["32px",{lineHeight:"38px",letterSpacing:"-0.02em",fontWeight:"800"}]}}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased"><header class="fixed top-0 left-0 right-0 z-50 bg-canvas-cream border-b-[2.5px] border-ink-black shadow-[0_4px_0_#1e1b4b]"><div class="h-20 w-full px-margin md:px-margin-desktop flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-md shrink-0"><div class="w-11 h-11 rounded-xl bg-electric-lime border-[2.5px] border-ink-black shadow-[3px_3px_0_#1e1b4b] flex items-center justify-center -rotate-3 hover:rotate-0 transition-transform"><span class="material-symbols-outlined text-ink-black text-2xl">psychology</span></div><div class="flex flex-col"><div class="flex items-center gap-space-xs"><span class="font-headline-md text-headline-md text-ink-black tracking-tight">Pocket Brain</span><span class="px-2 py-0.5 rounded-full bg-bubblegum-pink border-[2px] border-ink-black text-on-surface font-label-sm text-label-sm uppercase shadow-[2px_2px_0_#1e1b4b] rotate-2">Web v2.4</span></div><span class="font-body-sm text-body-sm text-on-surface-variant font-bold">Sadik's Web Frontend</span></div></div><nav class="hidden xl:flex items-center gap-space-xs" data-active-classes="bg-primary-container text-on-primary-container border-[2px] border-ink-black shadow-[2px_2px_0_#1e1b4b]"><a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="knowledge-constellation" href="#">Knowledge Constellation (Graph)</a><a aria-current="page" class="px-3 py-1.5 rounded-lg font-label-md transition-all bg-primary-container text-on-primary-container border-[2px] border-ink-black shadow-[2px_2px_0_#1e1b4b]" data-path="agent-theatre" href="#">Agent Theatre</a><a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="glass-box-viewer" href="#">Glass Box Viewer</a><a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="judge-dashboard-and-claims" href="#">Judge Dashboard &amp; Claims</a><a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="entry-vault-and-list" href="#">Entry Vault &amp; List</a><a class="px-3 py-1.5 rounded-lg font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="backend-and-connection" href="#">Backend &amp; Connection</a></nav><div class="flex items-center gap-space-sm shrink-0"><div class="hidden sm:flex items-center p-1 bg-surface-container-highest rounded-full border-[2.5px] border-ink-black shadow-[2px_2px_0_#1e1b4b]"><button class="px-2.5 py-1 rounded-full font-label-sm text-label-sm bg-electric-lime text-on-primary-container border-[1.5px] border-ink-black">Offline Laptop Hub</button><button class="px-2 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface">Mock Server</button><button class="px-2 py-1 rounded-full font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface">Cloud Sync</button></div><div class="hidden lg:flex items-center gap-1 px-2.5 py-1 rounded-full bg-sunny-marigold border-[2px] border-ink-black shadow-[2px_2px_0_#1e1b4b] -rotate-1"><span class="material-symbols-outlined text-ink-black text-[16px]">cloud_off</span><span class="font-label-sm text-label-sm text-ink-black uppercase">Zero-Cloud Local</span></div><button class="px-3 py-1.5 rounded-lg bg-electric-violet text-on-secondary font-label-md text-label-md border-[2.5px] border-ink-black shadow-[3px_3px_0_#1e1b4b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">play_circle</span><span>Demo Mode</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center border-[2px] border-ink-black shadow-[2px_2px_0_#1e1b4b]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface min-h-[calc(100vh-80px)] pb-16"><div class="flex flex-col w-full px-margin md:px-margin-desktop py-space-md gap-space-lg select-none">
+<!-- Top Command & Replay HUD (No H1 duplication) -->
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-md p-space-md rounded-2xl bg-canvas-cream shadow-[4px_4px_0_#1e1b4b]">
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center gap-2 px-3 py-1 rounded-full bg-electric-lime text-on-primary-fixed shadow-[2px_2px_0_#1e1b4b]">
+<span class="material-symbols-outlined text-[18px] animate-spin">cyclone</span>
+<span class="font-headline-sm text-headline-sm uppercase tracking-wider">Live Stage Active</span>
+</div>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface shadow-[2px_2px_0_#1e1b4b]">
+<span class="w-2.5 h-2.5 rounded-full bg-electric-lime"></span>
+<span class="font-label-sm text-label-sm">Offline Hub Mode • 0 Items Queued to Cloud</span>
+</div>
+<div class="hidden sm:flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sunny-marigold text-ink-black shadow-[2px_2px_0_#1e1b4b] -rotate-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+<span class="font-label-sm text-label-sm">Local GPU Core 127ms Total</span>
+</div>
+</div>
+<!-- Replay Controls & Rate Scrubbers -->
+<div class="flex flex-wrap items-center gap-space-sm w-full lg:w-auto justify-between lg:justify-end">
+<div class="flex items-center p-1 rounded-xl bg-surface-container-highest shadow-[3px_3px_0_#1e1b4b]">
+<span class="font-label-sm text-label-sm text-on-surface-variant px-2 uppercase">Rate:</span>
+<button class="speed-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm text-on-surface hover:bg-surface-container transition-all" id="speed-05" onclick="setSpeed('0.5x', this)">0.5x</button>
+<button class="speed-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-primary-container text-on-primary-container shadow-[2px_2px_0_#1e1b4b] transition-all" id="speed-10" onclick="setSpeed('1x', this)">1x</button>
+<button class="speed-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm text-on-surface hover:bg-surface-container transition-all" id="speed-20" onclick="setSpeed('2x', this)">2x</button>
+<button class="speed-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm text-on-surface hover:bg-surface-container transition-all" id="speed-max" onclick="setSpeed('Instant', this)">Instant</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-xl bg-electric-violet text-on-secondary font-label-md text-label-md shadow-[3px_3px_0_#1e1b4b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all flex items-center gap-1.5" id="btn-replay" onclick="triggerReplay()">
+<span class="material-symbols-outlined text-[18px]">replay</span>
+<span>Replay Stored Trace</span>
+</button>
+<button class="px-3 py-1.5 rounded-xl bg-surface-container text-on-surface font-label-md text-label-md shadow-[3px_3px_0_#1e1b4b] hover:bg-surface-container-high transition-all flex items-center gap-1" onclick="toggleTerminal()">
+<span class="material-symbols-outlined text-[18px]">terminal</span>
+<span class="hidden md:inline">Inspect Logs</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Hero Visual Stage Banner: Live Agent Orchestration -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md items-center">
+<div class="lg:col-span-8 p-space-lg rounded-2xl bg-canvas-cream shadow-[4px_4px_0_#1e1b4b] relative overflow-hidden">
+<!-- Comic Decorative Elements -->
+<div class="absolute -top-4 -right-4 w-28 h-28 bg-bubblegum-pink/15 rounded-full blur-2xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="flex flex-col gap-1 max-w-xl">
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-bubblegum-pink text-canvas-cream font-label-sm text-label-sm uppercase shadow-[2px_2px_0_#1e1b4b] -rotate-1">Trace #TX-89241</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold">Bangla-Rx OCR + Bill Audit Pipeline</span>
+</div>
+<p class="font-headline-lg text-headline-lg text-ink-black mt-1">Multi-Agent Execution Pipeline in Real-Time</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Watch atomic agents synthesize high-stakes medicine ledgers, reconcile sums, and trigger guardrail confirmations locally without external network trips.</p>
+</div>
+<div class="hidden md:flex flex-col items-end gap-1">
+<div class="w-14 h-14 rounded-2xl bg-electric-lime flex items-center justify-center shadow-[3px_3px_0_#1e1b4b] rotate-3">
+<span class="material-symbols-outlined text-ink-black text-3xl">precision_manufacturing</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1">6 Active Cores</span>
+</div>
+</div>
+</div>
+<!-- Quick Stats Bento Tile -->
+<div class="lg:col-span-4 grid grid-cols-2 gap-space-sm h-full">
+<div class="p-space-md rounded-2xl bg-primary-container text-on-primary-container shadow-[3px_3px_0_#1e1b4b] flex flex-col justify-between">
+<span class="font-label-sm text-label-sm uppercase font-extrabold">End-to-End Latency</span>
+<div class="flex items-baseline gap-1 mt-2">
+<span class="font-headline-xl text-headline-xl">127</span>
+<span class="font-label-md text-label-md">ms</span>
+</div>
+<span class="font-body-sm text-body-sm text-primary font-bold mt-1">↓ 4.2x faster than API</span>
+</div>
+<div class="p-space-md rounded-2xl bg-surface-container-high text-on-surface shadow-[3px_3px_0_#1e1b4b] flex flex-col justify-between">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant font-extrabold">Mean Confidence</span>
+<div class="flex items-baseline gap-1 mt-2">
+<span class="font-headline-xl text-headline-xl text-ink-black">96.8</span>
+<span class="font-label-md text-label-md text-ink-black">%</span>
+</div>
+<div class="w-full bg-surface-dim h-2 rounded-full overflow-hidden mt-1 shadow-inner">
+<div class="bg-electric-violet h-full w-[96.8%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- MAIN PIPELINE STAGE: Interactive Step-by-Step Comic Flow -->
+<div class="w-full relative">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-electric-violet animate-ping"></span>
+<span class="font-headline-md text-headline-md text-ink-black">Step-by-Step Agent Lineup</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Hover/Click cards to view low-level tensor activations</span>
+</div>
+<!-- The Pipeline Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-space-md relative pt-2">
+<!-- Step 1: Preprocess -->
+<div class="pipeline-card p-space-md rounded-2xl bg-canvas-cream shadow-[4px_4px_0_#1e1b4b] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 relative" id="step-1">
+<div class="flex items-start justify-between">
+<div class="w-7 h-7 rounded-xl bg-electric-lime text-ink-black flex items-center justify-center font-headline-sm text-headline-sm shadow-[2px_2px_0_#1e1b4b]">
+            1
+          </div>
+<span class="px-2 py-0.5 rounded-full bg-electric-lime text-on-primary-container font-label-sm text-label-sm shadow-[2px_2px_0_#1e1b4b] flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+<span>Done</span>
+</span>
+</div>
+<div class="mt-4 flex flex-col gap-1">
+<span class="font-headline-sm text-headline-sm text-ink-black leading-tight">Preprocess</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Grayscale, deskew, noise wipe</span>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-highest flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Timing</span>
+<span class="font-extrabold text-ink-black">18ms</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Confidence</span>
+<span class="font-extrabold text-primary">99%</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-electric-lime h-full w-[99%]"></div>
+</div>
+</div>
+</div>
+<!-- Step 2: OCR Block Detection -->
+<div class="pipeline-card p-space-md rounded-2xl bg-canvas-cream shadow-[4px_4px_0_#1e1b4b] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 relative" id="step-2">
+<div class="flex items-start justify-between">
+<div class="w-7 h-7 rounded-xl bg-surface-container-highest text-ink-black flex items-center justify-center font-headline-sm text-headline-sm shadow-[2px_2px_0_#1e1b4b]">
+            2
+          </div>
+<span class="px-2 py-0.5 rounded-full bg-electric-lime text-on-primary-container font-label-sm text-label-sm shadow-[2px_2px_0_#1e1b4b] flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+<span>Done</span>
+</span>
+</div>
+<div class="mt-4 flex flex-col gap-1">
+<span class="font-headline-sm text-headline-sm text-ink-black leading-tight">OCR Block Detect</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">3 bounding boxes isolated</span>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-highest flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Timing</span>
+<span class="font-extrabold text-ink-black">42ms</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Confidence</span>
+<span class="font-extrabold text-primary">96%</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-electric-lime h-full w-[96%]"></div>
+</div>
+</div>
+</div>
+<!-- Step 3: Semantic Router -->
+<div class="pipeline-card p-space-md rounded-2xl bg-canvas-cream shadow-[4px_4px_0_#1e1b4b] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 relative" id="step-3">
+<div class="flex items-start justify-between">
+<div class="w-7 h-7 rounded-xl bg-surface-container-highest text-ink-black flex items-center justify-center font-headline-sm text-headline-sm shadow-[2px_2px_0_#1e1b4b]">
+            3
+          </div>
+<span class="px-2 py-0.5 rounded-full bg-electric-lime text-on-primary-container font-label-sm text-label-sm shadow-[2px_2px_0_#1e1b4b] flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+<span>Done</span>
+</span>
+</div>
+<div class="mt-4 flex flex-col gap-1">
+<span class="font-headline-sm text-headline-sm text-ink-black leading-tight">Semantic Router</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Triaged: Khata + Rx Tablet</span>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-highest flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Timing</span>
+<span class="font-extrabold text-ink-black">24ms</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Confidence</span>
+<span class="font-extrabold text-primary">94%</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-electric-lime h-full w-[94%]"></div>
+</div>
+</div>
+</div>
+<!-- Step 4: Entity Extractor -->
+<div class="pipeline-card p-space-md rounded-2xl bg-canvas-cream shadow-[4px_4px_0_#1e1b4b] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 relative" id="step-4">
+<div class="flex items-start justify-between">
+<div class="w-7 h-7 rounded-xl bg-surface-container-highest text-ink-black flex items-center justify-center font-headline-sm text-headline-sm shadow-[2px_2px_0_#1e1b4b]">
+            4
+          </div>
+<span class="px-2 py-0.5 rounded-full bg-electric-lime text-on-primary-container font-label-sm text-label-sm shadow-[2px_2px_0_#1e1b4b] flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+<span>Done</span>
+</span>
+</div>
+<div class="mt-4 flex flex-col gap-1">
+<span class="font-headline-sm text-headline-sm text-ink-black leading-tight">Entity Extractor</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant leading-tight">“Azithromycin 500mg” + “140+85=230”</span>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-highest flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Timing</span>
+<span class="font-extrabold text-ink-black">35ms</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Confidence</span>
+<span class="font-extrabold text-primary">92%</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-electric-lime h-full w-[92%]"></div>
+</div>
+</div>
+</div>
+<!-- Step 5: Validator & Math Audit (Warning Alert) -->
+<div class="pipeline-card p-space-md rounded-2xl bg-canvas-cream shadow-[4px_4px_0_#1e1b4b] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 relative bg-gradient-to-b from-canvas-cream to-sunny-marigold/10" id="step-5">
+<div class="flex items-start justify-between">
+<div class="w-7 h-7 rounded-xl bg-sunny-marigold text-ink-black flex items-center justify-center font-headline-sm text-headline-sm shadow-[2px_2px_0_#1e1b4b]">
+            5
+          </div>
+<span class="px-2 py-0.5 rounded-full bg-sunny-marigold text-ink-black font-label-sm text-label-sm shadow-[2px_2px_0_#1e1b4b] flex items-center gap-1 -rotate-2">
+<span class="material-symbols-outlined text-[13px]">warning</span>
+<span>Clash Caught</span>
+</span>
+</div>
+<div class="mt-4 flex flex-col gap-1">
+<span class="font-headline-sm text-headline-sm text-ink-black leading-tight">Validator &amp; Audit</span>
+<div class="p-1.5 rounded-lg bg-error-container text-on-error-container font-label-sm text-label-sm shadow-sm mt-1">
+            Sum Mismatch: 225 != 230
+          </div>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-highest flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Timing</span>
+<span class="font-extrabold text-ink-black">8ms</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Confidence</span>
+<span class="font-extrabold text-ink-black">100%</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-sunny-marigold h-full w-[100%]"></div>
+</div>
+</div>
+</div>
+<!-- Step 6: Decide & Act (Active Pulsing Glow) -->
+<div class="pipeline-card p-space-md rounded-2xl bg-canvas-cream shadow-[4px_4px_0_#1e1b4b] flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 relative ring-4 ring-electric-violet/40 bg-gradient-to-b from-canvas-cream via-surface-container to-secondary-fixed/20 animate-pulse" id="step-6">
+<div class="flex items-start justify-between">
+<div class="w-7 h-7 rounded-xl bg-electric-violet text-on-secondary flex items-center justify-center font-headline-sm text-headline-sm shadow-[2px_2px_0_#1e1b4b]">
+            6
+          </div>
+<span class="px-2 py-0.5 rounded-full bg-electric-violet text-on-secondary font-label-sm text-label-sm shadow-[2px_2px_0_#1e1b4b] flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] animate-spin">smart_toy</span>
+<span>Running</span>
+</span>
+</div>
+<div class="mt-4 flex flex-col gap-1">
+<span class="font-headline-sm text-headline-sm text-ink-black leading-tight">Decide &amp; Act</span>
+<span class="font-body-sm text-body-sm text-secondary font-bold">Auto-save or Ask User?</span>
+</div>
+<div class="mt-4 pt-3 border-t border-surface-container-highest flex flex-col gap-1.5">
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Decision Tree</span>
+<span class="font-extrabold text-electric-violet">Tier 3 Gate</span>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="text-on-surface-variant">Branch Policy</span>
+<span class="font-extrabold text-ink-black">Human Guard</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-electric-violet h-full w-[70%] animate-pulse"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- DECISION EXPLAINER PANEL (WEB-T2) -->
+<div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- Left: Comic Explainer Speech Bubble -->
+<div class="lg:col-span-8 p-space-lg rounded-2xl bg-canvas-cream shadow-[4px_4px_0_#1e1b4b] flex flex-col justify-between relative overflow-hidden">
+<!-- Comic Corner Stamp -->
+<div class="absolute -right-6 -bottom-6 w-32 h-32 bg-sunny-marigold/10 rounded-full pointer-events-none"></div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-bubblegum-pink text-canvas-cream flex items-center justify-center shadow-[2px_2px_0_#1e1b4b]">
+<span class="material-symbols-outlined text-[18px]">psychology_alt</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-ink-black">Decision Explainer Matrix (Glass-Box Engine)</span>
+</div>
+<span class="px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm uppercase shadow-[2px_2px_0_#1e1b4b] -rotate-1 font-extrabold">
+            Risk Tier 3 Flagged
+          </span>
+</div>
+<!-- The Why Prompt Box -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-[3px_3px_0_#1e1b4b] mt-2 flex flex-col gap-2">
+<div class="flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-secondary">Final Verdict:</span>
+<span class="px-2.5 py-0.5 rounded-lg bg-sunny-marigold text-ink-black font-label-sm text-label-sm font-extrabold shadow-[2px_2px_0_#1e1b4b]">
+              ASKED FOR CONFIRMATION
+            </span>
+</div>
+<p class="font-body-lg text-body-lg text-ink-black leading-snug font-semibold">
+            “Autonomous save was blocked because medication <span class="text-tertiary underline decoration-2">Azithromycin 500mg</span> falls under Schedule-H prescription regulations, and extracted subtotal (140 + 85 = 225) conflicts with written ledger total 230.”
+          </p>
+</div>
+<!-- Breakdown Pillars -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm mt-2">
+<div class="p-3 rounded-xl bg-surface-container flex flex-col gap-1">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Regulatory Check</span>
+</div>
+<span class="font-body-md text-body-md text-ink-black font-bold">Schedule-H Tablet Tier</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Requires human-signed dispatch log.</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container flex flex-col gap-1">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">calculate</span>
+<span>Arithmetic Discrepancy</span>
+</div>
+<span class="font-body-md text-body-md text-ink-black font-bold">Δ -5 Taka / Currency Units</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Confidence falls below 95% auto-post cutoff.</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container flex flex-col gap-1">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">policy</span>
+<span>Fallback Safety Net</span>
+</div>
+<span class="font-body-md text-body-md text-ink-black font-bold">Local UI Prompt Triggered</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Draft created in vault, non-committal.</span>
+</div>
+</div>
+</div>
+<!-- Action Confirmation Bar -->
+<div class="mt-space-md pt-space-sm border-t border-surface-container-highest flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Judge Audit Status:</span>
+<span class="px-2 py-0.5 rounded-full bg-electric-lime text-on-primary-fixed font-label-sm text-label-sm">Self-Audit Passed</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-xl bg-canvas-cream text-ink-black font-label-md text-label-md shadow-[3px_3px_0_#1e1b4b] hover:bg-surface-container transition-all">Dismiss Warning</button>
+<button class="px-4 py-1.5 rounded-xl bg-electric-lime text-on-primary-fixed font-label-md text-label-md shadow-[3px_3px_0_#1e1b4b] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all flex items-center gap-1 font-extrabold">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+<span>Approve &amp; Commit Khata</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right: Extracted OCR Card Inspection Snapshot -->
+<div class="lg:col-span-4 p-space-lg rounded-2xl bg-canvas-cream shadow-[4px_4px_0_#1e1b4b] flex flex-col justify-between">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-ink-black">document_scanner</span>
+<span class="font-headline-sm text-headline-sm text-ink-black">Input Evidence Crop</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-sky-pop text-ink-black font-label-sm text-label-sm shadow-[2px_2px_0_#1e1b4b]">Local In-RAM Crop</span>
+</div>
+<!-- Simulated Bounding Box Evidence Image -->
+<div class="relative w-full h-44 rounded-xl overflow-hidden shadow-[3px_3px_0_#1e1b4b] bg-ink-black/5 flex items-center justify-center p-2">
+<img class="w-full h-full object-cover rounded-lg filter contrast-125" data-alt="A macro high contrast photo of a handwritten medicine shop ledger slip with Bengali notes and numbers '140' and '85' circled in cyan marker on cream paper, clean comic style lighting, ultra-sharp detail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj4LFb1suAiqjjbSNwQHeNlWwkq61bbmBN4bx1lbiTfVUdZ8JRTXHlfrLvd1FspSR5ZmmsM4E7aQk7R_-jxQwHZ75AdGV8_QooazSG5tYCe4FNPTycb_1mYKdaA2NSGfmtYgCffeT6C-3kGOrKNdUaU8FhXcSHHgobJve9Z0R3BjiQ_7k8YIO_QmW_jhSzAzDq2SVvqrQUQozJirUHWLozn4UpKsGTAf_rA0XDCTI"/>
+<!-- Comic Ink Overlays for OCR Boxes -->
+<div class="absolute top-4 left-6 px-2 py-0.5 bg-electric-lime text-ink-black font-label-sm text-label-sm rounded shadow-[2px_2px_0_#1e1b4b] -rotate-3">
+            Box #1: Azithro
+          </div>
+<div class="absolute bottom-6 right-8 px-2 py-0.5 bg-sunny-marigold text-ink-black font-label-sm text-label-sm rounded shadow-[2px_2px_0_#1e1b4b] rotate-2">
+            Box #2: Sum 230?
+          </div>
+</div>
+<div class="flex flex-col gap-1 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex justify-between">
+<span>OCR Lexicon Match:</span>
+<span class="font-bold text-ink-black">BN-MED-2024.dat</span>
+</div>
+<div class="flex justify-between">
+<span>Privacy Filter:</span>
+<span class="font-bold text-primary">Zero PII Leaked</span>
+</div>
+<div class="flex justify-between">
+<span>Zero-Cloud Hash:</span>
+<span class="font-mono text-[11px] text-ink-black">sha256:e3b0c442...</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 py-2 rounded-xl bg-surface-container-high text-ink-black font-label-md text-label-md shadow-[3px_3px_0_#1e1b4b] hover:bg-surface-dim transition-all flex items-center justify-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">zoom_in</span>
+<span>View Full Resolution Scan</span>
+</button>
+</div>
+</div>
+<!-- LIVE AGENT TERMINAL / LOG DRAWER (WEB-T4) -->
+<div class="w-full rounded-2xl bg-ink-black shadow-[4px_4px_0_#1e1b4b] text-canvas-cream p-space-md transition-all duration-300" id="terminal-drawer">
+<div class="flex flex-wrap items-center justify-between gap-space-sm pb-space-sm border-b border-surface-variant/20">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-electric-lime text-[20px]">terminal</span>
+<span class="font-headline-sm text-headline-sm text-canvas-cream">Agent Event Stream • Monospaced Flight Recorder</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-surface-variant/20 text-electric-lime font-mono text-[11px]">Buffer: 6/6 Flush</span>
+<button class="px-2.5 py-1 rounded-lg bg-surface-variant/20 text-canvas-cream font-label-sm text-label-sm hover:bg-surface-variant/30 transition-all" onclick="clearTerminal()">Clear</button>
+<button class="px-2.5 py-1 rounded-lg bg-electric-lime text-ink-black font-label-sm text-label-sm shadow-[2px_2px_0_#000] hover:bg-primary-fixed transition-all font-bold" id="copy-btn" onclick="copyLogs()">Copy Trace</button>
+</div>
+</div>
+<!-- Terminal Output -->
+<div class="font-mono text-[13px] leading-relaxed mt-space-sm flex flex-col gap-1.5 max-h-56 overflow-y-auto pr-2" id="terminal-logs">
+<div class="flex items-start gap-2 text-surface-container-highest">
+<span class="text-on-surface-variant shrink-0">[00:00.018]</span>
+<span class="px-1.5 py-0.2 rounded bg-electric-lime/20 text-electric-lime shrink-0">SYS_PREPROCESS</span>
+<span>Image dimensions normalized 1920x1080 -&gt; 960x540. Binarization threshold fixed at 0.42.</span>
+</div>
+<div class="flex items-start gap-2 text-surface-container-highest">
+<span class="text-on-surface-variant shrink-0">[00:00.060]</span>
+<span class="px-1.5 py-0.2 rounded bg-electric-lime/20 text-electric-lime shrink-0">AGENT_OCR</span>
+<span>Discovered 3 bounding boxes. Glyph engine: 'Khata-Script-Fast'. Confidence 0.96.</span>
+</div>
+<div class="flex items-start gap-2 text-surface-container-highest">
+<span class="text-on-surface-variant shrink-0">[00:00.084]</span>
+<span class="px-1.5 py-0.2 rounded bg-electric-lime/20 text-electric-lime shrink-0">SEM_ROUTER</span>
+<span>Input intent score: Medical Khata (0.94), Hardware Note (0.04), Grocery (0.02). Route selected: Pharma Khata.</span>
+</div>
+<div class="flex items-start gap-2 text-surface-container-highest">
+<span class="text-on-surface-variant shrink-0">[00:00.119]</span>
+<span class="px-1.5 py-0.2 rounded bg-electric-lime/20 text-electric-lime shrink-0">NER_EXTRACT</span>
+<span>Extracted entities: Item='Azithromycin 500mg' (qty=1), Cost1=140, Cost2=85, AssertedTotal=230.</span>
+</div>
+<div class="flex items-start gap-2 text-sunny-marigold">
+<span class="text-on-surface-variant shrink-0">[00:00.127]</span>
+<span class="px-1.5 py-0.2 rounded bg-sunny-marigold/20 text-sunny-marigold shrink-0">MATH_AUDIT_WARN</span>
+<span>Assertion failed: 140 + 85 = 225 != 230. Delta of 5 detected. Invoking human gate rule.</span>
+</div>
+<div class="flex items-start gap-2 text-bubblegum-pink animate-pulse">
+<span class="text-on-surface-variant shrink-0">[00:00.128]</span>
+<span class="px-1.5 py-0.2 rounded bg-bubblegum-pink/20 text-bubblegum-pink shrink-0">POLICY_GATE</span>
+<span>HALT: Action 'Commit-Without-Prompt' blocked. Awaiting user interaction confirmation.</span>
+</div>
+</div>
+</div>
+<!-- Safe Capture Dock / Quick Sandbox Floating Trigger -->
+<div class="fixed bottom-6 right-6 z-40 flex items-center gap-space-sm">
+<div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-canvas-cream text-ink-black font-label-sm text-label-sm shadow-[3px_3px_0_#1e1b4b]">
+<span class="w-2 h-2 rounded-full bg-electric-lime"></span>
+<span>Engine: WebWorker Thread #2</span>
+</div>
+<button class="w-14 h-14 rounded-full bg-electric-lime text-ink-black flex items-center justify-center shadow-[4px_4px_0_#1e1b4b] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none hover:rotate-12 transition-all" onclick="triggerReplay()" title="Re-run active trace animation">
+<span class="material-symbols-outlined text-3xl font-extrabold">play_arrow</span>
+</button>
+</div>
+</div>
+<script>
+  let currentSpeedMultiplier = 1.0;
+
+  function setSpeed(speedStr, el) {
+    document.querySelectorAll('.speed-btn').forEach(btn => {
+      btn.className = "speed-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm text-on-surface hover:bg-surface-container transition-all";
+    });
+    el.className = "speed-btn px-2.5 py-1 rounded-lg font-label-sm text-label-sm bg-primary-container text-on-primary-container shadow-[2px_2px_0_#1e1b4b] transition-all";
+    
+    if (speedStr === '0.5x') currentSpeedMultiplier = 2.0;
+    else if (speedStr === '1x') currentSpeedMultiplier = 1.0;
+    else if (speedStr === '2x') currentSpeedMultiplier = 0.5;
+    else if (speedStr === 'Instant') currentSpeedMultiplier = 0.05;
+  }
+
+  function triggerReplay() {
+    const cards = [
+      document.getElementById('step-1'),
+      document.getElementById('step-2'),
+      document.getElementById('step-3'),
+      document.getElementById('step-4'),
+      document.getElementById('step-5'),
+      document.getElementById('step-6')
+    ];
+
+    // Reset styles
+    cards.forEach(c => {
+      c.style.opacity = '0.35';
+      c.style.transform = 'scale(0.96)';
+    });
+
+    cards.forEach((card, index) => {
+      setTimeout(() => {
+        card.style.opacity = '1';
+        card.style.transform = 'scale(1.03)';
+        setTimeout(() => {
+          card.style.transform = 'scale(1)';
+        }, 150);
+      }, (index * 260) * currentSpeedMultiplier);
+    });
+  }
+
+  function clearTerminal() {
+    const logs = document.getElementById('terminal-logs');
+    logs.innerHTML = '<div class="text-surface-container-highest italic">Terminal buffer cleared. Waiting for next step trace...</div>';
+  }
+
+  function copyLogs() {
+    const btn = document.getElementById('copy-btn');
+    const logs = document.getElementById('terminal-logs').innerText;
+    navigator.clipboard.writeText(logs).then(() => {
+      const orig = btn.innerText;
+      btn.innerText = 'Copied!';
+      btn.classList.add('bg-sunny-marigold');
+      setTimeout(() => {
+        btn.innerText = orig;
+        btn.classList.remove('bg-sunny-marigold');
+      }, 1500);
+    });
+  }
+
+  function toggleTerminal() {
+    const drawer = document.getElementById('terminal-drawer');
+    drawer.scrollIntoView({ behavior: 'smooth' });
+    drawer.classList.add('ring-4', 'ring-electric-lime');
+    setTimeout(() => {
+      drawer.classList.remove('ring-4', 'ring-electric-lime');
+    }, 1000);
+  }
+</script></main><footer class="w-full bg-canvas-cream border-t-[2.5px] border-ink-black py-space-lg"><div class="w-full px-margin md:px-margin-desktop flex flex-col md:flex-row items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><div class="w-7 h-7 rounded-lg bg-bubblegum-pink border-[2px] border-ink-black flex items-center justify-center text-ink-black"><span class="material-symbols-outlined text-sm">bolt</span></div><span class="font-headline-sm text-headline-sm text-ink-black">Pocket Brain Local-First Engine</span><span class="px-2 py-0.5 rounded-full bg-surface-container border-[1.5px] border-ink-black font-label-sm text-label-sm text-on-surface-variant">Judges &amp; Reviewers Edition</span></div><div class="flex items-center gap-space-md"><span class="font-body-sm text-body-sm text-on-surface-variant">Designed for offline sovereignty &amp; visual agent traces.</span><div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-electric-lime border border-ink-black animate-pulse"></span><span class="font-label-sm text-label-sm text-ink-black uppercase tracking-wider">Node Active</span></div></div></div></footer></body></html>

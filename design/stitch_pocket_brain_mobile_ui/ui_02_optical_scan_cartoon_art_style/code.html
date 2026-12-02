@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<meta content="mobile_stack" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;family=Kalam:wght@700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#e9e5ff",
+            "surface-tint": "#006d43",
+            "primary-container": "#10e896",
+            "secondary-fixed-dim": "#ddb7ff",
+            "tertiary-container": "#ffb9c7",
+            "surface-dim": "#dad6ff",
+            "outline-variant": "#bacbbd",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "ink-black": "#1e1b4b",
+            "inverse-surface": "#2d2a5b",
+            "background": "#fcf8ff",
+            "sky-pop": "#38bdf8",
+            "on-primary-fixed": "#002111",
+            "electric-violet": "#a855f7",
+            "secondary": "#8127cf",
+            "surface-container-lowest": "#ffffff",
+            "primary-fixed-dim": "#00e292",
+            "sunny-marigold": "#fbbf24",
+            "error-container": "#ffdad6",
+            "bubblegum-pink": "#ff5c8d",
+            "secondary-container": "#9c48ea",
+            "on-primary": "#ffffff",
+            "canvas-tint": "#f4f0ea",
+            "canvas-cream": "#fffdf5",
+            "on-background": "#181445",
+            "error": "#ba1a1a",
+            "on-secondary-container": "#fffbff",
+            "on-secondary-fixed-variant": "#6900b3",
+            "on-tertiary-fixed-variant": "#8f003f",
+            "on-error": "#ffffff",
+            "secondary-fixed": "#f0dbff",
+            "tertiary-fixed": "#ffd9df",
+            "surface": "#fcf8ff",
+            "on-primary-fixed-variant": "#005232",
+            "surface-variant": "#e3dfff",
+            "on-tertiary-container": "#a7134d",
+            "on-secondary": "#ffffff",
+            "surface-container": "#efebff",
+            "on-surface": "#181445",
+            "on-tertiary-fixed": "#3f0018",
+            "surface-container-low": "#f6f2ff",
+            "tertiary": "#b31f56",
+            "inverse-on-surface": "#f3eeff",
+            "primary-fixed": "#51ffad",
+            "on-primary-container": "#00633d",
+            "tertiary-fixed-dim": "#ffb1c1",
+            "inverse-primary": "#00e292",
+            "on-surface-variant": "#3b4a40",
+            "on-secondary-fixed": "#2c0051",
+            "surface-container-highest": "#e3dfff",
+            "outline": "#6b7b6f",
+            "primary": "#006d43",
+            "surface-bright": "#fcf8ff",
+            "electric-lime": "#10e896"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.35rem",
+            "lg": "0.75rem",
+            "xl": "1rem",
+            "2xl": "1.25rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "margin": "1.25rem",
+            "space-xs": "0.25rem",
+            "margin-desktop": "2rem",
+            "space-md": "1rem",
+            "gutter-desktop": "1.5rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "comic-hand": ["Kalam", "cursive"],
+            "label-md": ["Plus Jakarta Sans"],
+            "body-md": ["Plus Jakarta Sans"],
+            "label-sm": ["Plus Jakarta Sans"],
+            "display-hero-mobile": ["Bricolage Grotesque"],
+            "headline-lg": ["Bricolage Grotesque"],
+            "label-lg": ["Plus Jakarta Sans"],
+            "headline-sm": ["Bricolage Grotesque"],
+            "body-sm": ["Plus Jakarta Sans"],
+            "body-lg": ["Plus Jakarta Sans"],
+            "headline-md": ["Bricolage Grotesque"],
+            "headline-xl": ["Bricolage Grotesque"],
+            "display-hero": ["Bricolage Grotesque"]
+          },
+          "boxShadow": {
+            "comic": "3px 3px 0px #181445",
+            "comic-sm": "2px 2px 0px #181445",
+            "comic-lg": "4px 4px 0px #181445",
+            "comic-pop": "5px 5px 0px #181445"
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: #fffdf5;
+      }
+      body {
+        overscroll-behavior-y: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+    }
+    ::-webkit-scrollbar { display: none; }
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    .comic-card {
+      border: 2.5px solid #181445;
+      box-shadow: 3.5px 3.5px 0px #181445;
+    }
+    .comic-card-sm {
+      border: 2px solid #181445;
+      box-shadow: 2px 2px 0px #181445;
+    }
+    .comic-press:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0.5px 0.5px 0px #181445;
+    }
+    .halftone-dots {
+      background-image: radial-gradient(#181445 1.5px, transparent 1.5px);
+      background-size: 14px 14px;
+    }
+    @keyframes comicWiggle {
+      0%, 100% { transform: rotate(-1deg); }
+      50% { transform: rotate(1.5deg); }
+    }
+    @keyframes scanLaserComic {
+      0% { top: 4%; opacity: 0.85; }
+      50% { top: 88%; opacity: 1; }
+      100% { top: 4%; opacity: 0.85; }
+    }
+  </style>
+</head>
+<body class="bg-canvas-cream text-on-surface font-body-md text-body-md min-h-screen flex flex-col relative select-none">
+<!-- Comic Header Bar -->
+<header class="fixed top-0 inset-x-0 z-50 pt-safe bg-[#fffdf5]/95 backdrop-blur-md border-b-[2.5px] border-ink-black shadow-[0_2px_0_#181445]">
+<div class="h-16 px-margin flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2">
+<button aria-label="Go Back" class="w-11 h-11 flex items-center justify-center rounded-xl bg-sunny-marigold border-[2px] border-ink-black shadow-comic-sm comic-press text-ink-black hover:bg-yellow-300 transition-colors" onclick="history.back()">
+<span class="material-symbols-outlined text-[22px] font-black">arrow_back</span>
+</button>
+<div class="flex items-center gap-1.5 ml-1">
+<span class="material-symbols-outlined text-electric-violet text-[24px]">visibility</span>
+<h1 class="font-headline-lg text-headline-md sm:text-headline-lg text-ink-black font-extrabold tracking-tight">Lens Scan!</h1>
+<span class="text-bubblegum-pink text-xs font-black animate-bounce">★</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<div class="rounded-full bg-surface-container-high border-[2px] border-ink-black px-2.5 py-1 flex items-center gap-1.5 shadow-comic-sm">
+<div class="w-2.5 h-2.5 rounded-full bg-sky-pop border border-ink-black"></div>
+<span class="font-label-sm text-[10px] text-ink-black font-bold uppercase tracking-wider">Offline • 3 Ready</span>
+</div>
+<div class="w-9 h-9 rounded-full bg-bubblegum-pink border-[2px] border-ink-black shadow-comic-sm flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-white text-[19px]">person</span>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col w-full px-margin pt-20 pb-safe bg-canvas-cream">
+<div class="flex flex-col w-full pb-20 relative">
+<!-- Privacy Guarantee Comic Sticker Banner -->
+<div class="w-full flex justify-center mb-3">
+<div class="bg-surface-container-lowest border-[2px] border-ink-black px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-comic rotate-[-1deg]">
+<span class="inline-block px-1.5 py-0.2 rounded-md bg-electric-lime border border-ink-black text-[10px] font-black tracking-wider text-ink-black uppercase">
+            ⚡ 100% SAFE
+          </span>
+<span class="font-comic-hand text-sm font-bold text-ink-black">Zero Cloud • 100% In-Device Magic! ✨</span>
+</div>
+</div>
+<!-- Playful Adventure Viewfinder (Chunky Comic Style) -->
+<div class="relative w-full aspect-[3/4] rounded-2xl overflow-hidden bg-ink-black border-[3px] border-ink-black shadow-comic-lg flex flex-col justify-between p-3.5">
+<!-- Notebook Camera Mockup Background -->
+<div class="absolute inset-0 bg-cover bg-center opacity-85 contrast-125 saturate-120" data-alt="Close up birds eye view of a handwritten paper notebook page filled with quick pen notes, medical dosages, math calculations, and ledger accounts under warm soft desk lamp lighting on a dark desk surface, crisp details, high resolution" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAZvyNP1k3qdqprIjp33rOvbyWr9ZdFZVTp80JupnPoi5WXyimSy-4gCPJr1F7k4a6mcjkykE7uAh8ojJUaFdwP8RS6FxMSajXcE3vgyyykpZQTFyv8Qnz1ezfFDj-ciOm8EUeZ0O80pWEezSm5buZbykOG1nBQSa-RcjU7HlhwTnsTJcxz0uAUujLTDvd25W_D1-Hp3pW3cgkOurnfV8DlKAtezlanqYQLXv3P56I')">
+</div>
+<!-- Cartoon Halftone / Dotted Texture Overlay -->
+<div class="absolute inset-0 halftone-dots opacity-10 pointer-events-none"></div>
+<!-- Chunky Comic Viewfinder Frame Corner Brackets -->
+<div class="absolute top-3 left-3 w-8 h-8 border-t-[4px] border-l-[4px] border-sunny-marigold rounded-tl-xl pointer-events-none z-20"></div>
+<div class="absolute top-3 right-3 w-8 h-8 border-t-[4px] border-r-[4px] border-sunny-marigold rounded-tr-xl pointer-events-none z-20"></div>
+<div class="absolute bottom-3 left-3 w-8 h-8 border-b-[4px] border-l-[4px] border-sunny-marigold rounded-bl-xl pointer-events-none z-20"></div>
+<div class="absolute bottom-3 right-3 w-8 h-8 border-b-[4px] border-r-[4px] border-sunny-marigold rounded-br-xl pointer-events-none z-20"></div>
+<!-- Playful Animated Cartoon Laser Line -->
+<div class="absolute inset-x-2 h-4 z-20 pointer-events-none animate-[scanLaserComic_3s_ease-in-out_infinite] flex items-center">
+<div class="w-full h-1 bg-electric-lime border-y border-ink-black shadow-[0_0_8px_#10e896] relative">
+<span class="absolute -top-2 left-1/2 -translate-x-1/2 bg-ink-black text-electric-lime text-[9px] font-black px-1.5 py-0.2 rounded-full border border-electric-lime uppercase">
+              SCANNING...
+            </span>
+</div>
+</div>
+<!-- Top HUD Overlays -->
+<div class="relative z-30 flex items-center justify-between w-full">
+<div class="flex items-center gap-1.5 bg-canvas-cream border-[2px] border-ink-black px-2.5 py-1 rounded-xl shadow-comic-sm">
+<span class="material-symbols-outlined text-electric-violet text-[18px] font-black">draw</span>
+<span class="font-headline-sm text-[12px] font-bold text-ink-black tracking-tight">DOODLE-VISION v4.2</span>
+</div>
+<div class="flex items-center gap-1.5">
+<button aria-label="Toggle Flashlight" class="w-10 h-10 flex items-center justify-center rounded-xl bg-sunny-marigold border-[2px] border-ink-black shadow-comic-sm comic-press text-ink-black transition-transform" id="torchBtn" onclick="toggleTorch()">
+<span class="material-symbols-outlined text-[20px] font-black" id="torchIcon">flash_on</span>
+</button>
+<button aria-label="Switch Lens Angle" class="w-10 h-10 flex items-center justify-center rounded-xl bg-sky-pop border-[2px] border-ink-black shadow-comic-sm comic-press text-ink-black transition-transform">
+<span class="material-symbols-outlined text-[20px] font-black">loupe</span>
+</button>
+</div>
+</div>
+<!-- Viewfinder Detected Comic Sticker Overlays -->
+<div class="relative z-30 flex-1 my-2 flex flex-col justify-around">
+<!-- Block 1: Task Sticker (Medicine / Rx) -->
+<div class="relative w-[92%] mx-auto bg-surface-container-lowest/95 border-[2.5px] border-ink-black rounded-xl p-2.5 shadow-comic rotate-[-1deg] transition-transform">
+<!-- Comic Crosshair Decor -->
+<span class="absolute -top-2 -right-2 bg-bubblegum-pink text-white text-[11px] font-black px-2 py-0.5 rounded-full border-[1.5px] border-ink-black shadow-comic-sm flex items-center gap-1">
+<span>💊</span> 94% Sure!
+            </span>
+<div class="flex items-center gap-2">
+<span class="w-6 h-6 rounded-lg bg-electric-violet/20 border border-ink-black flex items-center justify-center text-secondary font-black shrink-0">
+<span class="material-symbols-outlined text-[16px]">check_box</span>
+</span>
+<span class="font-headline-sm text-sm sm:text-base text-ink-black font-extrabold truncate">Buy Azithromycin 500mg tonight</span>
+</div>
+</div>
+<!-- Block 2: Comic Exclamation (Khata Ledger) -->
+<div class="relative w-[82%] ml-1 bg-sunny-marigold border-[2.5px] border-ink-black rounded-xl p-2.5 shadow-comic rotate-[1.5deg] animate-[comicWiggle_4s_infinite_ease-in-out]">
+<div class="flex items-center justify-between gap-1">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="text-base">💰</span>
+<span class="font-headline-sm text-sm sm:text-base text-ink-black font-black truncate">Ravi paid 1200 adv</span>
+</div>
+<span class="bg-bubblegum-pink text-white font-headline-sm text-[11px] px-2 py-0.5 rounded-lg border-[1.5px] border-ink-black font-extrabold uppercase shrink-0 shadow-comic-sm">
+                CONFIRM?!
+              </span>
+</div>
+</div>
+<!-- Block 3: Oops Alert Bubble (Math check) -->
+<div class="relative w-[76%] self-end mr-1 bg-[#ffb9c7] border-[2.5px] border-ink-black rounded-xl p-2 shadow-comic rotate-[-1.5deg]">
+<div class="flex items-center justify-between gap-1">
+<div class="flex items-center gap-1">
+<span class="text-sm">✏️</span>
+<span class="font-comic-hand text-sm font-bold text-ink-black line-through">140 + 85 = 230</span>
+</div>
+<span class="bg-error text-white font-headline-sm text-[10px] px-2 py-0.5 rounded-lg border-[1.5px] border-ink-black font-black shrink-0 flex items-center gap-0.5">
+<span>💥</span> OOPS! =225!
+              </span>
+</div>
+</div>
+</div>
+<!-- Viewfinder Bottom Comic Banner -->
+<div class="relative z-30 flex items-center justify-between bg-canvas-cream/90 border-[2px] border-ink-black px-2.5 py-1 rounded-xl shadow-comic-sm text-ink-black font-label-sm text-[11px] font-bold">
+<div class="flex items-center gap-1">
+<span class="text-sunny-marigold"><br></span>
+<span class="uppercase tracking-wide">AUTO-FOCUS LOCKED</span>
+</div>
+<span class="text-primary font-black bg-electric-lime px-1.5 py-0.2 rounded border border-ink-black">120 FPS TURBO</span>
+</div>
+</div>
+<!-- Comic Shutter / Action Controls -->
+<div class="w-full flex items-center justify-around py-3 px-margin mt-1">
+<button aria-label="Retake Image" class="w-12 h-12 flex items-center justify-center rounded-2xl bg-surface-container-high border-[2.5px] border-ink-black shadow-comic comic-press text-ink-black transition-transform">
+<span class="material-symbols-outlined text-[24px] font-black">refresh</span>
+</button>
+<!-- Big Bubbly Comic Shutter Button -->
+<button aria-label="Capture and Process" class="w-20 h-20 rounded-full bg-electric-lime border-[3px] border-ink-black shadow-comic-pop p-1.5 flex items-center justify-center comic-press transition-transform group" id="shutterBtn" onclick="triggerScanFlash()">
+<div class="w-full h-full rounded-full bg-primary-container border-[2px] border-ink-black flex flex-col items-center justify-center shadow-inner group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-ink-black text-[30px] font-black">photo_camera</span>
+<span class="font-headline-sm text-[9px] font-black text-ink-black -mt-1 uppercase tracking-tighter">SNAP!</span>
+</div>
+</button>
+<button aria-label="Select from Gallery" class="w-12 h-12 flex items-center justify-center rounded-2xl bg-surface-container-high border-[2.5px] border-ink-black shadow-comic comic-press text-ink-black transition-transform">
+<span class="material-symbols-outlined text-[24px] font-black">collections</span>
+</button>
+</div>
+<!-- Chunky Comic Bottom Sheet Card -->
+<div class="w-full comic-card bg-surface-container-lowest rounded-2xl p-space-md flex flex-col gap-3 mt-1">
+<!-- Top Drag Handle Pill -->
+<div class="w-12 h-1.5 bg-ink-black rounded-full mx-auto -mt-1 opacity-70"></div>
+<!-- Chunky Segmented Tabs -->
+<div class="w-full bg-surface-container-high p-1 rounded-xl border-[2px] border-ink-black flex items-center gap-1.5">
+<button class="flex-1 h-11 rounded-lg bg-electric-lime border-[2px] border-ink-black text-ink-black font-headline-sm text-sm font-bold flex items-center justify-center gap-1.5 transition-all shadow-comic-sm" id="tabSaved" onclick="switchTab('saved')">
+<span class="material-symbols-outlined text-[18px] font-black text-ink-black">verified</span>
+<span>Saved (2)</span>
+</button>
+<button class="flex-1 h-11 rounded-lg text-ink-black font-headline-sm text-sm font-bold flex items-center justify-center gap-1.5 transition-all" id="tabNeeds" onclick="switchTab('needs')">
+<span class="w-2.5 h-2.5 rounded-full bg-sunny-marigold border border-ink-black"></span>
+<span>Needs You (1)</span>
+</button>
+</div>
+<!-- Panel 1: Saved Items (Comic Cards) -->
+<div class="flex flex-col gap-3" id="panelSaved">
+<!-- Card 1: Rx Task -->
+<div class="w-full comic-card-sm bg-surface-container-low rounded-xl p-3 flex items-center justify-between gap-2.5 hover:bg-surface-container transition-colors">
+<div class="flex items-start gap-2.5 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-electric-violet border-[2px] border-ink-black flex items-center justify-center shrink-0 text-white shadow-comic-sm">
+<span class="material-symbols-outlined text-[22px] font-bold">task_alt</span>
+</div>
+<div class="min-w-0 flex flex-col">
+<div class="flex items-center gap-1.5 mb-0.5">
+<span class="bg-secondary-fixed border border-ink-black text-ink-black font-headline-sm text-[10px] px-1.5 py-0.2 rounded-md font-extrabold uppercase">
+                    TASK DOODLE
+                  </span>
+<span class="font-comic-hand text-xs font-bold text-purple-700">98% match!</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-ink-black font-bold truncate">Buy Azithromycin 500mg</span>
+<span class="font-body-sm text-[11px] text-primary font-bold flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[13px] font-bold">check</span> Stored safely in local SQLite
+                </span>
+</div>
+</div>
+<button aria-label="Open task options" class="w-10 h-10 flex items-center justify-center rounded-xl bg-sunny-marigold border-[2px] border-ink-black text-ink-black shrink-0 comic-press shadow-comic-sm">
+<span class="material-symbols-outlined text-[20px] font-bold">chevron_right</span>
+</button>
+</div>
+<!-- Card 2: Math Corrected Check -->
+<div class="w-full comic-card-sm bg-surface-container-low rounded-xl p-3 flex items-center justify-between gap-2.5 hover:bg-surface-container transition-colors">
+<div class="flex items-start gap-2.5 min-w-0">
+<div class="w-11 h-11 rounded-xl bg-sky-pop border-[2px] border-ink-black flex items-center justify-center shrink-0 text-ink-black shadow-comic-sm">
+<span class="material-symbols-outlined text-[22px] font-black">calculate</span>
+</div>
+<div class="min-w-0 flex flex-col">
+<div class="flex items-center gap-1.5 mb-0.5">
+<span class="bg-sky-100 border border-ink-black text-ink-black font-headline-sm text-[10px] px-1.5 py-0.2 rounded-md font-extrabold uppercase">
+                    RETRO MATH
+                  </span>
+<span class="font-comic-hand text-xs font-bold text-sky-800">Auto-fixed!</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-ink-black font-bold truncate">140 + 85 = 225</span>
+<span class="font-body-sm text-[11px] text-tertiary font-bold flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[13px] font-bold">edit_note</span> Corrected notebook slip-up
+                </span>
+</div>
+</div>
+<button aria-label="Inspect calculation" class="w-10 h-10 flex items-center justify-center rounded-xl bg-sunny-marigold border-[2px] border-ink-black text-ink-black shrink-0 comic-press shadow-comic-sm">
+<span class="material-symbols-outlined text-[20px] font-bold">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Panel 2: Needs Confirmation (Khata Ledger) -->
+<div class="hidden flex-col gap-3" id="panelNeeds">
+<div class="w-full comic-card-sm bg-yellow-50 border-[2px] border-ink-black rounded-xl p-3.5 flex flex-col gap-2.5">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-lg bg-sunny-marigold border-[1.5px] border-ink-black text-ink-black flex items-center justify-center shadow-comic-sm">
+<span class="material-symbols-outlined text-[20px] font-black">payments</span>
+</span>
+<span class="bg-sunny-marigold text-ink-black border border-ink-black font-headline-sm text-[10px] px-2 py-0.5 rounded-md font-black uppercase">
+                  MONEY • KHATA
+                </span>
+</div>
+<span class="font-headline-sm text-xs text-error font-extrabold flex items-center gap-1 animate-pulse">
+<span>⚠️</span> ATTENTION!
+              </span>
+</div>
+<div class="flex flex-col pl-0.5">
+<span class="font-headline-md text-headline-md text-ink-black font-black">Ravi paid ₹1,200 adv</span>
+<span class="font-body-sm text-xs text-on-surface-variant font-medium mt-0.5">Contact: Ravi Sharma (Supplier) • Credit Ledger Entry</span>
+</div>
+<div class="flex items-center gap-2 pt-1">
+<button class="flex-1 h-12 rounded-xl bg-electric-lime border-[2px] border-ink-black text-ink-black font-headline-sm text-sm font-black flex items-center justify-center gap-1.5 shadow-comic comic-press" onclick="confirmItem(this)">
+<span class="material-symbols-outlined text-[20px] font-black">check_circle</span>
+<span>Confirm &amp; Log!</span>
+</button>
+<button aria-label="Edit Amount" class="w-12 h-12 rounded-xl bg-surface-container-high border-[2px] border-ink-black text-ink-black flex items-center justify-center shadow-comic comic-press">
+<span class="material-symbols-outlined text-[22px] font-black">edit</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+    let torchActive = false;
+    function toggleTorch() {
+      torchActive = !torchActive;
+      const btn = document.getElementById('torchBtn');
+      const icon = document.getElementById('torchIcon');
+      if (torchActive) {
+        btn.classList.remove('bg-sunny-marigold');
+        btn.classList.add('bg-electric-lime');
+        icon.innerText = 'flash_on';
+      } else {
+        btn.classList.add('bg-sunny-marigold');
+        btn.classList.remove('bg-electric-lime');
+        icon.innerText = 'flash_off';
+      }
+    }
+
+    function switchTab(type) {
+      const tabSaved = document.getElementById('tabSaved');
+      const tabNeeds = document.getElementById('tabNeeds');
+      const panelSaved = document.getElementById('panelSaved');
+      const panelNeeds = document.getElementById('panelNeeds');
+
+      if (type === 'saved') {
+        tabSaved.className = 'flex-1 h-11 rounded-lg bg-electric-lime border-[2px] border-ink-black text-ink-black font-headline-sm text-sm font-bold flex items-center justify-center gap-1.5 transition-all shadow-comic-sm';
+        tabNeeds.className = 'flex-1 h-11 rounded-lg text-ink-black font-headline-sm text-sm font-bold flex items-center justify-center gap-1.5 transition-all';
+        panelSaved.classList.remove('hidden');
+        panelSaved.classList.add('flex');
+        panelNeeds.classList.add('hidden');
+        panelNeeds.classList.remove('flex');
+      } else {
+        tabNeeds.className = 'flex-1 h-11 rounded-lg bg-sunny-marigold border-[2px] border-ink-black text-ink-black font-headline-sm text-sm font-bold flex items-center justify-center gap-1.5 transition-all shadow-comic-sm';
+        tabSaved.className = 'flex-1 h-11 rounded-lg text-ink-black font-headline-sm text-sm font-bold flex items-center justify-center gap-1.5 transition-all';
+        panelNeeds.classList.remove('hidden');
+        panelNeeds.classList.add('flex');
+        panelSaved.classList.add('hidden');
+        panelSaved.classList.remove('flex');
+      }
+    }
+
+    function triggerScanFlash() {
+      const shutter = document.getElementById('shutterBtn');
+      shutter.classList.add('scale-90');
+      setTimeout(() => {
+        shutter.classList.remove('scale-90');
+      }, 150);
+    }
+
+    function confirmItem(btn) {
+      btn.innerHTML = '<span class="material-symbols-outlined text-[20px] font-black">done_all</span> Woohoo! Logged!';
+      btn.classList.remove('bg-electric-lime');
+      btn.classList.add('bg-bubblegum-pink', 'text-white');
+      setTimeout(() => {
+        switchTab('saved');
+      }, 500);
+    }
+  </script>
+
+
+</body></html>

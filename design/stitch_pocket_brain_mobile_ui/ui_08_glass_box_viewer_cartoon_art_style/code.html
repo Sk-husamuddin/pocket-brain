@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&amp;family=Plus+Jakarta+Sans:wght@500;600;800&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-tint": "#006d43", "secondary-fixed-dim": "#ddb7ff", "outline-variant": "#bacbbd", "secondary": "#8127cf", "surface-container": "#efebff", "tertiary": "#b31f56", "error-container": "#ffdad6", "bubblegum-pink": "#ff5c8d", "surface-container-low": "#f6f2ff", "outline": "#6b7b6f", "sunny-marigold": "#fbbf24", "on-primary": "#ffffff", "on-secondary-fixed": "#2c0051", "electric-violet": "#a855f7", "on-tertiary-fixed": "#3f0018", "tertiary-container": "#ffb9c7", "on-surface-variant": "#3b4a40", "on-primary-fixed-variant": "#005232", "inverse-primary": "#00e292", "on-tertiary-fixed-variant": "#8f003f", "on-primary-fixed": "#002111", "secondary-container": "#9c48ea", "on-secondary": "#ffffff", "on-surface": "#181445", "on-error-container": "#93000a", "on-error": "#ffffff", "surface-container-lowest": "#ffffff", "canvas-tint": "#f4f0ea", "primary-fixed": "#51ffad", "error": "#ba1a1a", "on-secondary-container": "#fffbff", "secondary-fixed": "#f0dbff", "surface-container-highest": "#e3dfff", "on-secondary-fixed-variant": "#6900b3", "primary-fixed-dim": "#00e292", "primary-container": "#10e896", "surface-container-high": "#e9e5ff", "surface-variant": "#e3dfff", "ink-black": "#1e1b4b", "sky-pop": "#38bdf8", "canvas-cream": "#fffdf5", "on-tertiary": "#ffffff", "tertiary-fixed": "#ffd9df", "on-primary-container": "#00633d", "inverse-on-surface": "#f3eeff", "surface-bright": "#fcf8ff", "on-tertiary-container": "#a7134d", "electric-lime": "#10e896", "primary": "#006d43", "surface-dim": "#dad6ff", "surface": "#fcf8ff", "inverse-surface": "#2d2a5b", "tertiary-fixed-dim": "#ffb1c1", "on-background": "#181445", "background": "#fcf8ff" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-lg": "1.5rem", "space-xs": "0.25rem", "gutter": "1rem", "margin-desktop": "2rem", "gutter-desktop": "1.5rem", "space-md": "1rem", "margin": "1.25rem", "space-sm": "0.5rem", "space-xl": "2rem" }, fontFamily: { "display-hero": ["Bricolage Grotesque"], "label-md": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "label-lg": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "headline-lg": ["Bricolage Grotesque"], "body-sm": ["Plus Jakarta Sans"], "headline-xl": ["Bricolage Grotesque"], "headline-sm": ["Bricolage Grotesque"], "headline-md": ["Bricolage Grotesque"], "display-hero-mobile": ["Bricolage Grotesque"] }, fontSize: { "display-hero": ["44px", { lineHeight: "52px", letterSpacing: "-0.03em", fontWeight: "800" }], "label-md": ["12px", { lineHeight: "16px", letterSpacing: "0.03em", fontWeight: "800" }], "body-md": ["14px", { lineHeight: "20px", fontWeight: "500" }], "label-lg": ["14px", { lineHeight: "18px", letterSpacing: "0.02em", fontWeight: "800" }], "label-sm": ["10px", { lineHeight: "14px", letterSpacing: "0.05em", fontWeight: "800" }], "body-lg": ["16px", { lineHeight: "24px", fontWeight: "500" }], "headline-lg": ["24px", { lineHeight: "30px", letterSpacing: "-0.01em", fontWeight: "700" }], "body-sm": ["12px", { lineHeight: "16px", fontWeight: "600" }], "headline-xl": ["32px", { lineHeight: "38px", letterSpacing: "-0.02em", fontWeight: "800" }], "headline-sm": ["16px", { lineHeight: "22px", letterSpacing: "0.01em", fontWeight: "700" }], "headline-md": ["20px", { lineHeight: "26px", letterSpacing: "0em", fontWeight: "700" }], "display-hero-mobile": ["34px", { lineHeight: "42px", letterSpacing: "-0.02em", fontWeight: "800" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-screen selection:bg-electric-lime selection:text-ink-black"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(30,27,75,0.06)]"><div class="h-16 px-margin flex items-center justify-between gap-space-sm"><button aria-label="Go back" class="w-11 h-11 flex items-center justify-center bg-canvas-cream text-ink-black rounded-xl active:translate-x-[2px] active:translate-y-[2px] transition-transform flex-shrink-0 shadow-[2px_2px_0px_#1e1b4b]" onclick="history.back()" type="button"><span class="material-symbols-outlined text-[20px] font-extrabold">arrow_back</span></button><div class="flex flex-col items-center justify-center flex-1 min-w-0 px-space-xs"><div class="flex items-center gap-space-xs max-w-full"><span class="font-headline-sm text-headline-sm uppercase tracking-tight text-ink-black truncate">Brain Lab</span><span class="px-2 py-0.5 bg-electric-lime text-ink-black font-label-sm text-label-sm uppercase tracking-widest rounded-full shadow-[1.5px_1.5px_0px_#1e1b4b] -rotate-2 flex-shrink-0">OFFLINE LOCAL</span></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><a aria-label="Settings" class="w-11 h-11 flex items-center justify-center bg-canvas-cream text-ink-black rounded-xl active:translate-x-[2px] active:translate-y-[2px] transition-transform shadow-[2px_2px_0px_#1e1b4b]" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span></a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-[1.5px_1.5px_0px_#1e1b4b]"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-32 bg-surface min-h-screen"><div class="flex flex-col w-full px-margin pb-12 space-y-space-md">
+<!-- JUDGE VERIFICATION SUB-BANNER -->
+<section class="bg-surface-container-high rounded-xl p-space-md shadow-[3px_3px_0px_#1e1b4b] relative overflow-hidden">
+<div class="flex flex-wrap items-center justify-between gap-space-xs mb-space-xs">
+<div class="inline-flex items-center gap-1.5 px-3 py-1 bg-sunny-marigold text-ink-black rounded-full shadow-[2px_2px_0px_#1e1b4b] -rotate-1">
+<span class="material-symbols-outlined text-[18px]">biotech</span>
+<span class="font-headline-sm text-headline-sm uppercase">Glass Box Inspector</span>
+</div>
+<div class="inline-flex items-center gap-1 px-2.5 py-0.5 bg-electric-lime text-ink-black rounded-full shadow-[1.5px_1.5px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+<span class="font-label-sm text-label-sm tracking-widest">91ms TOTAL</span>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-2">
+<span class="font-label-md text-label-md text-secondary tracking-wide uppercase">Trace #TR-9941</span>
+<span class="w-1.5 h-1.5 rounded-full bg-ink-black"></span>
+<span class="font-label-md text-label-md text-secondary tracking-wide uppercase">Entry #PB-884</span>
+</div>
+<!-- Judge Callout Box -->
+<div class="bg-canvas-cream text-ink-black p-3 rounded-lg shadow-[2px_2px_0px_#1e1b4b] flex items-start gap-2.5">
+<span class="material-symbols-outlined text-bubblegum-pink text-[22px] flex-shrink-0 mt-0.5">verified_user</span>
+<div class="min-w-0 flex-1">
+<p class="font-headline-sm text-headline-sm leading-tight text-ink-black">100% On-Device Perception Trace</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Zero cloud relay. All 6 internal pipeline isolates fully de-anonymized for judicial review.</p>
+</div>
+</div>
+</section>
+<!-- DUAL STAGE VISUAL INSPECTOR (RAW VS BINARIZED OCR) -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-[3px_3px_0px_#1e1b4b] space-y-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-bubblegum-pink shadow-[1px_1px_0px_#1e1b4b]"></span>
+<span class="font-headline-md text-headline-md text-ink-black uppercase tracking-tight">Perception Delta</span>
+</div>
+<span class="px-2 py-0.5 bg-canvas-tint text-ink-black font-label-sm text-label-sm uppercase rounded shadow-[1px_1px_0px_#1e1b4b]">ISOLATE #02 &amp; #04</span>
+</div>
+<!-- Side-by-Side Comparison Container -->
+<div class="grid grid-cols-2 gap-space-xs">
+<!-- Left: Raw Camera Crop -->
+<div class="flex flex-col bg-canvas-cream rounded-lg p-2 shadow-[2px_2px_0px_#1e1b4b] overflow-hidden">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm uppercase text-ink-black font-extrabold truncate">Raw Crop</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">photo_camera</span>
+</div>
+<div class="relative w-full h-36 bg-canvas-tint rounded overflow-hidden shadow-[1.5px_1.5px_0px_#1e1b4b]">
+<img class="w-full h-full object-cover -rotate-3 scale-110" data-alt="Close up photograph of a scribbled clinical notebook prescription note written in blue ballpoint ink on aged off-white lined paper saying 'Azithromycin 500mg, 140 + 85 = 230' tilted at 14 degrees angle under warm harsh clinical lighting with subtle paper grain texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDj1pohRHp-edfJ1P8KQ6jUcg-pWxw_7TlljT5x8ei2rrO5kugkS_zPev0iHEbmHOVMIDIXXxLu13VNdkIhQVwRXeCoz4a_NTNzrwOjln8tgq134tNukBiLcUHC4ekeLwPNuZH9SFGQz_41nszx6GfKFRD1I84fa1MbIT2rWfMPvPlll1YHFYc_Lce5plslCY2dcJNzYKQYXhzsd0Gder6LTU3k41TAv0DFoaxfZjk"/>
+<div class="absolute bottom-1 left-1 bg-ink-black/85 text-canvas-cream px-1.5 py-0.5 rounded font-label-sm text-label-sm">
+            TILT: 14.2°
+          </div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5 line-clamp-1">Inked: 140 + 85 = 230</p>
+</div>
+<!-- Right: Binarized & OCR Hull -->
+<div class="flex flex-col bg-ink-black text-canvas-cream rounded-lg p-2 shadow-[2px_2px_0px_#1e1b4b] overflow-hidden">
+<div class="flex items-center justify-between mb-1.5">
+<span class="font-label-sm text-label-sm uppercase text-electric-lime font-extrabold truncate">Binarized Hull</span>
+<span class="material-symbols-outlined text-[16px] text-electric-lime">frame_inspect</span>
+</div>
+<div class="relative w-full h-36 bg-ink-black rounded overflow-hidden shadow-[1.5px_1.5px_0px_#10e896] flex flex-col justify-center items-center p-2">
+<!-- Stylized High-contrast visual crop representation -->
+<div class="w-full border border-dashed border-electric-lime/40 p-1 rounded relative">
+<!-- Detection Box 1: Azithromycin -->
+<div class="bg-electric-lime/10 px-1 py-0.5 rounded shadow-[0_0_8px_#10e896] mb-1 flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-electric-lime scale-90 origin-left">Azithromycin 500mg</span>
+<span class="font-label-sm text-label-sm text-electric-lime font-mono">0.98</span>
+</div>
+<!-- Detection Box 2: Equation with Math Error highlight -->
+<div class="bg-bubblegum-pink/20 px-1 py-0.5 rounded shadow-[0_0_8px_#ff5c8d] flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-bubblegum-pink scale-90 origin-left font-mono">140+85!=230</span>
+<span class="font-label-sm text-label-sm bg-bubblegum-pink text-ink-black px-1 rounded font-black">ERR</span>
+</div>
+</div>
+<!-- Bounding Polygon Chip -->
+<div class="absolute bottom-1 right-1 bg-sunny-marigold text-ink-black px-1.5 py-0.5 rounded font-label-sm text-label-sm font-mono shadow-[1px_1px_0px_#1e1b4b]">
+            x:142 y:280
+          </div>
+</div>
+<p class="font-body-sm text-body-sm text-electric-lime mt-1.5 truncate">Coords: [142, 280, 720, 96]</p>
+</div>
+</div>
+<!-- Telemetry strip -->
+<div class="bg-surface-container p-2.5 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">memory</span>
+<span class="font-label-sm text-label-sm uppercase font-extrabold text-ink-black">Local NPU INT8 Beam</span>
+</div>
+<span class="font-label-sm text-label-sm font-extrabold text-primary bg-primary-fixed px-2 py-0.5 rounded-full shadow-[1px_1px_0px_#1e1b4b]">12.4 TFLOPS</span>
+</div>
+</section>
+<!-- STEP-BY-STEP SEQUENTIAL TIMELINE -->
+<section class="space-y-space-sm">
+<div class="flex items-center justify-between px-space-xs">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">account_tree</span>
+<h2 class="font-headline-md text-headline-md text-ink-black uppercase">Isolate Pipeline Flow</h2>
+</div>
+<span class="font-label-sm text-label-sm font-extrabold text-on-surface-variant bg-canvas-tint px-2 py-0.5 rounded-full shadow-[1px_1px_0px_#1e1b4b]">6 OF 6 VERIFIED</span>
+</div>
+<div class="space-y-2.5 relative">
+<!-- Stage 1 -->
+<div class="bg-canvas-cream rounded-xl p-3 shadow-[3px_3px_0px_#1e1b4b] flex items-center justify-between transition-transform active:translate-x-1 active:translate-y-1">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-ink-black text-[20px]">raw_on</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-ink-black truncate">Camera Bayer</span>
+<span class="px-1.5 py-0.2 bg-canvas-tint text-ink-black font-label-sm text-label-sm rounded shadow-[1px_1px_0px_#1e1b4b]">0ms</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Clean Non-linear sRGB debayer</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px] font-bold">check_circle</span>
+</div>
+<!-- Stage 2 -->
+<div class="bg-canvas-cream rounded-xl p-3 shadow-[3px_3px_0px_#1e1b4b] flex items-center justify-between transition-transform active:translate-x-1 active:translate-y-1">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-ink-black text-[20px]">crop_rotate</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-ink-black truncate">Otsu &amp; Deskew</span>
+<span class="px-1.5 py-0.2 bg-canvas-tint text-ink-black font-label-sm text-label-sm rounded shadow-[1px_1px_0px_#1e1b4b]">+18ms</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Corrected 14.2° affine plane tilt</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px] font-bold">check_circle</span>
+</div>
+<!-- Stage 3 -->
+<div class="bg-canvas-cream rounded-xl p-3 shadow-[3px_3px_0px_#1e1b4b] flex items-center justify-between transition-transform active:translate-x-1 active:translate-y-1">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-ink-black text-[20px]">polyline</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-ink-black truncate">Hull Segment</span>
+<span class="px-1.5 py-0.2 bg-canvas-tint text-ink-black font-label-sm text-label-sm rounded shadow-[1px_1px_0px_#1e1b4b]">+42ms</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">2 text bounding convex hulls</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px] font-bold">check_circle</span>
+</div>
+<!-- Stage 4 -->
+<div class="bg-canvas-cream rounded-xl p-3 shadow-[3px_3px_0px_#1e1b4b] flex items-center justify-between transition-transform active:translate-x-1 active:translate-y-1">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-ink-black text-[20px]">document_scanner</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-ink-black truncate">PP-OCRv5 Beam</span>
+<span class="px-1.5 py-0.2 bg-canvas-tint text-ink-black font-label-sm text-label-sm rounded shadow-[1px_1px_0px_#1e1b4b]">+65ms</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Lexicon matched BN-MED v2.1</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[20px] font-bold">check_circle</span>
+</div>
+<!-- Stage 5: Warning / Clash -->
+<div class="bg-error-container text-on-error-container rounded-xl p-3 shadow-[3px_3px_0px_#1e1b4b] flex items-center justify-between transition-transform active:translate-x-1 active:translate-y-1">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-bubblegum-pink text-canvas-cream flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-[20px]">warning</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-ink-black truncate">Validator AST</span>
+<span class="px-1.5 py-0.2 bg-sunny-marigold text-ink-black font-label-sm text-label-sm rounded shadow-[1px_1px_0px_#1e1b4b]">+82ms</span>
+</div>
+<p class="font-body-sm text-body-sm text-error font-extrabold truncate">Math Clash: 140+85 ≠ 230</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-error text-[20px] font-bold">priority_high</span>
+</div>
+<!-- Stage 6: Human Gate Decision -->
+<div class="bg-secondary-fixed text-on-secondary-fixed rounded-xl p-3 shadow-[3px_3px_0px_#1e1b4b] flex items-center justify-between transition-transform active:translate-x-1 active:translate-y-1">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-9 h-9 rounded-lg bg-secondary text-canvas-cream flex items-center justify-center flex-shrink-0 shadow-[2px_2px_0px_#1e1b4b]">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-ink-black truncate">Final Decision</span>
+<span class="px-1.5 py-0.2 bg-electric-lime text-ink-black font-label-sm text-label-sm rounded shadow-[1px_1px_0px_#1e1b4b]">+91ms</span>
+</div>
+<p class="font-body-sm text-body-sm text-secondary font-extrabold truncate">Tier 3 Human Gate Activated</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px] font-bold">lock_open</span>
+</div>
+</div>
+</section>
+<!-- LOGIC & SAFETY RULE VERIFIER CARD -->
+<section class="bg-canvas-cream rounded-xl p-space-md shadow-[4px_4px_0px_#1e1b4b] space-y-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[22px]">rule</span>
+<h3 class="font-headline-md text-headline-md text-ink-black uppercase tracking-tight">Deterministic AST Rules</h3>
+</div>
+<span class="px-2 py-0.5 bg-sunny-marigold text-ink-black font-label-sm text-label-sm uppercase rounded shadow-[1.5px_1.5px_0px_#1e1b4b] rotate-1">AUDIT PASS</span>
+</div>
+<!-- Rule 1 -->
+<div class="bg-surface-container rounded-lg p-3 shadow-[2px_2px_0px_#1e1b4b] space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-ink-black">Schedule-H Rx Gate</span>
+<span class="px-2 py-0.5 bg-bubblegum-pink text-canvas-cream font-label-sm text-label-sm uppercase rounded shadow-[1px_1px_0px_#1e1b4b]">TRIGGERED</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Detected Schedule-H antibiotic compound ('Azithromycin'). Doctor signature verification enforced before dispense.</p>
+</div>
+<!-- Rule 2 -->
+<div class="bg-surface-container rounded-lg p-3 shadow-[2px_2px_0px_#1e1b4b] space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-ink-black">Summation Invariant</span>
+<span class="px-2 py-0.5 bg-sunny-marigold text-ink-black font-label-sm text-label-sm uppercase rounded shadow-[1px_1px_0px_#1e1b4b]">AUTO-CORRECTED</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Parsed written token: <span class="font-mono font-bold text-ink-black">230</span>. AST Computed arithmetic: <span class="font-mono font-bold text-primary">140 + 85 = 225</span> (Δ: +5 off-by-one human error detected).</p>
+</div>
+<!-- Comic Confidence Meter -->
+<div class="space-y-1.5 pt-1">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-ink-black uppercase">Overall Confidence</span>
+<span class="font-headline-sm text-headline-sm text-primary font-mono">96.4%</span>
+</div>
+<!-- Striped comic progress track -->
+<div class="w-full h-5 bg-canvas-tint rounded-full overflow-hidden shadow-[2px_2px_0px_#1e1b4b] p-0.5">
+<div class="h-full bg-electric-lime rounded-full shadow-[1px_1px_0px_#1e1b4b] relative" style="width: 96.4%;">
+<!-- Visual comic diagonal texture via repeating SVG pattern in child -->
+<div class="absolute inset-0 opacity-25" style="background-image: repeating-linear-gradient(45deg, #1e1b4b 0, #1e1b4b 4px, transparent 0, transparent 8px);"></div>
+</div>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant font-label-sm text-label-sm px-1">
+<span>0.0% Minimum Floor</span>
+<span class="text-ink-black font-extrabold">Safe Threshold &gt; 90%</span>
+<span>100.0% Perfect</span>
+</div>
+</div>
+</section>
+<!-- ACTION FOOTER BUTTONS -->
+<section class="flex flex-col sm:flex-row items-center gap-space-sm pt-2">
+<!-- Replay Button with interactive state trigger -->
+<button class="w-full sm:flex-1 h-12 bg-electric-lime text-ink-black rounded-xl font-headline-sm text-headline-sm uppercase tracking-tight flex items-center justify-center gap-2 shadow-[4px_4px_0px_#1e1b4b] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-transform" id="replayBtn" type="button">
+<span class="material-symbols-outlined text-[22px] font-black">play_circle</span>
+<span>Replay Trace ⚡ (1x)</span>
+</button>
+<!-- Export Proof Hash Button -->
+<button class="w-full sm:flex-1 h-12 bg-canvas-cream text-ink-black rounded-xl font-headline-sm text-headline-sm uppercase tracking-tight flex items-center justify-center gap-2 shadow-[4px_4px_0px_#1e1b4b] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none transition-transform" id="exportProofBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">content_copy</span>
+<span>Export Proof Hash</span>
+</button>
+</section>
+<!-- SNACKBAR POPUP (HIDDEN DEFAULT) -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-ink-black text-canvas-cream px-4 py-2 rounded-xl shadow-[4px_4px_0px_#10e896] hidden items-center gap-2 z-50 max-w-[90vw]" id="proofSnackbar">
+<span class="material-symbols-outlined text-electric-lime text-[18px]">lock_reset</span>
+<span class="font-label-sm text-label-sm truncate">SHA-256 Proof #884-TR9941 copied to clipboard!</span>
+</div>
+<script>
+    (function() {
+      const replayBtn = document.getElementById('replayBtn');
+      const exportBtn = document.getElementById('exportProofBtn');
+      const snackbar = document.getElementById('proofSnackbar');
+      
+      let speed = 1;
+      if (replayBtn) {
+        replayBtn.addEventListener('click', () => {
+          speed = speed === 1 ? 2 : 1;
+          replayBtn.innerHTML = `
+            <span class="material-symbols-outlined text-[22px] font-black">fast_forward</span>
+            <span>Replay Trace ⚡ (${speed}x)</span>
+          `;
+          replayBtn.classList.add('bg-sunny-marigold');
+          setTimeout(() => {
+            replayBtn.classList.remove('bg-sunny-marigold');
+          }, 400);
+        });
+      }
+
+      if (exportBtn && snackbar) {
+        exportBtn.addEventListener('click', () => {
+          snackbar.classList.remove('hidden');
+          snackbar.classList.add('flex');
+          setTimeout(() => {
+            snackbar.classList.add('hidden');
+            snackbar.classList.remove('flex');
+          }, 2400);
+        });
+      }
+    })();
+  </script>
+</div></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/95 backdrop-blur-xl shadow-[0_-4px_16px_rgba(30,27,75,0.06)]" data-active-classes="bg-sunny-marigold text-ink-black shadow-[2px_2px_0px_#1e1b4b] translate-y-[-2px]"><div class="relative flex items-center justify-between h-20 px-space-sm max-w-lg mx-auto"><div class="flex items-center justify-around flex-1"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] px-space-xs py-1 rounded-xl text-ink-black/70 font-label-md text-label-md transition-all" data-path="boards" href="#"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="tracking-tight font-extrabold uppercase mt-0.5">BOARDS</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] px-space-xs py-1 rounded-xl text-ink-black/70 font-label-md text-label-md transition-all" data-path="sparks" href="#"><span class="material-symbols-outlined text-[22px]">auto_awesome</span><span class="tracking-tight font-extrabold uppercase mt-0.5">SPARKS</span></a></div><div class="relative -top-5 flex flex-col items-center justify-center px-space-xs z-10"><button aria-label="Quick Capture" class="w-14 h-14 rounded-full bg-bubblegum-pink text-canvas-cream flex items-center justify-center active:translate-x-[2px] active:translate-y-[2px] transition-transform shadow-[3px_3px_0px_#1e1b4b]" type="button"><span class="material-symbols-outlined text-[30px] font-black">bolt</span></button></div><div class="flex items-center justify-around flex-1"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] px-space-xs py-1 rounded-xl text-ink-black/70 font-label-md text-label-md transition-all" data-path="zines" href="#"><span class="material-symbols-outlined text-[22px]">import_contacts</span><span class="tracking-tight font-extrabold uppercase mt-0.5">ZINES</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] px-space-xs py-1 rounded-xl font-label-md transition-all bg-sunny-marigold text-ink-black shadow-[2px_2px_0px_#1e1b4b] translate-y-[-2px]" data-path="brain-lab" href="#"><span class="material-symbols-outlined text-[22px]">science</span><span class="tracking-tight font-extrabold uppercase mt-0.5">BRAIN LAB</span></a></div></div></nav></body></html>
