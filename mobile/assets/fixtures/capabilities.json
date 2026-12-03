@@ -1,0 +1,17 @@
+{
+  "contract": "v0",
+  "mode": "mock",
+  "server_time": "2026-12-02T18:00:00Z",
+  "features": {
+    "ocr_on_device": true,
+    "agent_loop": true,
+    "math_invariants": true,
+    "cloud_assist": false,
+    "where_am_i": true,
+    "khata": true,
+    "vault_sync": true,
+    "speech_transcribe": true,
+    "pokedex": false,
+    "stage_images": true
+  }
+}

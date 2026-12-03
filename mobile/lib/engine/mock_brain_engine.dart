@@ -10,7 +10,7 @@ import '../models/trace.dart';
 import '../models/graph.dart';
 import '../models/responses.dart';
 
-/// Mock BrainEngine that reads fixtures from /contract/fixtures
+/// Mock BrainEngine that reads fixtures from assets/fixtures
 /// with configurable 300-1500ms delays to simulate real processing
 class MockBrainEngine implements BrainEngine {
   static final MockBrainEngine _instance = MockBrainEngine._internal();
@@ -42,38 +42,38 @@ class MockBrainEngine implements BrainEngine {
   Future<void> _loadFixtures() async {
     try {
       // Load entries
-      final entriesJson = await rootBundle.loadString('contract/fixtures/entries.json');
+      final entriesJson = await rootBundle.loadString('assets/fixtures/entries.json');
       final entriesList = json.decode(entriesJson) as List;
       _entries = entriesList.map((e) => Entry.fromJson(e)).toList();
       
       // Load graph
-      final graphJson = await rootBundle.loadString('contract/fixtures/graph.json');
+      final graphJson = await rootBundle.loadString('assets/fixtures/graph.json');
       _graph = GraphResponse.fromJson(json.decode(graphJson));
       
       // Load runs
-      final runsJson = await rootBundle.loadString('contract/fixtures/runs.json');
+      final runsJson = await rootBundle.loadString('assets/fixtures/runs.json');
       final runsList = json.decode(runsJson) as List;
       _runs = runsList.map((r) => RunSummaryModel.fromJson(r)).toList();
       
       // Load traces
-      final tracesJson = await rootBundle.loadString('contract/fixtures/traces.json');
+      final tracesJson = await rootBundle.loadString('assets/fixtures/traces.json');
       final tracesMap = json.decode(tracesJson) as Map<String, dynamic>;
       _traces = tracesMap.map((k, v) => MapEntry(k, Trace.fromJson(v)));
       
       // Load capabilities
-      final capsJson = await rootBundle.loadString('contract/fixtures/capabilities.json');
+      final capsJson = await rootBundle.loadString('assets/fixtures/capabilities.json');
       _capabilities = Capabilities.fromJson(json.decode(capsJson));
       
       // Load sync status
-      final syncJson = await rootBundle.loadString('contract/fixtures/sync_status.json');
+      final syncJson = await rootBundle.loadString('assets/fixtures/sync_status.json');
       _syncStatus = SyncStatusResponse.fromJson(json.decode(syncJson));
       
       // Load claims
-      final claimsJson = await rootBundle.loadString('contract/fixtures/claims.json');
+      final claimsJson = await rootBundle.loadString('assets/fixtures/claims.json');
       _claims = ClaimsResponse.fromJson(json.decode(claimsJson));
       
       // Load metrics
-      final metricsJson = await rootBundle.loadString('contract/fixtures/metrics.json');
+      final metricsJson = await rootBundle.loadString('assets/fixtures/metrics.json');
       _metrics = MetricsResponse.fromJson(json.decode(metricsJson));
     } catch (e) {
       // Fallback to empty data if fixtures not found

@@ -1,0 +1,59 @@
+{
+  "as_of": "2026-12-02T18:00:00Z",
+  "items": [
+    {
+      "id": "c1",
+      "claim": "Scan to saved note works in airplane mode",
+      "mode": "offline",
+      "status": "not_run",
+      "test_ref": "golden/airplane_mixed_page",
+      "last_pass_at": null,
+      "evidence": null
+    },
+    {
+      "id": "c2",
+      "claim": "OCR character error rate under 5% on neat English",
+      "mode": "offline",
+      "status": "not_run",
+      "test_ref": "golden/neat_english",
+      "last_pass_at": null,
+      "evidence": null
+    },
+    {
+      "id": "c3",
+      "claim": "Router accuracy 85%+, abstain <= 20%",
+      "mode": "offline",
+      "status": "not_run",
+      "test_ref": "golden/router_lines",
+      "last_pass_at": null,
+      "evidence": null
+    },
+    {
+      "id": "c4",
+      "claim": "All 10 wrong sums caught, 0 false alarms",
+      "mode": "offline",
+      "status": "not_run",
+      "test_ref": "golden/math_lines",
+      "last_pass_at": null,
+      "evidence": null
+    },
+    {
+      "id": "c5",
+      "claim": "Zero high-risk auto-saves",
+      "mode": "offline",
+      "status": "not_run",
+      "test_ref": "golden/safety_set",
+      "last_pass_at": null,
+      "evidence": null
+    },
+    {
+      "id": "c6",
+      "claim": "Reminder fires after reboot, 10 of 10",
+      "mode": "offline",
+      "status": "not_run",
+      "test_ref": "golden/reminders_reboot",
+      "last_pass_at": null,
+      "evidence": null
+    }
+  ]
+}
