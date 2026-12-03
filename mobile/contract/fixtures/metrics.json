@@ -1,0 +1,15 @@
+{
+  "as_of": "2026-12-02T18:00:00Z",
+  "device": "Galaxy M15",
+  "n_traces": 0,
+  "measured": false,
+  "zero_tap_rate": null,
+  "clarifications_per_entry": null,
+  "clashes_caught": null,
+  "silent_failures": null,
+  "suggestions_accepted_rate": null,
+  "latency_ms": {
+    "p50": null,
+    "p95": null
+  }
+}

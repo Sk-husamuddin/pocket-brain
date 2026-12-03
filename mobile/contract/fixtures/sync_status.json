@@ -1,0 +1,9 @@
+{
+  "mode": "mock",
+  "outbox_waiting": 3,
+  "last_sync_at": "2026-12-02T17:00:00Z",
+  "vault_hash": "sha256:abc123def456ghi789jkl012mno345pqr678stu901vwx234yz567",
+  "cloud": {
+    "enabled": false
+  }
+}
